@@ -1,0 +1,8 @@
+=== s2 ===
+status: feasible | destination: ETH
+claimed: {'total': 14865, 'by_category': {'transport': 1200, 'lodging': 8400, 'activities': 5265, 'documents': 0, 'local_transport': 0}}
+computed: {'total': 14865, 'by_category': {'transport': 1200, 'lodging': 8400, 'activities': 5265, 'documents': 0, 'local_transport': 0}, 'per_traveler': {'noa': 3005, 'dana': 3005, 'itai': 2645, 'ran': 2805, 'yael': 3405}}
+=== s3 ===
+status: feasible | destination: ETH
+claimed: {'total': 18315, 'by_category': {'transport': 2800, 'lodging': 8400, 'activities': 7115, 'documents': 0, 'local_transport': 0}}
+computed: {'total': 18315, 'by_category': {'transport': 2800, 'lodging': 8400, 'activities': 7115, 'documents': 0, 'local_transport': 0}, 'per_traveler': {'noa': 3765, 'dana': 3765, 'itai': 3445, 'ran': 3335, 'yael': 4005}}

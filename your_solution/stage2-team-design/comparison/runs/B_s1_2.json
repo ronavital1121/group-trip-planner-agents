@@ -1,0 +1,708 @@
+{
+ "team": "B",
+ "scenario_id": "s1",
+ "approved": true,
+ "vetoes_by_check": [
+  []
+ ],
+ "calls": [
+  {
+   "call": "planner",
+   "seconds": 51
+  },
+  {
+   "call": "control_full",
+   "seconds": 18
+  }
+ ],
+ "first_draft": {
+  "destination": "ETH",
+  "traveler_ids": [
+   "noa",
+   "dana",
+   "itai",
+   "ran",
+   "yael"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-ETH-F1",
+    "date": "2027-03-07",
+    "traveler_ids": [
+     "noa",
+     "dana",
+     "itai",
+     "ran",
+     "yael"
+    ]
+   },
+   {
+    "transport_id": "T-ETH-R2",
+    "date": "2027-03-11",
+    "traveler_ids": [
+     "noa",
+     "dana",
+     "itai",
+     "ran",
+     "yael"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-ETH-1",
+    "check_in": "2027-03-07",
+    "check_out": "2027-03-11",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "noa",
+       "dana"
+      ]
+     },
+     {
+      "room_type": "single",
+      "traveler_ids": [
+       "yael"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-ETH-2",
+    "check_in": "2027-03-07",
+    "check_out": "2027-03-11",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "itai",
+       "ran"
+      ]
+     }
+    ]
+   }
+  ],
+  "documents": [],
+  "days": [
+   {
+    "date": "2027-03-07",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "13:30",
+      "end": "15:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-04",
+      "start": "17:00",
+      "end": "19:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "itai",
+       "ran",
+       "yael"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-03-08",
+    "items": [
+     {
+      "activity_id": "A-ETH-03",
+      "start": "10:30",
+      "end": "12:30",
+      "traveler_ids": [
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-08",
+      "start": "10:30",
+      "end": "12:30",
+      "traveler_ids": [
+       "noa",
+       "dana"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "13:00",
+      "end": "14:30",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-10",
+      "start": "21:00",
+      "end": "23:30",
+      "traveler_ids": [
+       "itai"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-03-09",
+    "items": [
+     {
+      "activity_id": "A-ETH-02",
+      "start": "08:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "18:30",
+      "end": "20:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "itai",
+       "ran",
+       "yael"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-03-10",
+    "items": [
+     {
+      "activity_id": "A-ETH-08",
+      "start": "11:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "13:30",
+      "end": "15:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-05",
+      "start": "18:00",
+      "end": "19:30",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-10",
+      "start": "21:00",
+      "end": "23:30",
+      "traveler_ids": [
+       "itai",
+       "ran",
+       "yael"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-03-11",
+    "items": [
+     {
+      "activity_id": "A-ETH-06",
+      "start": "12:00",
+      "end": "13:30",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     }
+    ]
+   }
+  ],
+  "tradeoffs": [
+   {
+    "traveler_id": "noa",
+    "issue": "Noa's wish for quiet conflicts with Itai's wish for nightlife.",
+    "decision": "The group is split. Noa, Dana and Yael stay at the quiet resort H-ETH-1. Itai and Ran stay at H-ETH-2, opposite the bars.",
+    "reason": "H-ETH-1 is quiet and on the beach. H-ETH-2 is noisy in the evenings and close to the nightlife. The price is that the group does not sleep in one place."
+   },
+   {
+    "traveler_id": "noa",
+    "issue": "Not everything Noa does is quiet.",
+    "decision": "Noa joins snorkeling (A-ETH-01), the jeep tour (A-ETH-02), the sunset cruise and the spa, and skips the bars.",
+    "reason": "Snorkeling and the jeep tour are the two nature activities in Eilat. The jeep tour and the restaurants are not marked quiet."
+   },
+   {
+    "traveler_id": "noa",
+    "issue": "London was possible but not chosen.",
+    "decision": "Eilat (ETH) was chosen.",
+    "reason": "London costs at least 21305 ILS before activities, while this whole Eilat plan costs 19590 ILS, leaving 18410 ILS of the 38000 ILS budget. London would still fit the budget before activities, and offers Kew Gardens and Hyde Park. Its quiet hotel (H-LON-2) has too many steps for Dana, and it needs a UK ETA. Eilat has a quiet resort that everyone could stay in."
+   },
+   {
+    "traveler_id": "yael",
+    "issue": "Athens is not possible.",
+    "decision": "Athens was ruled out.",
+    "reason": "Yael's passport must be valid until 2027-06-11 for Athens, and it expires on 2027-05-20."
+   },
+   {
+    "traveler_id": "yael",
+    "issue": "Yael sleeps in the single room.",
+    "decision": "Yael has a single room at H-ETH-1 for 2400 ILS, which is 600 ILS more than a share of a double there (1800 ILS).",
+    "reason": "Five travelers are placed in two doubles and one single. Noa, Dana, Itai or Ran could take the single instead within all limits, with room swaps as needed. For Ran, a single at H-ETH-1 costs 1000 ILS more than his current share and keeps him under his 8000 ILS cap."
+   },
+   {
+    "traveler_id": "noa",
+    "issue": "Flights cost more than the bus.",
+    "decision": "The group flies out on T-ETH-F1 and back on T-ETH-R2, for 2800 ILS in total.",
+    "reason": "Bus both ways (T-ETH-B1 and T-ETH-B2) costs 1200 ILS, which is 1600 ILS less. With the bus, activities could start only at 13:30 instead of 08:55 on the first day, and would have to end at 08:00 instead of 16:00 on the last day."
+   },
+   {
+    "traveler_id": "itai",
+    "issue": "Itai misses the jeep tour.",
+    "decision": "Itai goes out on all four evenings, alone on Monday, and sleeps in on Tuesday while the others take the jeep tour.",
+    "reason": "The jeep tour leaves only at 08:00, which is too early after a late night. If Itai prefers the jeep tour, he can skip the Monday bar and join it."
+   },
+   {
+    "traveler_id": "itai",
+    "issue": "Itai skips the fish dinner on Wednesday.",
+    "decision": "Noa, Dana, Ran and Yael eat at the fish restaurant (A-ETH-05). All shared meals are at the vegetarian restaurant (A-ETH-06).",
+    "reason": "Itai is vegetarian and cannot join the fish restaurant. The meat restaurant (A-ETH-09) is left out of the plan and does not suit him either."
+   },
+   {
+    "traveler_id": "dana",
+    "issue": "Dana cannot visit the underwater observatory.",
+    "decision": "On Monday Dana and Noa go to the spa while Itai, Ran and Yael visit the observatory (A-ETH-03).",
+    "reason": "The observatory has 40 spiral steps, and Dana's limit is 10."
+   },
+   {
+    "traveler_id": "dana",
+    "issue": "Dana has no evening out in the plan.",
+    "decision": "Dana and Noa end their days after the cruise or dinner.",
+    "reason": "Dana did not ask for nightlife. Both bars are within her step limit, so she can join on any evening."
+   },
+   {
+    "traveler_id": "noa",
+    "issue": "Some of Noa's time is free, on Wednesday morning and on Thursday before lunch.",
+    "decision": "Noa and Dana have only meals on Wednesday, and everyone has only lunch on Thursday.",
+    "reason": "Activities other than meals and nightlife are not repeated. Activities must end by 16:00 on Thursday, so the 17:00 cruise does not fit. Noa could add the observatory on Thursday morning, but it is not quiet and Dana cannot join."
+   },
+   {
+    "traveler_id": "ran",
+    "issue": "Ran has a personal budget of 8000 ILS.",
+    "decision": "Ran shares a double with Itai at H-ETH-2 and joins the activities listed for him.",
+    "reason": "His total is 3770 ILS, which leaves 4230 ILS under his cap. He stays in the noisy hotel, and can move to the quiet resort by swapping rooms if he prefers."
+   }
+  ]
+ },
+ "final": {
+  "destination": "ETH",
+  "traveler_ids": [
+   "noa",
+   "dana",
+   "itai",
+   "ran",
+   "yael"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-ETH-F1",
+    "date": "2027-03-07",
+    "traveler_ids": [
+     "noa",
+     "dana",
+     "itai",
+     "ran",
+     "yael"
+    ]
+   },
+   {
+    "transport_id": "T-ETH-R2",
+    "date": "2027-03-11",
+    "traveler_ids": [
+     "noa",
+     "dana",
+     "itai",
+     "ran",
+     "yael"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-ETH-1",
+    "check_in": "2027-03-07",
+    "check_out": "2027-03-11",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "noa",
+       "dana"
+      ]
+     },
+     {
+      "room_type": "single",
+      "traveler_ids": [
+       "yael"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-ETH-2",
+    "check_in": "2027-03-07",
+    "check_out": "2027-03-11",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "itai",
+       "ran"
+      ]
+     }
+    ]
+   }
+  ],
+  "documents": [],
+  "days": [
+   {
+    "date": "2027-03-07",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "13:30",
+      "end": "15:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-04",
+      "start": "17:00",
+      "end": "19:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "itai",
+       "ran",
+       "yael"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-03-08",
+    "items": [
+     {
+      "activity_id": "A-ETH-03",
+      "start": "10:30",
+      "end": "12:30",
+      "traveler_ids": [
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-08",
+      "start": "10:30",
+      "end": "12:30",
+      "traveler_ids": [
+       "noa",
+       "dana"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "13:00",
+      "end": "14:30",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-10",
+      "start": "21:00",
+      "end": "23:30",
+      "traveler_ids": [
+       "itai"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-03-09",
+    "items": [
+     {
+      "activity_id": "A-ETH-02",
+      "start": "08:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "18:30",
+      "end": "20:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "itai",
+       "ran",
+       "yael"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-03-10",
+    "items": [
+     {
+      "activity_id": "A-ETH-08",
+      "start": "11:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "13:30",
+      "end": "15:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-05",
+      "start": "18:00",
+      "end": "19:30",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-10",
+      "start": "21:00",
+      "end": "23:30",
+      "traveler_ids": [
+       "itai",
+       "ran",
+       "yael"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-03-11",
+    "items": [
+     {
+      "activity_id": "A-ETH-06",
+      "start": "12:00",
+      "end": "13:30",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     }
+    ]
+   }
+  ],
+  "tradeoffs": [
+   {
+    "traveler_id": "noa",
+    "issue": "Noa's wish for quiet conflicts with Itai's wish for nightlife.",
+    "decision": "The group is split. Noa, Dana and Yael stay at the quiet resort H-ETH-1. Itai and Ran stay at H-ETH-2, opposite the bars.",
+    "reason": "H-ETH-1 is quiet and on the beach. H-ETH-2 is noisy in the evenings and close to the nightlife. The price is that the group does not sleep in one place."
+   },
+   {
+    "traveler_id": "noa",
+    "issue": "Not everything Noa does is quiet.",
+    "decision": "Noa joins snorkeling (A-ETH-01), the jeep tour (A-ETH-02), the sunset cruise and the spa, and skips the bars.",
+    "reason": "Snorkeling and the jeep tour are the two nature activities in Eilat. The jeep tour and the restaurants are not marked quiet."
+   },
+   {
+    "traveler_id": "noa",
+    "issue": "London was possible but not chosen.",
+    "decision": "Eilat (ETH) was chosen.",
+    "reason": "London costs at least 21305 ILS before activities, while this whole Eilat plan costs 19590 ILS, leaving 18410 ILS of the 38000 ILS budget. London would still fit the budget before activities, and offers Kew Gardens and Hyde Park. Its quiet hotel (H-LON-2) has too many steps for Dana, and it needs a UK ETA. Eilat has a quiet resort that everyone could stay in."
+   },
+   {
+    "traveler_id": "yael",
+    "issue": "Athens is not possible.",
+    "decision": "Athens was ruled out.",
+    "reason": "Yael's passport must be valid until 2027-06-11 for Athens, and it expires on 2027-05-20."
+   },
+   {
+    "traveler_id": "yael",
+    "issue": "Yael sleeps in the single room.",
+    "decision": "Yael has a single room at H-ETH-1 for 2400 ILS, which is 600 ILS more than a share of a double there (1800 ILS).",
+    "reason": "Five travelers are placed in two doubles and one single. Noa, Dana, Itai or Ran could take the single instead within all limits, with room swaps as needed. For Ran, a single at H-ETH-1 costs 1000 ILS more than his current share and keeps him under his 8000 ILS cap."
+   },
+   {
+    "traveler_id": "noa",
+    "issue": "Flights cost more than the bus.",
+    "decision": "The group flies out on T-ETH-F1 and back on T-ETH-R2, for 2800 ILS in total.",
+    "reason": "Bus both ways (T-ETH-B1 and T-ETH-B2) costs 1200 ILS, which is 1600 ILS less. With the bus, activities could start only at 13:30 instead of 08:55 on the first day, and would have to end at 08:00 instead of 16:00 on the last day."
+   },
+   {
+    "traveler_id": "itai",
+    "issue": "Itai misses the jeep tour.",
+    "decision": "Itai goes out on all four evenings, alone on Monday, and sleeps in on Tuesday while the others take the jeep tour.",
+    "reason": "The jeep tour leaves only at 08:00, which is too early after a late night. If Itai prefers the jeep tour, he can skip the Monday bar and join it."
+   },
+   {
+    "traveler_id": "itai",
+    "issue": "Itai skips the fish dinner on Wednesday.",
+    "decision": "Noa, Dana, Ran and Yael eat at the fish restaurant (A-ETH-05). All shared meals are at the vegetarian restaurant (A-ETH-06).",
+    "reason": "Itai is vegetarian and cannot join the fish restaurant. The meat restaurant (A-ETH-09) is left out of the plan and does not suit him either."
+   },
+   {
+    "traveler_id": "dana",
+    "issue": "Dana cannot visit the underwater observatory.",
+    "decision": "On Monday Dana and Noa go to the spa while Itai, Ran and Yael visit the observatory (A-ETH-03).",
+    "reason": "The observatory has 40 spiral steps, and Dana's limit is 10."
+   },
+   {
+    "traveler_id": "dana",
+    "issue": "Dana has no evening out in the plan.",
+    "decision": "Dana and Noa end their days after the cruise or dinner.",
+    "reason": "Dana did not ask for nightlife. Both bars are within her step limit, so she can join on any evening."
+   },
+   {
+    "traveler_id": "noa",
+    "issue": "Some of Noa's time is free, on Wednesday morning and on Thursday before lunch.",
+    "decision": "Noa and Dana have only meals on Wednesday, and everyone has only lunch on Thursday.",
+    "reason": "Activities other than meals and nightlife are not repeated. Activities must end by 16:00 on Thursday, so the 17:00 cruise does not fit. Noa could add the observatory on Thursday morning, but it is not quiet and Dana cannot join."
+   },
+   {
+    "traveler_id": "ran",
+    "issue": "Ran has a personal budget of 8000 ILS.",
+    "decision": "Ran shares a double with Itai at H-ETH-2 and joins the activities listed for him.",
+    "reason": "His total is 3770 ILS, which leaves 4230 ILS under his cap. He stays in the noisy hotel, and can move to the quiet resort by swapping rooms if he prefers."
+   }
+  ]
+ }
+}

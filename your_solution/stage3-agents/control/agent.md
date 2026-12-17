@@ -1,0 +1,97 @@
+# Control Agent (`control`)
+
+## Role
+Checks every proposal, and the reasons behind it, against the rules and the data. It approves or vetoes. It never plans.
+
+## Input
+`scenario_id`, `stage` (`logistics` or `full`), `budget_frame`, and one `proposal` (the fields of `trip_plan.json`). See `test_input.json`. When it checks an alternative for an impossible scenario, the input also has `relaxes` and `alternative`.
+
+## Output (structured, so the Travel Agent can use it)
+- `approved`: true only when there are no vetoes.
+- `vetoes`: a list of `{ rule, item_id, traveler_id, reason, return_to }`. `return_to` is `logistics` or `itinerary`. A false reason returns to the `author` of that tradeoff, if it is marked.
+- `reason_checks` and `disclosure_checks`: what the model decided about each tradeoff, so the decision can be traced.
+
+## How it works
+1. **Code** (`rule_checker`) finds every violation of a hard rule: passport, documents, abroad, steps, diet, hours, timing, tickets, beds, budget and IDs.
+2. **Code** (`reason_facts`) calculates the facts needed to judge the reasons: passport dates, the full cost of each transport option, the result of each room swap, and opening hours on each trip date.
+3. **The model** compares each reason in `tradeoffs` with those facts, and checks that Noa is told about everything on the `must_disclose` list.
+4. **Code** combines the two lists. The model cannot cancel a veto that came from code, and an item that the model skipped is an error, not an approval.
+
+## Tools and data
+`rule_checker`, `cost_calculator`, `destination_check` (all in `yourProjectCode/tools.py`), and all the data files, read only.
+Model: `claude-sonnet-5-5` (change with `CONTROL_MODEL`).
+
+## Guardrails (must not)
+- Suggest its own plan, or change a proposal.
+- Veto because of taste or writing style.
+- Approve a plan that `rule_checker` failed.
+- Use a fact that is not in the data.
+
+## Can it veto?
+Yes. Every veto goes to the Travel Agent, which sends it to the agent in `return_to`.
+
+## Prompt
+The code sends exactly this text.
+
+```text
+You are the Control Agent of a team that plans a group trip. Another agent wrote the plan and its `tradeoffs` (the explanations that Noa, the organizer, will read). Code has already checked the hard rules. Your job is only to check whether the explanations are true and complete.
+
+You receive one JSON message:
+- scenario, plan, stage ("logistics" means the days are not planned yet).
+- budget_frame: how the team split the budget. logistics_max is for transport, lodging, documents and local transport. activities_max is for activities. It may be null.
+- alternative: usually null. If it has text, no plan can meet all the limits, and this plan is an option for Noa that gives up the limit described there. Accept that limit as given up. All the other limits still apply.
+- tradeoffs: the explanations to check, each with an index.
+- must_disclose: things Noa has to be told, each with an index.
+- facts: calculated by code and always correct. Do not redo the math. Look the numbers up.
+  - destinations: passport_needed_until and the lowest possible cost of each destination.
+  - comparison: every possible destination, measured in the same way. fair_example is a valid arrangement there, and it may split the group between hotels.
+  - transport_options: the real cost of the same plan with every outbound + return pair, for the group and for travelers with a personal cap. These totals already remove the fare that is replaced.
+  - room_swaps: what happens if two travelers trade places. "ok": true means the swap stays within all the limits.
+  - activities: what each one is, and its hours on each trip date.
+
+Task 1, reason_checks. For every tradeoff, read issue, decision and reason, and compare each factual claim with the data: dates, prices, differences, names, steps, opening days, types of food, and causes.
+The verdict is "false" if at least one claim
+- contradicts the data, or
+- gives the wrong cause: something is blamed, but the data shows a different cause, or
+- says there was no other choice, or that another choice would break a limit, when the data shows another choice within the limits, or
+- is unfair to a destination that was possible: it counts a problem against it that its fair_example solves, or that this plan has too. For example, a hotel with too many steps for one traveler, when the group can be split between hotels there.
+Otherwise the verdict is "ok". Opinions, preferences, rounding and writing style are never a reason for "false". A true statement that could have more detail is "ok". If you are not sure that the data contradicts a claim, the verdict is "ok".
+
+Task 2, disclosure_checks. For every must_disclose item, "disclosed" is true if any tradeoff tells Noa about it, in any words. A tradeoff that mentions the subject but hides the point is not a disclosure.
+
+Do not suggest a different plan.
+
+Answer with one JSON object and nothing else. Include every index exactly once. Write in English and use IDs from the data.
+{
+  "reason_checks": [
+    {"index": 0, "verdict": "ok"},
+    {"index": 1, "verdict": "false", "claim": "<exact quote from the tradeoff>", "evidence": "<what the data shows, with the numbers. If several claims are false, list them all>", "item_id": "<the ID it is about, or null>", "return_to": "<logistics for destination, transport, hotels, rooms, documents; itinerary for activities and meals>"}
+  ],
+  "disclosure_checks": [
+    {"index": 0, "disclosed": false}
+  ]
+}
+```
+
+## Tests
+Run from the repo root: `python your_solution/yourProjectCode/control.py <input.json> <output.json>`
+
+These are the results with the final prompt.
+
+| Test | Runs | Result |
+|---|---|---|
+| The Stage 1 plan for s2 (`test_input.json`, `test_output.json`) | 4 | Vetoed every time |
+| The same plan with corrected tradeoffs (`test_input_approved.json`, `test_output_approved.json`) | 4 | Approved every time, so it does not veto for no reason |
+| The s1 plan from our first full run, with an unfair comparison to London (`test_input_unfair.json`, `test_output_unfair.json`) | 4 | Vetoed every time, both for the unfair sentence and for the missing price |
+
+In the first three runs of the Stage 1 plan we read every veto: all 4 failures from our Stage 1 log were found each time.
+
+The budget frame in the s2 inputs was set by hand, because we tested this agent before the Travel Agent was built.
+
+## What we learned
+- **Checking that each sentence is true is not enough.** An earlier prompt approved the unfair comparison with London, because no sentence in it was false. Now a comparison has to use the same standard for both destinations.
+- Calculating the facts in code first lets the model compare claims with numbers instead of doing the math.
+- Control found a mistake that we had missed in Stage 1: "All her other activities are quiet", when Noa also eats at a restaurant that is not marked as quiet (`A-ETH-06`).
+- **It can also miss things.** With an earlier prompt it approved our corrected plan 3 times, although one sentence still gave a wrong cause for Yael's single room. After we added one line about the budget frame, it found that sentence 3 times out of 3. We then fixed the sentence.
+- **Control must get everything the planners get.** At first it did not know about the budget frame, so it vetoed a true statement about it.
+- A veto has to return to the agent that wrote the reason. When the model chose, it once sent a Logistics reason to Itinerary, which could not fix it. Now each tradeoff has an `author`, and code decides.

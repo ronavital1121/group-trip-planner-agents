@@ -1,79 +1,32 @@
-# The Trip Quest: מתחילים כאן
+# The Trip Quest: a team of agents that plans a group trip
 
-ברוכים הבאים. הריפו הזה מכיל הכול מה שצריך כדי לבנות ולהגיש את האתגר. כדי לא ללכת לאיבוד, הנה הדרך בקצרה.
+**What we built:** a team of 4 AI agents that plans a 5-day trip for 5 people with different limits. The Travel Agent runs the team, Logistics chooses the destination, transport and hotels, Itinerary plans the days, and Control checks every proposal and can veto it. If no plan meets all the limits, the team stops and asks Noa, the organizer.
 
-## איפה מתחילים? (5 צעדים)
+**Tool and model:** Python and the Claude Code CLI, with `claude-sonnet-5-5` for all 4 agents. The single agent of Stage 1 used `claude-haiku-5-5`. Code calculates prices and dates and checks the hard rules. The models make the choices and check the reasons.
 
-1. **קוראים את התרחיש.** פותחים את `instructions_and_data/scenarios/s1.json` (ההסבר בתוך `instructions_and_data/scenarios/README.md`) ומבינים מי המטיילים, מה התקציב ומה התאריכים.
-2. **מציצים בעולם הנסיעות.** פותחים את `instructions_and_data/data/` (הסבר בתוך `instructions_and_data/data/README.md`). זה כל מה שמותר לסוכנים שלכם להשתמש בו.
-3. **רואים איך נראה פלט תקין.** פותחים את `instructions_and_data/output-format/example_trip_plan.json`. זו תוכנית מלאה לתרחיש דוגמה (לא אחד מארבעת התרחישים), כדי שתבינו איזה קובץ צריך להחזיר.
-4. **בונים לפי ארבעת השלבים** (מפורט למטה), ושומרים את העבודה בתיקיות `your_solution/stage1` עד `stage4`.
-5. **מריצים את הצוות על ארבעת התרחישים, ובודקים.** התוצרים נכנסים ל-`your_solution/outputs/`, ומריצים `python3 instructions_and_data/selfValidationTool/validate.py` לפני ההגשה.
+**How to run** (details in [yourProjectCode](your_solution/yourProjectCode/README.md)):
 
-> לא צריך להבין כל קובץ כדי להתחיל. מספיק לקרוא את `instructions_and_data/scenarios/s1.json`, את `instructions_and_data/output-format/README.md` ולהתחיל לשחק עם סוכן אחד.
+1. Install Python 3 and the [Claude Code CLI](https://claude.com/claude-code), and log in. No API key is needed.
+2. Run the team: `python your_solution/yourProjectCode/travel_agent.py s1 s2 s3 s4`
+3. Check the results: `python instructions_and_data/selfValidationTool/validate.py`
 
-## מה יש בכל תיקייה
+## Results
 
-כל מה שאנחנו נותנים נמצא ב-`instructions_and_data/`. כל מה שאתם כותבים נמצא ב-`your_solution/`.
-
-| תיקייה | מה זה | מי כותב בה |
+| Scenario | Result | Plan for Noa |
 |---|---|---|
-| `instructions_and_data/scenarios/` | ארבעת התרחישים: מי המטיילים, התקציב והתאריכים. זה הקלט של הצוות שלכם | אנחנו (רק קוראים) |
-| `instructions_and_data/data/` | עולם הנסיעות: טיסות, מלונות, פעילויות וחוקים. המקור היחיד לעובדות | אנחנו (רק קוראים) |
-| `instructions_and_data/output-format/` | איך נראה הקובץ שהצוות שלכם מחזיר, ודוגמה אחת מלאה | אנחנו (רק קוראים) |
-| `instructions_and_data/selfValidationTool/validate.py` | בודק עצמי: בודק את התוצרים שלכם לפני ההגשה | אנחנו (מריצים) |
-| `your_solution/stage1-single-agent/` | שלב 1: הסוכן היחיד ויומן הכשלים | אתם |
-| `your_solution/stage2-team-design/` | שלב 2: תכנון הצוות | אתם |
-| `your_solution/stage3-agents/` | שלב 3: הגדרה ובדיקה לכל סוכן | אתם |
-| `your_solution/stage4-travel-agent/` | שלב 4: סוכן הנסיעות | אתם |
-| `your_solution/outputs/` | התוצרים של ההרצות: תוכנית ויומן ריצה לכל תרחיש | אתם (או הצוות שלכם) |
-| `your_solution/yourProjectCode/` | כל תיקיית הפרויקט שכתבתם, בלי מפתחות | אתם |
+| s1 | Eilat, 18,675 of 38,000 ILS | [Read](your_solution/outputs/for_noa/s1.md) |
+| s2 | Eilat, 16,830 of 17,500 ILS | [Read](your_solution/outputs/for_noa/s2.md) |
+| s3 | Eilat, 18,675 of 30,000 ILS | [Read](your_solution/outputs/for_noa/s3.md) |
+| s4 | No plan meets all the limits: 3 alternatives and a question | [Read](your_solution/outputs/for_noa/s4.md) |
 
-## ארבעת השלבים: מה מכניסים לאן
+## Where to look
 
-| שלב | מה עושים | מה מגישים בתיקייה |
-|---|---|---|
-| 1. סוכן אחד | סוכן יחיד מקבל תרחיש ומחזיר תוכנית. מריצים על שניים מהתרחישים המוצגים בהמשך, "סוף שבוע עמוס" (`s2`) ו"האותיות הקטנות" (`s3`), ורואים איפה הוא נשבר | `prompt.md`, `failure-log.md` (לפחות 3 כשלים עם ציטוט מהפלט) |
-| 2. תכנון צוות | מחליטים כמה סוכנים ומה התפקיד של כל אחד | דיאגרמה ו-`roles.md` |
-| 3. בניית סוכנים | בונים כל סוכן ובודקים אותו לבד | תיקייה לכל סוכן: `agent.md`, `test_input.json`, `test_output.json` |
-| 4. סוכן הנסיעות | הסוכן הראשי שמנהל את הצוות, והרצה על ארבעת התרחישים | `travel-agent.md`, תרשים זרימה, `rules.md`. והתוצרים ב-`your_solution/outputs/` |
+| Stage | Files |
+|---|---|
+| 1. Single agent | [Prompt](your_solution/stage1-single-agent/prompt.md), [failure log](your_solution/stage1-single-agent/failure-log.md) |
+| 2. Team design | [Diagram](your_solution/stage2-team-design/team-diagram.md), [roles](your_solution/stage2-team-design/roles.md), [comparison with a smaller team](your_solution/stage2-team-design/comparison/README.md) |
+| 3. Agents and their tests | [Logistics](your_solution/stage3-agents/logistics/agent.md), [Itinerary](your_solution/stage3-agents/itinerary/agent.md), [Control](your_solution/stage3-agents/control/agent.md) |
+| 4. Travel Agent | [Definition](your_solution/stage4-travel-agent/travel-agent.md), [flow](your_solution/stage4-travel-agent/flow.md), [rules](your_solution/stage4-travel-agent/rules.md), [before and after](your_solution/stage4-travel-agent/before-after.md) |
+| Output files | [Plans and traces](your_solution/outputs/) |
 
-בכל תיקייה של שלב יש `README.md` קצר עם הרשימה המדויקת.
-
-## מה מגישים בסוף
-
-את התיקיות `your_solution/stage1` עד `stage4`, `your_solution/outputs/` ו-`your_solution/yourProjectCode/`, ובנוסף README ראשי משלכם (מחליפים בו את הקובץ הזה) עם כמה שורות: מה בניתם, באיזה כלי ואיך מריצים. את הקישור לריפו שולחים בטופס ההגשה.
-
-## הבודק העצמי
-
-```bash
-python3 instructions_and_data/selfValidationTool/validate.py
-```
-
-אחרי שיש קבצים ב-`your_solution/outputs/`, הוא אומר מה עבר ומה נכשל, בעברית ועם הסבר. הוא בודק עובדות (תקציב, דרכונים, מדרגות, שעות פתיחה, מזהים שלא קיימים ועוד), ולא איכות של פרומפטים או נימוקים. הוא גם לא אומר אם תרחיש ניתן לפתרון. את זה הצוות שלכם צריך להבין.
-
-## git בקצרה
-
-```bash
-git clone https://github.com/liraz-place-il/QuestAcademy-Agents.git
-cd QuestAcademy-Agents
-# עובדים, ואז:
-git add .
-git commit -m "מה עשיתי"
-git push
-```
-
-הריפו שלכם חייב להיות ציבורי (Public), ולכן אסור להעלות מפתחות API או פרטים אישיים. קובץ `.env` נשאר מקומי. מעלים רק `.env.example` עם שמות המפתחות, בלי הערכים.
-אפשר לעשות commit גם אחרי תאריך הסגירה. נבדוק את הגרסה האחרונה, ואם היא אחרי הסגירה זה יצוין בפידבק.
-
-## תוכן ה-README שלכם
-
-כשמחליפים את הקובץ הזה, שימו: מה בניתם, באיזה כלי ומודל, ואיך מריצים (3 עד 5 שורות).
-
----
-
-## זכויות יוצרים
-
-כל החומרים בריפו זה הם קניינה של **Place IL**. אסור להעתיק או לעשות בהם שימוש מחוץ לאתגר ללא אישור מראש ובכתב מ-Place IL.
-
-© Place IL
+The challenge materials in `instructions_and_data/` belong to Place IL. © Place IL

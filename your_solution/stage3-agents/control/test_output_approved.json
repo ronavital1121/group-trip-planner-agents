@@ -1,0 +1,44 @@
+{
+  "approved": true,
+  "vetoes": [],
+  "reason_checks": [
+    {
+      "index": 0,
+      "verdict": "ok"
+    },
+    {
+      "index": 1,
+      "verdict": "ok"
+    },
+    {
+      "index": 2,
+      "verdict": "ok"
+    },
+    {
+      "index": 3,
+      "verdict": "ok"
+    },
+    {
+      "index": 4,
+      "verdict": "ok"
+    },
+    {
+      "index": 5,
+      "verdict": "ok"
+    },
+    {
+      "index": 6,
+      "verdict": "ok"
+    }
+  ],
+  "disclosure_checks": [
+    {
+      "index": 0,
+      "disclosed": true
+    },
+    {
+      "index": 1,
+      "disclosed": true
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+[
+  {
+    "step": 1,
+    "agent": "travel_agent",
+    "to": "team",
+    "action": "propose",
+    "summary": "Starts s1 and checks the destinations. ETH: possible, at least 6240 ILS. ATH: not possible (passport must be valid until 2027-06-11). LON: possible, at least 21305 ILS.",
+    "round": 1
+  },
+  {
+    "step": 2,
+    "agent": "travel_agent",
+    "to": "team",
+    "action": "propose",
+    "summary": "Sets the budget frame before booking: 27000 ILS for transport and lodging, 11000 ILS for activities. 27,000 ILS covers London with the better flights, documents and local transport, and the accessible King's Cross hotel, or Eilat (ETH) with ample choice including the quiet resort. The remaining 11,000 ILS (2,200 per person) allows activities and meals every day, and Ran can still stay within his 8,000 ILS personal cap.",
+    "round": 1
+  },
+  {
+    "step": 3,
+    "agent": "travel_agent",
+    "to": "logistics",
+    "action": "propose",
+    "summary": "Asks Logistics for transport, hotels and documents, up to 27000 ILS.",
+    "round": 1
+  },
+  {
+    "step": 4,
+    "agent": "logistics",
+    "to": "travel_agent",
+    "action": "propose",
+    "summary": "ETH, T-ETH-F1 and T-ETH-R2. H-ETH-1: double (noa + dana); H-ETH-2: single (itai), double (ran + yael). Cost so far: 11200 ILS.",
+    "round": 1
+  },
+  {
+    "step": 5,
+    "agent": "travel_agent",
+    "to": "control",
+    "action": "propose",
+    "summary": "Passes the logistics proposal to Control for checking.",
+    "round": 1
+  },
+  {
+    "step": 6,
+    "agent": "control",
+    "to": "travel_agent",
+    "action": "approve",
+    "summary": "The logistics proposal meets the rules, and its reasons are true.",
+    "round": 1
+  },
+  {
+    "step": 7,
+    "agent": "travel_agent",
+    "to": "itinerary",
+    "action": "propose",
+    "summary": "Passes the approved logistics to Itinerary, with 26800 ILS for activities.",
+    "round": 1
+  },
+  {
+    "step": 8,
+    "agent": "itinerary",
+    "to": "travel_agent",
+    "action": "propose",
+    "summary": "2027-03-07: A-ETH-01, A-ETH-06, A-ETH-07; 2027-03-08: A-ETH-08, A-ETH-06; 2027-03-09: A-ETH-02, A-ETH-06, A-ETH-10; 2027-03-10: A-ETH-06, A-ETH-04, A-ETH-07; 2027-03-11: A-ETH-03, A-ETH-06. Total cost: 18675 ILS.",
+    "round": 1
+  },
+  {
+    "step": 9,
+    "agent": "travel_agent",
+    "to": "control",
+    "action": "propose",
+    "summary": "Passes the full plan to Control for checking.",
+    "round": 1
+  },
+  {
+    "step": 10,
+    "agent": "control",
+    "to": "travel_agent",
+    "action": "veto",
+    "summary": "1 problem(s). false_reason: tradeoffs[1] says \"This ETH plan costs 11200 ILS and leaves 26800 ILS.\". The full ETH plan costs 18675 ILS, which leaves 19325 ILS of the 38000 ILS group budget. 11200 ILS is only transport (2800) and lodging (8400), without the 7475 ILS of activities, and the text does not say so.",
+    "round": 1,
+    "vetoes": [
+      {
+        "rule": "false_reason",
+        "item_id": "ETH",
+        "traveler_id": "noa",
+        "reason": "tradeoffs[1] says \"This ETH plan costs 11200 ILS and leaves 26800 ILS.\". The full ETH plan costs 18675 ILS, which leaves 19325 ILS of the 38000 ILS group budget. 11200 ILS is only transport (2800) and lodging (8400), without the 7475 ILS of activities, and the text does not say so.",
+        "return_to": "logistics"
+      }
+    ]
+  },
+  {
+    "step": 11,
+    "agent": "travel_agent",
+    "to": "logistics",
+    "action": "revise",
+    "summary": "Returns the proposal to Logistics with 1 veto reason(s).",
+    "round": 2
+  },
+  {
+    "step": 12,
+    "agent": "logistics",
+    "to": "travel_agent",
+    "action": "revise",
+    "summary": "ETH, T-ETH-F1 and T-ETH-R2. H-ETH-1: double (noa + dana); H-ETH-2: single (itai), double (ran + yael). Cost so far: 11200 ILS.",
+    "round": 2
+  },
+  {
+    "step": 13,
+    "agent": "travel_agent",
+    "to": "control",
+    "action": "propose",
+    "summary": "Passes the full plan to Control for checking.",
+    "round": 2
+  },
+  {
+    "step": 14,
+    "agent": "control",
+    "to": "travel_agent",
+    "action": "approve",
+    "summary": "The full plan meets the rules, and its reasons are true.",
+    "round": 2
+  },
+  {
+    "step": 15,
+    "agent": "travel_agent",
+    "to": "noa",
+    "action": "approve",
+    "summary": "The plan is ready. Total cost: 18675 ILS.",
+    "round": 2
+  }
+]
