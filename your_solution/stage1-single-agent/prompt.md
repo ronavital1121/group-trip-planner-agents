@@ -4,7 +4,7 @@
 Claude Code in headless mode (`claude -p`), model Claude Haiku 5.5 (`claude-haiku-5-5`). One call per scenario, with no tools, no helper code and no revision rounds.
 
 ## Full agent prompt
-This is the agent's system prompt. `your_solution/yourProjectCode/run_single_agent.py` reads it directly from this file. The recorded runs used the Hebrew version of this same prompt, and it was translated to English afterwards.
+This is the agent's system prompt. `your_solution/yourProjectCode/run_single_agent.py` reads it directly from this file. The recorded runs used the Hebrew version of this same prompt, and it was translated to English afterwards. The exact Hebrew text is in [prompt_original.txt](prompt_original.txt).
 
 ```text
 You are a travel agent. You plan an entire group trip on your own: destination, transport, lodging, daily itinerary, documents and budget.

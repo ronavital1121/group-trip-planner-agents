@@ -60,6 +60,9 @@ def readable(text, scn):
     text = re.sub(r"(\d{4}-\d\d-)(\d\d)((?:, \d\d)*,? and \d\d)(?![\d:.,-]*\d| ILS)",
                   lambda m: m[1] + m[2] + re.sub(r"\d\d", lambda d: m[1] + d[0] if m[1] + d[0] in trip else d[0], m[3]), text)
     text = re.sub(rf" \((?:{ID})(?:(?:, | and )(?:{ID}))*\)", "", text)  # "the spa (A-ETH-08)" -> "the spa"
+    text = re.sub(r"\b(trip|snorkeling|spa|cruise|observatory) A-[A-Z]{3}-\d+", r"\1", text)  # "the jeep trip A-ETH-02" -> "the jeep trip"
+    text = re.sub(r"\bFlights (?=T-)", "", text)  # the name already says "flight"
+    text = re.sub(rf"\ban ({ID})", lambda m: ("an " if name(m[1])[0] in "AEIOU" else "a ") + name(m[1]), text)
     text = re.sub(ID, lambda m: name(m.group()), text)
     text = re.sub(r"\b([\w ]+), (?:the )?\1(?=[.,])", r"\1", text, flags=re.I)
     text = re.sub(r"\b(ETH|ATH|LON)\b", lambda m: CITIES[m.group()], text)
@@ -67,6 +70,7 @@ def readable(text, scn):
     text = re.sub(r"((?:Sun|Mon|Tues|Wednes|Thurs|Fri|Satur)day )?(\d{4}-\d\d-\d\d)",
                   lambda m: (m[1] + day(m[2]).split(" ", 1)[1] if m[1] else day(m[2])) if m[2] in trip else (m[1] or "") + day(m[2], False), text)
     text = re.sub(r"(?<![\d-])(0[1-9]|1[0-2])-([0-3]\d)(?![\d-])", lambda m: day(f"{next(iter(trip))[:4]}-{m[1]}-{m[2]}"), text)  # a date without a year
+    text = re.sub(r"\b((Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*day(?: [a-z]+)?) \2 (?=\d)", r"\1 ", text)  # "Friday morning Fri 12 March" -> "Friday morning 12 March"
     for t in scn["travelers"]:
         text = re.sub(rf"\b{t['id']}\b", t["id"].capitalize(), text)
     return re.sub(r"(^|[.:!?] )([a-z])", lambda m: m[1] + m[2].upper(), text) if text[:1].islower() else text
