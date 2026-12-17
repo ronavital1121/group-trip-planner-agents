@@ -398,8 +398,32 @@ def vegetarian_gap(scn, plan):
     return who, (before, max(h[1] for h in hours[before])), (after, min(h[0] for h in hours[after]))
 
 
+TOGETHER_QUESTION = "Is it fine for you to sleep apart from the group, or should everyone stay in your quiet hotel?"
+
+
+def together_note(scn, plan, relaxes=()):
+    """If Noa sleeps in a quiet hotel apart from everyone: the price of moving the same rooms to that hotel, if every limit still holds. Or None."""
+    mine = next((lo for lo in plan["lodging"] if any("noa" in r["traveler_ids"] for r in lo["rooms"])), None)
+    if not mine or len(plan["lodging"]) == 1 or any(len(r["traveler_ids"]) > 1 for r in mine["rooms"]) or not WORLD.hotels[mine["hotel_id"]]["quiet"]:
+        return None
+    together = {**plan, "lodging": [{**mine, "rooms": [r for lo in plan["lodging"] for r in lo["rooms"]]}]}
+    if rule_checker(scn, together, relaxes=relaxes):
+        return None
+    now, then = cost_calculator(scn, plan), cost_calculator(scn, together)
+    change = {i: then["per_traveler"][i] - now["per_traveler"][i] for i in plan["traveler_ids"]}
+    each = ", ".join(f"{i} {abs(c):g} ILS {'more' if c > 0 else 'less'}" if c else f"{i} the same" for i, c in change.items())
+    extra = then["total"] - now["total"]
+    left = " and ".join(lo["hotel_id"] for lo in plan["lodging"] if lo is not mine)
+    night = [t["id"] for t in scn["travelers"] if t["id"] in change and "חיי לילה" in t["wishes"]]
+    give_up = f"The others would give up {left}" + (f", and {' and '.join(night)}, who wants nightlife, would sleep in a quiet hotel." if night else ".")
+    return {"traveler_id": "noa", "issue": TOGETHER_QUESTION,
+            "decision": f"In this plan Noa sleeps in {mine['hotel_id']}, apart from everyone else. All {len(change)} travelers can stay in {mine['hotel_id']} together instead, in the same rooms, "
+                        f"for {abs(extra):g} ILS {'more' if extra >= 0 else 'less'} in total ({then['total']} ILS), and the plan still meets all the limits.",
+            "reason": f"Each person would pay: {each}. {give_up} The data does not say if Noa minds sleeping apart, so this is Noa's choice."}
+
+
 def other_notes(scn, plan, relaxes=()):
-    """More things that code always tells Noa: who shares a room, a long time with no vegetarian restaurant, and that a new passport is not in the price."""
+    """More things that code always tells Noa: who shares a room, the price of staying in one hotel, a long time with no vegetarian restaurant, and that a new passport is not in the price."""
     both = lambda groups: ", ".join(" with ".join(g) for g in groups)
     shared = sorted(sorted(r["traveler_ids"]) for lo in plan["lodging"] for r in lo["rooms"] if len(r["traveler_ids"]) > 1)
     notes = []
@@ -412,6 +436,9 @@ def other_notes(scn, plan, relaxes=()):
         if ways:
             reason += " Other ways to share for the same group price, in the same hotels and with Noa's place unchanged: " + "; ".join(ways) + "."
         notes.append({"traveler_id": "noa", "issue": "Nobody was asked who they want to share a room with.", "decision": f"In this plan these travelers share: {both(shared)}.", "reason": reason})
+    together = together_note(scn, plan, relaxes)
+    if together:
+        notes.append(together)
     gap = vegetarian_gap(scn, plan)
     if gap:
         who, (closes, at), (opens, again) = gap

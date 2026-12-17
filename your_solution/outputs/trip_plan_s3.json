@@ -364,6 +364,12 @@
       "issue": "Nobody was asked who they want to share a room with.",
       "decision": "In this plan these travelers share: dana with itai, ran with yael.",
       "reason": "The data does not say who is comfortable sharing with whom, so please ask the travelers before booking. Other ways to share for the same group price, in the same hotels and with Noa's place unchanged: dana with ran, itai with yael (itai moves to H-ETH-3, ran moves to H-ETH-2, itai pays 640 ILS less, ran pays 640 ILS more); dana with yael, itai with ran (itai moves to H-ETH-3, yael moves to H-ETH-2, itai pays 640 ILS less, yael pays 640 ILS more)."
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "Is it fine for you to sleep apart from the group, or should everyone stay in your quiet hotel?",
+      "decision": "In this plan Noa sleeps in H-ETH-1, apart from everyone else. All 5 travelers can stay in H-ETH-1 together instead, in the same rooms, for 2880 ILS more in total (20245 ILS), and the plan still meets all the limits.",
+      "reason": "Each person would pay: noa the same, dana 400 ILS more, itai 400 ILS more, ran 1040 ILS more, yael 1040 ILS more. The others would give up H-ETH-2 and H-ETH-3, and itai, who wants nightlife, would sleep in a quiet hotel. The data does not say if Noa minds sleeping apart, so this is Noa's choice."
     }
   ],
   "budget": {

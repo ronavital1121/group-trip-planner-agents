@@ -30,6 +30,7 @@ Code writes these, so they are never missing and the numbers are right:
 - How much of the group budget is not used, or how much the plan is over it, and how much of that cannot be avoided.
 - What each traveler costs, and how many meals are planned. Other meals are an extra cost.
 - Who shares a room, that nobody was asked about it, and other ways to share for the same group price.
+- If Noa sleeps in a quiet hotel apart from everyone, and all of them can stay there within the limits: the price of that, as a question to her.
 - If no restaurant suits a vegetarian for a full day or more, from when until when.
 - If a passport has to be renewed, that the price of the renewal is not included.
 - In `question_for_human`: every option that was left out, with its lowest cost and the reason. If a destination becomes possible only when one traveler stays home, this is also mentioned, but the team does not plan it and does not suggest who.

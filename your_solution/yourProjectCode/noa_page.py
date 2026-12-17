@@ -118,7 +118,7 @@ def plan_lines(scn, plan, level="##", fold=False):
     if fold:
         out += ["<details>", f"<summary>Open the full list ({len(plan['tradeoffs'])} notes)</summary>", ""]
     for i in everyone:
-        mine = [t for t in plan["tradeoffs"] if t["traveler_id"] == i]
+        mine = [t for t in plan["tradeoffs"] if t["traveler_id"] == i and (fold or t["issue"] != tools.TOGETHER_QUESTION)]
         if mine:
             out += [f"**{'Noa, and the whole group' if i == 'noa' else i.capitalize()}**", ""]
             out += [f"- **{readable(t['issue'], scn)}** {readable(t['decision'], scn)} *Why:* {readable(t['reason'], scn)}" for t in mine] + [""]
@@ -183,11 +183,20 @@ def other_destinations(scn, plan):
     return out + [f"| {label} | " + " | ".join(f(d, c) for d, c in columns.items()) + " |" for label, f in rows.items()] + [""]
 
 
+def together_question(scn, plan):
+    """This note is a question that only Noa can answer, so it opens the page."""
+    out = []
+    for t in plan["tradeoffs"]:
+        if t["issue"] == tools.TOGETHER_QUESTION:
+            out += ["## A question for you", "", f"**{t['issue']}** {readable(t['decision'], scn)}", "", readable(t["reason"], scn), ""]
+    return out
+
+
 def page(scn, result):
     dates = tools.trip_dates(scn)
     when = f"{day(dates[0])} to {day(dates[-1])} {dates[-1].year}"
     if result["status"] == "feasible":
-        out = [f"# Trip to {CITIES[result['destination']]}, {when}", "", "The plan meets all the limits.", ""] + other_destinations(scn, result) + plan_lines(scn, result)
+        out = [f"# Trip to {CITIES[result['destination']]}, {when}", "", "The plan meets all the limits.", ""] + together_question(scn, result) + other_destinations(scn, result) + plan_lines(scn, result)
     else:
         out = [f"# Noa, we need your decision: {when}", "", "No plan meets all the limits, so nothing was chosen for you.", "", "## The question", ""]
         out += question_lines(scn, result["alternatives"])

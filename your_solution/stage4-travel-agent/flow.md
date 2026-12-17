@@ -87,4 +87,6 @@ A second external review found that the s2 plan did not say how long Itai, who i
 
 The same review said that the question in s4 was hard to read. Now code opens Noa's page with a short question. It says next to the price of Athens that the new passport is not included, and shows how much of the extra cost of London cannot be avoided. The full question and the long lists of notes are still on the page, and open with a click.
 
+In s1 and s3 Noa sleeps in the quiet hotel, apart from the whole group. The plans said so, but they did not say that everyone can stay there together within all the limits. The data does not say what matters more to her, so we did not change the plans. Now Noa's page opens with this question and its price.
+
 Code writes these notes, like the notes about money. We added them to the finished plans without running the agents again, so the plans themselves did not change. The traces are the original record of the run, so they do not have these notes. In a new run they are added automatically.
