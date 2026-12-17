@@ -366,6 +366,12 @@
       "issue": "Nobody was asked who they want to share a room with.",
       "decision": "In this plan these travelers share: dana with itai, ran with yael.",
       "reason": "The data does not say who is comfortable sharing with whom, so please ask the travelers before booking. Other ways to share for the same group price, in the same hotels and with Noa's place unchanged: dana with yael, itai with ran (itai moves to H-ETH-3, yael moves to H-ETH-2, itai pays 640 ILS less, yael pays 640 ILS more)."
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "No restaurant suits a vegetarian from 2027-03-12 at 15:00 until 2027-03-14 at 12:00.",
+      "decision": "Food for itai in that time, including dinner on 2027-03-12, has to be arranged before the trip.",
+      "reason": "In the data, every restaurant with vegetarian food is closed in that time. Hotel breakfast is included."
     }
   ],
   "budget": {

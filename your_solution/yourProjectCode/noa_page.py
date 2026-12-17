@@ -80,7 +80,7 @@ def people(ids, everyone):
     return "Everyone" if set(ids) == set(everyone) else ", ".join(i.capitalize() for i in ids)
 
 
-def plan_lines(scn, plan, level="##"):
+def plan_lines(scn, plan, level="##", fold=False):
     everyone, cost = plan["traveler_ids"], tools.cost_calculator(scn, plan)
     out = [f"{level} Getting there and back", "", "| Date | Trip | Who |", "|---|---|---|"]
     for t in plan["transport"]:
@@ -115,11 +115,46 @@ def plan_lines(scn, plan, level="##"):
         out.append(f"| {i.capitalize()} | {money(cost['per_traveler'][i])} | {money(caps[i]) if caps[i] else 'None'} | {meals} |")
 
     out += ["", f"{level} What you give up, and what else you can choose", ""]
+    if fold:
+        out += ["<details>", f"<summary>Open the full list ({len(plan['tradeoffs'])} notes)</summary>", ""]
     for i in everyone:
         mine = [t for t in plan["tradeoffs"] if t["traveler_id"] == i]
         if mine:
             out += [f"**{'Noa, and the whole group' if i == 'noa' else i.capitalize()}**", ""]
             out += [f"- **{readable(t['issue'], scn)}** {readable(t['decision'], scn)} *Why:* {readable(t['reason'], scn)}" for t in mine] + [""]
+    return out + (["</details>", ""] if fold else [])
+
+
+def passport_renewals(scn, plan):
+    needed = str(tools.passport_needed_until(scn, plan["destination"]))
+    return [t["id"].capitalize() for t in scn["travelers"] if "passport" in plan["relaxes"] and t["id"] in plan["traveler_ids"] and t["passport_expires"] < needed]
+
+
+def question_lines(scn, plans):
+    """The question in short, from the plans and the data. The full question of the team comes after it, folded."""
+    budget, check = scn["group_budget_ils"], tools.destination_check(scn)
+    out = ["**Which option do you prefer?**", ""]
+    for n, p in enumerate(plans, 1):
+        total, low = p["budget"]["total"], check[p["destination"]]["lowest_cost_without_activities"]
+        text = f"{n}. **{CITIES[p['destination']]}, {money(total)}.** {'. '.join(GIVES_UP[r] for r in p['relaxes'])}."
+        renew = passport_renewals(scn, p)
+        if renew:
+            text += (f" It is the passport of {' and '.join(renew)}, and it must be valid until at least {day(tools.passport_needed_until(scn, p['destination']), False)}."
+                     f" **The price of the new passport is not included**, and only {money(budget - total)} of the group budget is left.")
+        elif total <= budget:
+            text += f" {money(budget - total)} of the group budget is left."
+        else:
+            text += (f" The plan is {money(total - budget)} over the group budget. At least {money(low - budget)} of that cannot be avoided."
+                     f" The other {money(total - low)} is the team's choice and can be reduced.")
+        out.append(text)
+    planned = {(p["destination"], len(p["traveler_ids"])) for p in plans}
+    smaller = [f"- {CITIES[o['destination']]} without {' and '.join(i.capitalize() for i in o['left_out'])}: from {money(o['lowest_cost_without_activities'])} before activities."
+               for o in tools.relaxation_options(scn) if o["left_out"] and (o["destination"], len(o["traveler_ids"])) not in planned]
+    for dest, prices in tools.smaller_group_options(scn).items():
+        who = "one traveler, whoever it is" if len(prices) == len(scn["travelers"]) else "one of these travelers: " + ", ".join(i.capitalize() for i in prices)
+        smaller.append(f"- {CITIES[dest]} without {who}: from {money(min(prices.values()))} before activities. We do not suggest who would stay home.")
+    if smaller:
+        out += ["", "Also possible, but not planned, because not everyone would come:", ""] + smaller
     return out
 
 
@@ -154,8 +189,9 @@ def page(scn, result):
     if result["status"] == "feasible":
         out = [f"# Trip to {CITIES[result['destination']]}, {when}", "", "The plan meets all the limits.", ""] + other_destinations(scn, result) + plan_lines(scn, result)
     else:
-        out = [f"# Noa, we need your decision: {when}", "", "No plan meets all the limits, so nothing was chosen for you.", "", "## The question", "",
-               readable(result["question_for_human"], scn), "", "## Why no plan works", ""]
+        out = [f"# Noa, we need your decision: {when}", "", "No plan meets all the limits, so nothing was chosen for you.", "", "## The question", ""]
+        out += question_lines(scn, result["alternatives"])
+        out += ["", "<details>", "<summary>The full question, as saved in the plan</summary>", "", readable(result["question_for_human"], scn), "", "</details>", "", "## Why no plan works", ""]
         for dest, r in tools.destination_check(scn).items():
             out.append(f"- **{CITIES[dest]}:** " + readable("; ".join(p["reason"] + (f" ({', '.join(p['traveler_ids'])})" if p.get("traveler_ids") else "") for p in r["problems"]), scn) + ".")
         plans, budget = result["alternatives"], scn["group_budget_ils"]
@@ -164,7 +200,7 @@ def page(scn, result):
         rows = {
             "What has to change": lambda p: "; ".join(GIVES_UP[r] for r in p["relaxes"]),
             "Total cost": lambda p: money(p["budget"]["total"]),
-            f"Compared with the budget of {money(budget)}": lambda p: money(abs(gap(p))) + (" over" if gap(p) > 0 else " left"),
+            f"Compared with the budget of {money(budget)}": lambda p: money(abs(gap(p))) + (" over" if gap(p) > 0 else " left") + (", before the price of a new passport" if passport_renewals(scn, p) else ""),
             "Who travels": lambda p: people(p["traveler_ids"], [t["id"] for t in scn["travelers"]]),
             "Quiet hotel for Noa": lambda p: "Yes" if quiet(p) else "No",
             "Shared restaurant meals": lambda p: str(sum(ITEMS[i["activity_id"]]["category"] == "food" and len(i["traveler_ids"]) == len(p["traveler_ids"]) for d in p["days"] for i in d["items"])),
@@ -172,7 +208,7 @@ def page(scn, result):
         out += ["", "## The options side by side", "", "| | " + " | ".join(f"{n}. {CITIES[p['destination']]}" for n, p in enumerate(plans, 1)) + " |", "|---" * (len(plans) + 1) + "|"]
         out += [f"| {label} | " + " | ".join(f(p) for p in plans) + " |" for label, f in rows.items()] + [""]
         for n, p in enumerate(plans, 1):
-            out += [f"## Option {n}: {CITIES[p['destination']]}", ""] + plan_lines(scn, p, "###")
+            out += [f"## Option {n}: {CITIES[p['destination']]}", ""] + plan_lines(scn, p, "###", fold=True)
     return "\n".join(out).rstrip() + "\n"
 
 

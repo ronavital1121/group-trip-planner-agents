@@ -385,8 +385,21 @@ def same_price_sharing(scn, plan, relaxes=()):
     return sorted(found.values(), key=lambda r: (len(r["change_in_cost"]), len(r["moves"]), r["pairs"]))
 
 
+def vegetarian_gap(scn, plan):
+    """The time around a full day when no restaurant in the data is open for the vegetarians: (who, closed from, open again), or None."""
+    who = [t["id"] for t in scn["travelers"] if t["id"] in plan["traveler_ids"] and t["dietary"] == "vegetarian"]
+    places = [a for a in WORLD.acts.values() if a["city"] == plan["destination"] and a["category"] == "food" and a["vegetarian_ok"]]
+    hours = {d: [h for h in (opening(a, d) for a in places) if h] for d in trip_dates(scn)}
+    days = list(hours)
+    closed = [n for n, d in enumerate(days) if not hours[d]]
+    if not who or not closed or closed[0] == 0 or closed[-1] == len(days) - 1 or len(closed) != closed[-1] - closed[0] + 1:
+        return None
+    before, after = days[closed[0] - 1], days[closed[-1] + 1]
+    return who, (before, max(h[1] for h in hours[before])), (after, min(h[0] for h in hours[after]))
+
+
 def other_notes(scn, plan, relaxes=()):
-    """Two more things that code always tells Noa: who shares a room, and that a new passport is not in the price."""
+    """More things that code always tells Noa: who shares a room, a long time with no vegetarian restaurant, and that a new passport is not in the price."""
     both = lambda groups: ", ".join(" with ".join(g) for g in groups)
     shared = sorted(sorted(r["traveler_ids"]) for lo in plan["lodging"] for r in lo["rooms"] if len(r["traveler_ids"]) > 1)
     notes = []
@@ -399,6 +412,12 @@ def other_notes(scn, plan, relaxes=()):
         if ways:
             reason += " Other ways to share for the same group price, in the same hotels and with Noa's place unchanged: " + "; ".join(ways) + "."
         notes.append({"traveler_id": "noa", "issue": "Nobody was asked who they want to share a room with.", "decision": f"In this plan these travelers share: {both(shared)}.", "reason": reason})
+    gap = vegetarian_gap(scn, plan)
+    if gap:
+        who, (closes, at), (opens, again) = gap
+        notes.append({"traveler_id": "noa", "issue": f"No restaurant suits a vegetarian from {closes} at {at} until {opens} at {again}.",
+                      "decision": f"Food for {', '.join(who)} in that time, including dinner on {closes}, has to be arranged before the trip.",
+                      "reason": "In the data, every restaurant with vegetarian food is closed in that time. Hotel breakfast is included."})
     if "passport" in relaxes:
         needed = str(passport_needed_until(scn, plan["destination"]))
         who = [t["id"] for t in scn["travelers"] if t["id"] in plan["traveler_ids"] and t["passport_expires"] < needed]
