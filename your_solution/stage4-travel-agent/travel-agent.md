@@ -12,7 +12,7 @@ A model can forget a rule or miscount, so everything that must happen every time
 |---|---|
 | Order, rounds, stopping, the trace, final costs, the output files, and a readable page for Noa | Splits the budget between transport and lodging, and activities |
 | Proves that a scenario has no valid plan, and lists the limits that could be given up | Chooses which 2 or 3 options are worth showing to Noa |
-| Writes `violated_constraints`, and the notes about money: what is not used, the cost of each traveler and the number of meals | Writes the one question for Noa |
+| Writes `violated_constraints`, and the notes that every plan needs: the money that is not used, the cost of each traveler, the number of meals, and who shares a room | Writes the one question for Noa |
 | Adds every option that was left out to the question | Gives the reason why it was left out |
 
 ## Order and dependencies

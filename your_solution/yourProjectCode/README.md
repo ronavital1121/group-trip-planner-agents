@@ -18,5 +18,6 @@ Run everything from the repo root.
 | `llm.py` | Sends a message to the model. The prompts are read from the `agent.md` files |
 | `noa_page.py` | Turns a plan into a readable page for Noa. No model is called |
 | `test_tools.py` | Compares our rule checks with the official validator. No model is called |
+| `test_failures.py` | Checks what happens when an agent fails, with fake agents. Last result: `test_failures_result.txt`. No model is called |
 | `run_single_agent.py`, `check_single_agent.py` | The single agent of Stage 1 |
 | `compare_teams.py` | The comparison of two team designs in Stage 2 |

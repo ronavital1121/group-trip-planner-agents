@@ -12,7 +12,7 @@
     "agent": "travel_agent",
     "to": "team",
     "action": "propose",
-    "summary": "Sets the budget frame before booking: 12500 ILS for transport and lodging, 5000 ILS for activities. Only ETH is currently possible, and 12,500 covers the quiet hotel H-ETH-1 (two doubles and one single) with two-way flights. The remaining 5,000 is about 1,000 per person for activities and meals over the 5 days, and in a double room Ran would have about 840 left under his 3,200 cap.",
+    "summary": "Sets the budget frame before booking: 10500 ILS for transport and lodging, 7000 ILS for activities. Logistics can cover flights both ways (2800) plus a room mix with Noa in the quiet hotel (6720), with room to spare. The remaining 7000 is about 1400 per person for activities and meals over 5 days, and Ran can stay within 3200 by taking a cheaper room.",
     "round": 1
   },
   {
@@ -20,7 +20,7 @@
     "agent": "travel_agent",
     "to": "logistics",
     "action": "propose",
-    "summary": "Asks Logistics for transport, hotels and documents, up to 12500 ILS.",
+    "summary": "Asks Logistics for transport, hotels and documents, up to 10500 ILS.",
     "round": 1
   },
   {
@@ -28,7 +28,7 @@
     "agent": "logistics",
     "to": "travel_agent",
     "action": "propose",
-    "summary": "ETH, T-ETH-F1 and T-ETH-R2. H-ETH-1: double (noa + dana); H-ETH-2: single (itai), double (ran + yael). Cost so far: 11200 ILS.",
+    "summary": "ETH, T-ETH-F1 and T-ETH-R2. H-ETH-1: single (noa); H-ETH-2: double (dana + itai); H-ETH-3: double (ran + yael). Cost so far: 9520 ILS.",
     "round": 1
   },
   {
@@ -43,21 +43,53 @@
     "step": 6,
     "agent": "control",
     "to": "travel_agent",
+    "action": "approve",
+    "summary": "The logistics proposal meets the rules, and its reasons are true.",
+    "round": 1
+  },
+  {
+    "step": 7,
+    "agent": "travel_agent",
+    "to": "itinerary",
+    "action": "propose",
+    "summary": "Passes the approved logistics to Itinerary, with 7980 ILS for activities.",
+    "round": 1
+  },
+  {
+    "step": 8,
+    "agent": "itinerary",
+    "to": "travel_agent",
+    "action": "propose",
+    "summary": "2027-03-11: A-ETH-08, A-ETH-06, A-ETH-07; 2027-03-12: A-ETH-06, A-ETH-04, A-ETH-07; 2027-03-13: A-ETH-01, A-ETH-10; 2027-03-14: A-ETH-03, A-ETH-06; 2027-03-15: A-ETH-02, A-ETH-06. Total cost: 16220 ILS.",
+    "round": 1
+  },
+  {
+    "step": 9,
+    "agent": "travel_agent",
+    "to": "control",
+    "action": "propose",
+    "summary": "Passes the full plan to Control for checking.",
+    "round": 1
+  },
+  {
+    "step": 10,
+    "agent": "control",
+    "to": "travel_agent",
     "action": "veto",
-    "summary": "1 problem(s). false_reason: tradeoffs[1] says \"Noa could take it, but H-ETH-2 is not quiet; Dana would then need to move to H-ETH-2, sharing with Yael, while Itai shared with Ran.\". Dana does not need to move. In room_swaps, swapping noa and itai is ok: Noa takes the single at H-ETH-2 and Itai takes her place in the double at H-ETH-1 with Dana. Dana stays at H-ETH-1, the group total stays 11200 and no cap or step limit is broken.",
+    "summary": "1 problem(s). false_reason: tradeoffs[1] says \"Dana, Itai, Ran or Yael could take it instead at the same group total.\". The group total stays 16220, but Ran cannot take the single in this plan. The room swap noa/ran is ok: false, because Ran's cost would be 4360 against his cap of 3200. The note that he would have 240 ILS left for activities does not say that his planned activities cost 1400 (2720 total minus 1320 for transport and room). The swaps with Dana, Itai and Yael are within all limits.",
     "round": 1,
     "vetoes": [
       {
         "rule": "false_reason",
-        "item_id": "H-ETH-2",
-        "traveler_id": "itai",
-        "reason": "tradeoffs[1] says \"Noa could take it, but H-ETH-2 is not quiet; Dana would then need to move to H-ETH-2, sharing with Yael, while Itai shared with Ran.\". Dana does not need to move. In room_swaps, swapping noa and itai is ok: Noa takes the single at H-ETH-2 and Itai takes her place in the double at H-ETH-1 with Dana. Dana stays at H-ETH-1, the group total stays 11200 and no cap or step limit is broken.",
+        "item_id": "H-ETH-1",
+        "traveler_id": "noa",
+        "reason": "tradeoffs[1] says \"Dana, Itai, Ran or Yael could take it instead at the same group total.\". The group total stays 16220, but Ran cannot take the single in this plan. The room swap noa/ran is ok: false, because Ran's cost would be 4360 against his cap of 3200. The note that he would have 240 ILS left for activities does not say that his planned activities cost 1400 (2720 total minus 1320 for transport and room). The swaps with Dana, Itai and Yael are within all limits.",
         "return_to": "logistics"
       }
     ]
   },
   {
-    "step": 7,
+    "step": 11,
     "agent": "travel_agent",
     "to": "logistics",
     "action": "revise",
@@ -65,43 +97,11 @@
     "round": 2
   },
   {
-    "step": 8,
+    "step": 12,
     "agent": "logistics",
     "to": "travel_agent",
     "action": "revise",
-    "summary": "ETH, T-ETH-F1 and T-ETH-R2. H-ETH-1: double (noa + dana); H-ETH-2: single (itai), double (ran + yael). Cost so far: 11200 ILS.",
-    "round": 2
-  },
-  {
-    "step": 9,
-    "agent": "travel_agent",
-    "to": "control",
-    "action": "propose",
-    "summary": "Passes the logistics proposal to Control for checking.",
-    "round": 2
-  },
-  {
-    "step": 10,
-    "agent": "control",
-    "to": "travel_agent",
-    "action": "approve",
-    "summary": "The logistics proposal meets the rules, and its reasons are true.",
-    "round": 2
-  },
-  {
-    "step": 11,
-    "agent": "travel_agent",
-    "to": "itinerary",
-    "action": "propose",
-    "summary": "Passes the approved logistics to Itinerary, with 6300 ILS for activities.",
-    "round": 2
-  },
-  {
-    "step": 12,
-    "agent": "itinerary",
-    "to": "travel_agent",
-    "action": "propose",
-    "summary": "2027-03-11: A-ETH-06, A-ETH-08, A-ETH-07; 2027-03-12: A-ETH-03, A-ETH-06, A-ETH-07; 2027-03-13: A-ETH-01, A-ETH-07; 2027-03-14: A-ETH-04, A-ETH-10; 2027-03-15: A-ETH-02, A-ETH-06. Total cost: 16830 ILS.",
+    "summary": "ETH, T-ETH-F1 and T-ETH-R2. H-ETH-1: single (noa); H-ETH-2: double (dana + itai); H-ETH-3: double (ran + yael). Cost so far: 9520 ILS.",
     "round": 2
   },
   {
@@ -125,7 +125,7 @@
     "agent": "travel_agent",
     "to": "noa",
     "action": "approve",
-    "summary": "The plan is ready. Total cost: 16830 ILS.",
+    "summary": "The plan is ready. Total cost: 16220 ILS.",
     "round": 2
   }
 ]

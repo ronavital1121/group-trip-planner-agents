@@ -47,6 +47,7 @@ You receive one JSON message:
   - comparison: every possible destination, measured in the same way. fair_example is a valid arrangement there, and it may split the group between hotels.
   - transport_options: the real cost of the same plan with every outbound + return pair, for the group and for travelers with a personal cap. These totals already remove the fare that is replaced.
   - room_swaps: what happens if two travelers trade places. "ok": true means the swap stays within all the limits.
+  - cheaper_rooms: another way to divide the rooms of the same hotels that costs the group less and stays within all the limits, or null. change_in_cost is the difference for each traveler.
   - activities: what each one is, and its hours on each trip date.
 
 Task 1, reason_checks. For every tradeoff, read issue, decision and reason, and compare each factual claim with the data: dates, prices, differences, names, steps, opening days, types of food, and causes.
@@ -76,15 +77,16 @@ Answer with one JSON object and nothing else. Include every index exactly once. 
 ## Tests
 Run from the repo root: `python your_solution/yourProjectCode/control.py <input.json> <output.json>`
 
-These are the results with the final prompt.
+These are the results with the final prompt. The output of all 16 runs is in `runs/`.
 
 | Test | Runs | Result |
 |---|---|---|
 | The Stage 1 plan for s2 (`test_input.json`, `test_output.json`) | 4 | Vetoed every time |
 | The same plan with corrected tradeoffs (`test_input_approved.json`, `test_output_approved.json`) | 4 | Approved every time, so it does not veto for no reason |
-| The s1 plan from our first full run, with an unfair comparison to London (`test_input_unfair.json`, `test_output_unfair.json`) | 4 | Vetoed every time, both for the unfair sentence and for the missing price |
+| The s1 plan from our first full run, with an unfair comparison to London (`test_input_unfair.json`, `test_output_unfair.json`) | 4 | Vetoed every time, both for the unfair sentence and for missing facts: the price of London and a cheaper room division |
+| An s3 plan that we had published, which hides a cheaper room division (`test_input_hidden_rooms.json`, `test_output_hidden_rooms.json`) | 4 | Vetoed every time, only for that |
 
-In the first three runs of the Stage 1 plan we read every veto: all 4 failures from our Stage 1 log were found each time.
+We read every veto of the Stage 1 plan: all 4 failures from our Stage 1 log were found in each of the 4 runs.
 
 The budget frame in the s2 inputs was set by hand, because we tested this agent before the Travel Agent was built.
 
@@ -93,5 +95,7 @@ The budget frame in the s2 inputs was set by hand, because we tested this agent 
 - Calculating the facts in code first lets the model compare claims with numbers instead of doing the math.
 - Control found a mistake that we had missed in Stage 1: "All her other activities are quiet", when Noa also eats at a restaurant that is not marked as quiet (`A-ETH-06`).
 - **It can also miss things.** With an earlier prompt it approved our corrected plan 3 times, although one sentence still gave a wrong cause for Yael's single room. After we added one line about the budget frame, it found that sentence 3 times out of 3. We then fixed the sentence.
+- **Control cannot find what the facts do not show.** It approved plans that hid a cheaper room division, because our code compared only swaps between two people. After we added `cheaper_rooms`, it vetoed the same plan 4 times out of 4.
+- **It can be too strict.** It once vetoed "the lowest room total for these three hotels", although the cheaper division uses only two of them, so the sentence is true.
 - **Control must get everything the planners get.** At first it did not know about the budget frame, so it vetoed a true statement about it.
 - A veto has to return to the agent that wrote the reason. When the model chose, it once sent a Logistics reason to Itinerary, which could not fix it. Now each tradeoff has an `author`, and code decides.

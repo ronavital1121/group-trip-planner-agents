@@ -40,10 +40,9 @@
       "check_out": "2027-03-11",
       "rooms": [
         {
-          "room_type": "double",
+          "room_type": "single",
           "traveler_ids": [
-            "noa",
-            "dana"
+            "noa"
           ]
         }
       ]
@@ -54,8 +53,9 @@
       "check_out": "2027-03-11",
       "rooms": [
         {
-          "room_type": "single",
+          "room_type": "double",
           "traveler_ids": [
+            "dana",
             "itai"
           ]
         },
@@ -102,6 +102,7 @@
           "start": "20:30",
           "end": "23:30",
           "traveler_ids": [
+            "dana",
             "itai",
             "ran",
             "yael"
@@ -126,14 +127,22 @@
         },
         {
           "activity_id": "A-ETH-06",
-          "start": "19:00",
-          "end": "20:30",
+          "start": "18:00",
+          "end": "19:30",
           "traveler_ids": [
             "noa",
             "dana",
             "itai",
             "ran",
             "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-10",
+          "start": "21:00",
+          "end": "23:30",
+          "traveler_ids": [
+            "itai"
           ]
         }
       ]
@@ -148,15 +157,14 @@
           "traveler_ids": [
             "noa",
             "dana",
-            "itai",
             "ran",
             "yael"
           ]
         },
         {
           "activity_id": "A-ETH-06",
-          "start": "18:30",
-          "end": "20:00",
+          "start": "13:30",
+          "end": "15:00",
           "traveler_ids": [
             "noa",
             "dana",
@@ -166,10 +174,11 @@
           ]
         },
         {
-          "activity_id": "A-ETH-10",
-          "start": "21:00",
+          "activity_id": "A-ETH-07",
+          "start": "20:30",
           "end": "23:30",
           "traveler_ids": [
+            "dana",
             "itai",
             "ran",
             "yael"
@@ -205,10 +214,11 @@
           ]
         },
         {
-          "activity_id": "A-ETH-07",
-          "start": "20:30",
+          "activity_id": "A-ETH-10",
+          "start": "21:00",
           "end": "23:30",
           "traveler_ids": [
+            "dana",
             "itai",
             "ran",
             "yael"
@@ -221,8 +231,8 @@
       "items": [
         {
           "activity_id": "A-ETH-03",
-          "start": "10:30",
-          "end": "12:30",
+          "start": "10:00",
+          "end": "12:00",
           "traveler_ids": [
             "noa",
             "itai",
@@ -232,8 +242,8 @@
         },
         {
           "activity_id": "A-ETH-06",
-          "start": "13:00",
-          "end": "14:30",
+          "start": "12:30",
+          "end": "14:00",
           "traveler_ids": [
             "noa",
             "dana",
@@ -249,104 +259,104 @@
   "tradeoffs": [
     {
       "traveler_id": "noa",
-      "issue": "Noa wants quiet and Itai wants nightlife.",
-      "decision": "The group is split. Noa and Dana stay at the quiet beach resort H-ETH-1. Itai, Ran and Yael stay at H-ETH-2, in the entertainment centre.",
-      "reason": "Noa gets a quiet hotel and Itai is opposite the bars. The price is that the group does not sleep under one roof. H-ETH-1 has no steps, which also suits Dana's limit of 10."
+      "issue": "Noa wants quiet, while Itai wants nightlife.",
+      "decision": "The group is split: Noa stays in the quiet beach resort H-ETH-1, and the other four stay in H-ETH-2 in the entertainment area.",
+      "reason": "Noa gets quiet and Itai is opposite the bars. The price is that Noa does not stay in the same hotel as the rest of the group."
     },
     {
       "traveler_id": "noa",
-      "issue": "LON was also possible.",
-      "decision": "ETH was chosen. LON remains an option Noa can choose instead.",
-      "reason": "Without activities, a LON arrangement costs 22685 ILS and would leave 15315 ILS of the group budget for activities. On the same basis, this ETH plan's flights and rooms cost 11200 ILS and leave 26800 ILS for activities. LON offers a trip abroad. ETH has longer first and last days: from 08:55 and until 16:00, against 11:45 and 13:15 in LON. ETH also needs no entry document. The budget covers both, so this is a preference."
+      "issue": "Noa has the only single room.",
+      "decision": "Noa sleeps alone in H-ETH-1 for 2400 ILS, which is 600 ILS more than her share of a double there (1800 ILS).",
+      "reason": "This is the cheapest division of rooms for H-ETH-1 and H-ETH-2 with Noa in the quiet hotel. Dana, Itai, Ran or Yael could take a single instead, in H-ETH-2, with Noa sharing a double in H-ETH-1. That person would pay 2000 ILS instead of 1400 ILS. For example, with Noa and Dana in H-ETH-1 and Itai alone in H-ETH-2, the group pays 400 ILS more: Noa pays 600 ILS less, Itai 600 ILS more and Dana 400 ILS more. If Ran took the single in H-ETH-2, he would have 5440 ILS of his personal budget left for activities."
+    },
+    {
+      "traveler_id": "ran",
+      "issue": "Ran has a personal budget of 8000 ILS.",
+      "decision": "Ran shares a double with Yael in H-ETH-2. His room and flights cost 1960 ILS, leaving 6040 ILS for activities.",
+      "reason": "A cheaper choice is the hostel H-ETH-3 for Ran and Yael, which would save each of them 640 ILS (1280 ILS together). H-ETH-2 was preferred because it has 3 stars rather than 2, has 4 steps rather than 24, and keeps the group in two hotels rather than three."
+    },
+    {
+      "traveler_id": "dana",
+      "issue": "Dana cannot climb more than 10 steps, and her hotel is noisy in the evenings.",
+      "decision": "Dana shares a double with Itai in H-ETH-2, which has 4 steps and is opposite the bars.",
+      "reason": "H-ETH-2 is within Dana's step limit. If Dana would rather have a quiet hotel, she can share a double with Noa in H-ETH-1, which has no steps. Itai would then need a single in H-ETH-2."
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "Itai wants nightlife.",
+      "decision": "Itai stays in H-ETH-2, in the entertainment area opposite the bars, and shares a room with Dana.",
+      "reason": "This puts Itai close to the nightlife while Noa stays somewhere quiet. A single room for Itai in H-ETH-2 would cost him 600 ILS more."
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "Flights or buses.",
+      "decision": "Everyone flies out on T-ETH-F1 and back on T-ETH-R2, at 560 ILS per person.",
+      "reason": "Buses both ways (T-ETH-B1 and T-ETH-B2) cost 240 ILS per person, saving 1600 ILS for the group. With the flights, activities can start at 08:55 instead of 13:30 on the first day and run until 16:00 instead of 08:00 on the last day."
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "London was also possible.",
+      "decision": "ETH was chosen over LON.",
+      "reason": "A good arrangement in LON, with Noa in a quiet hotel, costs 22685 ILS before activities and leaves 15315 ILS of the group budget, with 3735 ILS of Ran's personal budget left. LON offers a trip abroad. This plan costs 10800 ILS, needs no travel documents (LON needs DOC-UK-ETA) and has more usable time: from 08:55 on the first day until 16:00 on the last, compared with 11:45 and 13:15 in that LON arrangement. The group budget covers both, so this is a preference and Noa can choose LON instead."
     },
     {
       "traveler_id": "yael",
-      "issue": "ATH is not possible because of Yael's passport.",
+      "issue": "Athens is not possible because of Yael's passport.",
       "decision": "ATH was ruled out.",
-      "reason": "Yael's passport expires on 2027-05-20, and ATH requires it to be valid until 2027-06-11."
-    },
-    {
-      "traveler_id": "itai",
-      "issue": "Itai has the only single room, and H-ETH-2 is noisy in the evenings.",
-      "decision": "Itai sleeps alone at H-ETH-2.",
-      "reason": "The single costs 2000 ILS, 600 ILS more than a 1400 ILS share of a double there. Ran or Yael could take the single instead, with Itai sharing the double. Noa or Dana could also take it, with the room arrangement changed to match. All of these fit the limits."
-    },
-    {
-      "traveler_id": "ran",
-      "issue": "Ran has a personal budget of 8000 ILS and is in a noisy hotel.",
-      "decision": "Ran shares a double with Yael at H-ETH-2.",
-      "reason": "Ran's room and flights cost 1960 ILS, leaving 6040 ILS for activities. If Ran took the single instead of Itai, the cost would be 2560 ILS, leaving 5440 ILS for activities."
-    },
-    {
-      "traveler_id": "yael",
-      "issue": "Yael is in a noisy hotel, and a cheaper room exists.",
-      "decision": "Yael and Ran stay at H-ETH-2 rather than the hostel H-ETH-3.",
-      "reason": "A double at H-ETH-3 would save 1280 ILS for the two of them. It is a 2-star hostel with 24 steps and no lift, while H-ETH-2 is 3-star with 4 steps."
+      "reason": "ATH requires a passport valid until 2027-06-11, and Yael's expires on 2027-05-20."
     },
     {
       "traveler_id": "noa",
-      "issue": "Flights cost more than buses.",
-      "decision": "Flights both ways: T-ETH-F1 out and T-ETH-R2 back.",
-      "reason": "The flights cost 2800 ILS for everyone. Buses both ways would cost 1200 ILS, saving 1600 ILS. By bus, the first day would start at 13:30 instead of 08:55, and the last day would end at 08:00 instead of 16:00."
+      "issue": "Noa wants quiet and nature, and not every activity gives both.",
+      "decision": "Noa joins the snorkeling (A-ETH-01), spa (A-ETH-08), sunset cruise (A-ETH-04), jeep trip (A-ETH-02) and underwater observatory (A-ETH-03), and skips the nightlife.",
+      "reason": "The jeep trip is nature but is not marked quiet, and the observatory and the restaurant A-ETH-06 are not marked quiet either."
     },
     {
       "traveler_id": "itai",
-      "issue": "Itai wants nightlife, but there is none on Monday 2027-03-08.",
-      "decision": "Nightlife is planned on Sunday, Tuesday and Wednesday for Itai, Ran and Yael.",
-      "reason": "The jeep tour leaves only at 08:00, and it is planned for Tuesday. Keeping Monday night free avoids an early start after a late night."
-    },
-    {
-      "traveler_id": "noa",
-      "issue": "Noa wants quiet and nature, but not every activity is quiet.",
-      "decision": "Noa joins the jeep tour and the underwater observatory, and skips the three nightlife evenings.",
-      "reason": "The jeep tour is a nature activity but is not marked as quiet. The observatory and the vegetarian restaurant are not marked as quiet either. Snorkeling, the spa and the sunset cruise are the quiet activities in the plan."
+      "issue": "Itai wants nightlife, which does not fit well with the 08:00 jeep trip.",
+      "decision": "Itai goes out on each evening from 2027-03-07 to 2027-03-10 and skips the jeep trip on 2027-03-09. On 2027-03-08 he goes out without the others.",
+      "reason": "The jeep trip leaves only at 08:00, the morning after his night out. Dana, Ran and Yael stay in on 2027-03-08 before the trip. On 2027-03-11 the group must finish by 16:00, so there is no nightlife that day."
     },
     {
       "traveler_id": "dana",
-      "issue": "Dana misses the underwater observatory on Thursday 2027-03-11.",
-      "decision": "Dana has no activity while Noa, Itai, Ran and Yael visit it, and joins them for lunch at 13:00.",
-      "reason": "The observatory has 40 spiral steps, and Dana cannot climb more than 10."
-    },
-    {
-      "traveler_id": "dana",
-      "issue": "Dana is not included in the nightlife evenings.",
-      "decision": "Dana's evenings on Sunday, Tuesday and Wednesday have no nightlife.",
-      "reason": "Dana listed no wish for nightlife, and was grouped with Noa. Both nightlife places are within Dana's step limit, so Dana can be added if wanted."
-    },
-    {
-      "traveler_id": "ran",
-      "issue": "Ran is included in all three nightlife evenings without having asked for nightlife.",
-      "decision": "Ran joins Itai on Sunday, Tuesday and Wednesday.",
-      "reason": "This gives Itai company. Ran can skip any of these evenings. Ran's planned activities cost 1630 ILS of the 6040 ILS available."
-    },
-    {
-      "traveler_id": "yael",
-      "issue": "Yael is included in all three nightlife evenings without having asked for nightlife.",
-      "decision": "Yael joins Itai on Sunday, Tuesday and Wednesday.",
-      "reason": "This gives Itai company. Yael can skip any of these evenings."
+      "issue": "Dana cannot join the underwater observatory (A-ETH-03).",
+      "decision": "On 2027-03-11, while Noa, Itai, Ran and Yael visit it, Dana has nothing planned until the shared lunch at 12:30.",
+      "reason": "The observatory has 40 spiral stairs and Dana's limit is 10."
     },
     {
       "traveler_id": "itai",
-      "issue": "The fish restaurant and the meat restaurant are left out.",
-      "decision": "Each planned restaurant meal is at the vegetarian restaurant, five times in the trip, with the whole group together.",
-      "reason": "Itai is vegetarian and cannot join the other two restaurants. The choice keeps the meals shared, at the price of variety for Noa, Dana, Ran and Yael."
+      "issue": "The fish restaurant (A-ETH-05) and the meat restaurant (A-ETH-09) are left out.",
+      "decision": "Every planned meal is at the vegetarian restaurant A-ETH-06, so the same place repeats on each of the five days.",
+      "reason": "Itai is vegetarian and cannot join the other two, and A-ETH-06 lets the whole group eat together. Money is not the reason."
     },
     {
       "traveler_id": "noa",
-      "issue": "The plan has one restaurant meal a day, and some days have long free stretches, especially for Noa and Dana.",
-      "decision": "Other meals apart from the hotel breakfast are not planned. Monday afternoon and Wednesday morning are left free.",
-      "reason": "This keeps a relaxed pace. Apart from meals and nightlife, activities are not repeated. On Thursday the sunset cruise is not possible, because it starts at 17:00 and the day ends at 16:00. Money is not the reason: the planned activities cost 7475 ILS of the 26800 ILS available."
+      "issue": "Only one meal a day is in the plan besides the hotel breakfast.",
+      "decision": "The other lunch or dinner each day is left open, for Noa and the group to arrange or keep free.",
+      "reason": "This keeps the pace relaxed. The restaurants are open on all five days."
     },
     {
       "traveler_id": "noa",
-      "issue": "19325 ILS of the group budget is not used.",
-      "decision": "The plan costs 18675 ILS out of 38000 ILS.",
+      "issue": "The days are not full, and much of the activity budget is unused.",
+      "decision": "There are free hours, including the morning of 2027-03-10 before the 13:00 lunch. The planned activities cost 7655 ILS of the 27200 ILS available.",
+      "reason": "Apart from meals and nightlife, activities are not repeated for the same person, so the choice of new daytime activities is limited."
+    },
+    {
+      "traveler_id": "ran",
+      "issue": "Ran has a limited personal budget.",
+      "decision": "Ran joins the group's daytime activities and three nights out, for 1630 ILS.",
+      "reason": "This is well within the 6040 ILS Ran has for activities, so nothing was left out for him because of money."
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "19545 ILS of the group budget is not used.",
+      "decision": "The plan costs 18455 ILS out of 38000 ILS.",
       "reason": "The team does not add spending only to use up the budget. Noa can keep this money or add to the plan."
     },
     {
       "traveler_id": "noa",
       "issue": "The plan does not cost the same for every traveler.",
-      "decision": "Cost of each traveler: itai 4190 ILS, noa 3700 ILS, dana 3605 ILS, ran 3590 ILS, yael 3590 ILS.",
+      "decision": "Cost of each traveler: noa 4300 ILS, ran 3590 ILS, yael 3590 ILS, dana 3495 ILS, itai 3480 ILS.",
       "reason": "This is transport, an equal share of the room, documents, local transport and the activities each one joins. How to share the cost is Noa's decision."
     },
     {
@@ -354,14 +364,20 @@
       "issue": "The total does not include every meal.",
       "decision": "Planned restaurant meals in the whole trip: noa 5, dana 5, itai 5, ran 5, yael 5.",
       "reason": "Breakfast is included in the hotel. Any other lunch or dinner is an extra cost on top of this plan."
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "Nobody was asked who they want to share a room with.",
+      "decision": "In this plan these travelers share: dana with itai, ran with yael.",
+      "reason": "The data does not say who is comfortable sharing with whom, so please ask the travelers before booking. Other ways to share for the same group price, in the same hotels and with Noa's place unchanged: dana with ran, itai with yael (nobody pays more); dana with yael, itai with ran (nobody pays more)."
     }
   ],
   "budget": {
-    "total": 18675,
+    "total": 18455,
     "by_category": {
       "transport": 2800,
-      "lodging": 8400,
-      "activities": 7475,
+      "lodging": 8000,
+      "activities": 7655,
       "documents": 0,
       "local_transport": 0
     }

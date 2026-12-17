@@ -72,7 +72,7 @@ Answer with one JSON object and nothing else. Write in English, and use IDs. Lis
 ## Tests
 Run from the repo root: `python your_solution/yourProjectCode/planners.py itinerary <input.json> <output.json>`
 
-Saved tests (s2): `test_input.json` and `test_output.json`, and a revision after a veto in `test_input_revision.json` and `test_output_revision.json`. We sent every full plan to Control. These are the last runs.
+Saved tests (s2): `test_input.json` and `test_output.json`, and a revision after a veto in `test_input_revision.json` and `test_output_revision.json`. We sent every full plan to Control. These are the last runs of this agent alone. They were made before Control started to check for cheaper room divisions.
 
 | Test | Runs | Control |
 |---|---|---|

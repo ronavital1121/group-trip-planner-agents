@@ -14,9 +14,9 @@
 
 | Scenario | Result | Plan for Noa |
 |---|---|---|
-| s1 | Eilat, 18,675 of 38,000 ILS | [Read](your_solution/outputs/for_noa/s1.md) |
-| s2 | Eilat, 16,830 of 17,500 ILS | [Read](your_solution/outputs/for_noa/s2.md) |
-| s3 | Eilat, 18,675 of 30,000 ILS | [Read](your_solution/outputs/for_noa/s3.md) |
+| s1 | Eilat, 18,455 of 38,000 ILS | [Read](your_solution/outputs/for_noa/s1.md) |
+| s2 | Eilat, 16,220 of 17,500 ILS | [Read](your_solution/outputs/for_noa/s2.md) |
+| s3 | Eilat, 17,365 of 30,000 ILS | [Read](your_solution/outputs/for_noa/s3.md) |
 | s4 | No plan meets all the limits: 3 alternatives and a question | [Read](your_solution/outputs/for_noa/s4.md) |
 
 ## Where to look

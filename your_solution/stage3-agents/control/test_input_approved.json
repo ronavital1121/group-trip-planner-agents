@@ -246,6 +246,12 @@
         "issue": "There are five travelers and at most two per room, so one person sleeps alone",
         "decision": "A single room in H-ETH-2, with Itai and Ran in the same hotel in a separate double room.",
         "reason": "Five travelers need one single room. Yael pays more for it (3405 ILS in total). Noa, Dana or Itai could take the single room instead within all the limits; Ran could not, because of his cap."
+      },
+      {
+        "traveler_id": "noa",
+        "issue": "The same two hotels with another division of the rooms would cost the group 400 ILS less",
+        "decision": "Noa and Dana share a double in H-ETH-1. The cheaper division is Noa alone in a single in H-ETH-1, Dana and Yael in a double in H-ETH-2, and Itai and Ran in a double in H-ETH-2.",
+        "reason": "In the cheaper division Noa would pay 600 ILS more, Dana 400 ILS less and Yael 600 ILS less, and Dana would move to the hotel that is not quiet. It is within all the limits, so Noa can choose it."
       }
     ]
   }

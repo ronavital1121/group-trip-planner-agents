@@ -12,7 +12,7 @@ import validate as v  # noqa: E402
 
 world = v.World(str(PACK / "data"))
 runs = REPO / "your_solution/stage1-single-agent/runs"
-for raw in sorted([*runs.glob("output_*.json"), *runs.glob("raw_*.txt")]):
+for raw in sorted([*runs.glob("output_*_original.json"), *runs.glob("raw_*.txt")]):
     sid = raw.stem.split("_")[1]
     text = raw.read_text(encoding="utf-8")
     print(f"=== {sid} ===")

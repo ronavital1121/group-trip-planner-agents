@@ -16,7 +16,8 @@ Both teams used the same model (`claude-sonnet-5-5`), the same code facts and th
 | Plans approved in the end | 9 of 9 | 9 of 9 |
 | Violations of a hard rule | 0 | 0 |
 | Runs with at least one veto (all for a false reason) | 4 | 2 |
-| Days without an activity, for any traveler | 0 | 0 |
+| Days with nothing planned at all, for any traveler | 0 | 0 |
+| Days with only meals, for any traveler (out of 225: 9 plans, 5 travelers, 5 days) | 24 | 39 |
 | Activities per person, without meals | 5.9 | 6.1 |
 | Nights out for Itai | 3.3 | 3.8 |
 | Noa in a quiet hotel, with 2 nature activities | Always | Always |
@@ -33,7 +34,9 @@ Both teams used the same model (`claude-sonnet-5-5`), the same code facts and th
 - So what improved the plans since Stage 1 is probably not this split. The other changes were a stronger model, facts calculated by code, and a separate Control Agent. We did not test each of them alone.
 
 ## Limits
-The comparison ran before we added the fair comparison of destinations, so its plans explain London in the old way. Both teams had the same facts, so it does not favor one of them.
+The row about days with only meals was added later, from the same saved runs. An external review noticed that our first count treated a meal as an activity. Team A did better here, but it was not one of the measures we had planned, and the sample is small.
+
+The comparison ran before we added the fair comparison of destinations and the search for a cheaper room division, so its plans explain London in the old way, and some may hide a cheaper division. Both teams had the same facts, so it does not favor one of them.
 
 This is a small sample. All 18 plans went to Eilat, and no run needed a hard-rule fix. The judge is our own Control Agent, which can make mistakes.
 

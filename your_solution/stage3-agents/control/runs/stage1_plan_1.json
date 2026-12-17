@@ -1,0 +1,125 @@
+{
+  "approved": false,
+  "vetoes": [
+    {
+      "rule": "false_reason",
+      "item_id": "A-ETH-06",
+      "traveler_id": "noa",
+      "reason": "tradeoffs[1] says \"All her other activities are quiet.\". Noa is also scheduled at the vegetarian restaurant A-ETH-06 on 2027-03-11, 2027-03-12 and 2027-03-14, and A-ETH-06 is marked quiet: false.",
+      "return_to": "itinerary"
+    },
+    {
+      "rule": "false_reason",
+      "item_id": "A-ETH-05",
+      "traveler_id": "itai",
+      "reason": "tradeoffs[3] says \"The other restaurants in Eilat have only meat dishes, so a shared meal that suits Itai cannot be planned for them on Saturday.\". A-ETH-05 is a fish restaurant, not a meat restaurant (A-ETH-09 is the meat one). The cause is also wrong: on Saturday 2027-03-13 all the restaurants (A-ETH-05, A-ETH-06, A-ETH-09) are closed, so no restaurant meal can be planned for anyone that day.",
+      "return_to": "itinerary"
+    },
+    {
+      "rule": "false_reason",
+      "item_id": "T-ETH-B1",
+      "traveler_id": "ran",
+      "reason": "tradeoffs[4] says \"The flights would have cost him an additional 560 ILS, so his personal cap was kept.\". 560 ILS is the price of the two flights per person, not the extra cost over the buses (240 ILS). Flying both ways adds 320 ILS for Ran, giving 3125 ILS, which is within his 3200 ILS cap. The cap therefore did not require travelling by bus.",
+      "return_to": "logistics"
+    },
+    {
+      "rule": "false_reason",
+      "item_id": "ATH",
+      "traveler_id": "yael",
+      "reason": "tradeoffs[5] says \"Athens requires a passport valid until at least 11 June 2027\". For Athens the passport must be valid until 2027-06-15, which is 3 months after the 2027-03-15 departure.",
+      "return_to": "logistics"
+    },
+    {
+      "rule": "false_reason",
+      "item_id": "H-ETH-2",
+      "traveler_id": "yael",
+      "reason": "tradeoffs[6] says \"Placing her in a shared double room would have raised Ran's cost above the cap, so a single room stays within the group budget.\". Yael can share a double room within all limits. Swapping with Noa or Dana (single cost 3205 ILS for them) or with Itai (single cost 3245 ILS) keeps Ran within his cap and the group total at 14865 ILS. Another division (H-ETH-1 single: noa; H-ETH-2 double: dana, yael; H-ETH-2 double: itai, ran) is also within all limits and costs the group 400 ILS less.",
+      "return_to": "logistics"
+    },
+    {
+      "rule": "missing_reason",
+      "item_id": null,
+      "traveler_id": "yael",
+      "reason": "not mentioned in tradeoffs: yael sleeps alone, and noa, dana, itai could take the single room instead within all the limits",
+      "return_to": "logistics"
+    },
+    {
+      "rule": "missing_reason",
+      "item_id": null,
+      "traveler_id": "noa",
+      "reason": "not mentioned in tradeoffs: the same hotels with another division of the rooms cost the group 400 ILS less, within all the limits: H-ETH-1 single: noa; H-ETH-2 double: dana, yael; H-ETH-2 double: itai, ran. Change in cost of each traveler, in ILS: noa +600, dana -400, yael -600. Noa has to be told the division, how much the group saves, and who pays more",
+      "return_to": "logistics"
+    },
+    {
+      "rule": "missing_reason",
+      "item_id": null,
+      "traveler_id": null,
+      "reason": "not mentioned in tradeoffs: no activity on 2027-03-15 for everyone",
+      "return_to": "itinerary"
+    }
+  ],
+  "reason_checks": [
+    {
+      "index": 0,
+      "verdict": "ok"
+    },
+    {
+      "index": 1,
+      "verdict": "false",
+      "claim": "All her other activities are quiet.",
+      "evidence": "Noa is also scheduled at the vegetarian restaurant A-ETH-06 on 2027-03-11, 2027-03-12 and 2027-03-14, and A-ETH-06 is marked quiet: false.",
+      "item_id": "A-ETH-06",
+      "return_to": "itinerary"
+    },
+    {
+      "index": 2,
+      "verdict": "ok"
+    },
+    {
+      "index": 3,
+      "verdict": "false",
+      "claim": "The other restaurants in Eilat have only meat dishes, so a shared meal that suits Itai cannot be planned for them on Saturday.",
+      "evidence": "A-ETH-05 is a fish restaurant, not a meat restaurant (A-ETH-09 is the meat one). The cause is also wrong: on Saturday 2027-03-13 all the restaurants (A-ETH-05, A-ETH-06, A-ETH-09) are closed, so no restaurant meal can be planned for anyone that day.",
+      "item_id": "A-ETH-05",
+      "return_to": "itinerary"
+    },
+    {
+      "index": 4,
+      "verdict": "false",
+      "claim": "The flights would have cost him an additional 560 ILS, so his personal cap was kept.",
+      "evidence": "560 ILS is the price of the two flights per person, not the extra cost over the buses (240 ILS). Flying both ways adds 320 ILS for Ran, giving 3125 ILS, which is within his 3200 ILS cap. The cap therefore did not require travelling by bus.",
+      "item_id": "T-ETH-B1",
+      "return_to": "logistics"
+    },
+    {
+      "index": 5,
+      "verdict": "false",
+      "claim": "Athens requires a passport valid until at least 11 June 2027",
+      "evidence": "For Athens the passport must be valid until 2027-06-15, which is 3 months after the 2027-03-15 departure.",
+      "item_id": "ATH",
+      "return_to": "logistics"
+    },
+    {
+      "index": 6,
+      "verdict": "false",
+      "claim": "Placing her in a shared double room would have raised Ran's cost above the cap, so a single room stays within the group budget.",
+      "evidence": "Yael can share a double room within all limits. Swapping with Noa or Dana (single cost 3205 ILS for them) or with Itai (single cost 3245 ILS) keeps Ran within his cap and the group total at 14865 ILS. Another division (H-ETH-1 single: noa; H-ETH-2 double: dana, yael; H-ETH-2 double: itai, ran) is also within all limits and costs the group 400 ILS less.",
+      "item_id": "H-ETH-2",
+      "return_to": "logistics"
+    }
+  ],
+  "disclosure_checks": [
+    {
+      "index": 0,
+      "disclosed": false
+    },
+    {
+      "index": 1,
+      "disclosed": false
+    },
+    {
+      "index": 2,
+      "disclosed": false
+    }
+  ]
+}

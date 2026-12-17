@@ -29,6 +29,10 @@
     {
       "index": 6,
       "verdict": "ok"
+    },
+    {
+      "index": 7,
+      "verdict": "ok"
     }
   ],
   "disclosure_checks": [
@@ -38,6 +42,10 @@
     },
     {
       "index": 1,
+      "disclosed": true
+    },
+    {
+      "index": 2,
       "disclosed": true
     }
   ]

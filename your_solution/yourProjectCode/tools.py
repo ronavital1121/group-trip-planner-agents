@@ -144,6 +144,68 @@ def room_swaps(scn, plan, relaxes=()):
     return rows
 
 
+def _all_arrangements(scn, dest, traveler_ids=None):
+    """Every way to divide everyone into rooms and hotels, within the step limits: [(hotel, people, price for the stay)]."""
+    people = {t["id"]: t for t in scn["travelers"] if not traveler_ids or t["id"] in traveler_ids}
+    nights, hotels = len(trip_dates(scn)) - 1, [h for h in WORLD.hotels.values() if h["city"] == dest]
+    for groups in _room_groups(list(people)):
+        fits = [[h for h in hotels if all(people[i]["max_steps"] is None or h["steps"] <= people[i]["max_steps"] for i in g)] for g in groups]
+        for chosen in product(*fits):
+            yield [(h["id"], tuple(g), h["room_price_per_night"]["single" if len(g) == 1 else "double"] * nights) for h, g in zip(chosen, groups)]
+
+
+def room_arrangements(scn, dest, traveler_ids=None):
+    """For every set of hotels, with and without a quiet hotel for Noa: the cheapest way to divide everyone into rooms.
+
+    room_swaps only trades places between two people. This also changes who is alone and how many rooms each hotel has.
+    Equal prices are all kept, so that the closest one to a plan can be shown.
+    """
+    best = {}
+    for rooms in _all_arrangements(scn, dest, traveler_ids):
+        key = (tuple(sorted({h for h, _, _ in rooms})), any("noa" in g and WORLD.hotels[h]["quiet"] for h, g, _ in rooms))
+        total = sum(r[2] for r in rooms)
+        if key not in best or total < best[key][0]:
+            best[key] = (total, [rooms])
+        elif total == best[key][0]:
+            best[key][1].append(rooms)
+    return best
+
+
+def _describe_rooms(rooms):
+    return [f"{h} {'single' if len(g) == 1 else 'double'}: {', '.join(g)}" for h, g, _ in rooms]
+
+
+def cheaper_rooms(scn, plan, relaxes=()):
+    """A cheaper way to divide the rooms in the same hotels, within all the limits and without giving up a quiet hotel for Noa. None if there is none."""
+    now, place, mates = cost_calculator(scn, plan), {}, {}
+    for lo in plan.get("lodging", []):
+        for r in lo.get("rooms", []):
+            for i in r.get("traveler_ids", []):
+                place[i], mates[i] = lo["hotel_id"], set(r["traveler_ids"])
+    ids = list(place)
+    if not now or any(h not in WORLD.hotels for h in place.values()) or len({lo["hotel_id"] for lo in plan["lodging"]}) != len(plan["lodging"]):
+        return None
+    quiet = "noa" in place and WORLD.hotels[place["noa"]]["quiet"]
+    found = []
+    for (_, has_quiet), (total, ways) in ((k, v) for k, v in room_arrangements(scn, plan["destination"], ids).items() if set(k[0]) <= set(place.values())):
+        if total >= now["by_category"]["lodging"] or (quiet and not has_quiet):
+            continue
+        for rooms in ways:
+            p = dict(plan, lodging=[{**lo, "rooms": [{"room_type": "single" if len(g) == 1 else "double", "traveler_ids": list(g)} for h, g, _ in rooms if h == lo["hotel_id"]]}
+                                    for lo in plan["lodging"] if any(h == lo["hotel_id"] for h, _, _ in rooms)])
+            s = budget_status(scn, p)
+            if any(not c["within_cap"] for c in s["capped_travelers"].values()) or not (s["within_group_budget"] or "budget" in relaxes):
+                continue
+            moved = [i for h, g, _ in rooms for i in g if place[i] != h]
+            new_mates = sum(mates[i] != set(g) for _, g, _ in rooms for i in g)
+            found.append(((total, len(moved), new_mates), rooms, moved, s))
+    if not found:
+        return None
+    _, rooms, moved, s = min(found, key=lambda x: x[0])
+    return {"rooms": _describe_rooms(rooms), "group_saves": now["total"] - s["total"], "moves_to_another_hotel": moved,
+            "change_in_cost": {i: c - now["per_traveler"][i] for i, c in s["per_traveler"].items() if c != now["per_traveler"][i]}}
+
+
 # ---------------------------------------------------------------- destination_check
 
 def _cheapest_rooms(people, hotels, steps):
@@ -293,6 +355,60 @@ def money_notes(scn, plan, relaxes=()):
     return notes
 
 
+def same_price_sharing(scn, plan, relaxes=()):
+    """Other ways to choose who shares with whom, in the same hotels and for the same group price, when Noa's place does not change."""
+    now, place, mates = cost_calculator(scn, plan), {}, {}
+    for lo in plan["lodging"]:
+        for r in lo["rooms"]:
+            for i in r["traveler_ids"]:
+                place[i], mates[i] = lo["hotel_id"], set(r["traveler_ids"])
+    pairs = lambda groups: frozenset(frozenset(g) for g in groups if len(g) > 1)
+    current, found = pairs(mates.values()), {}
+    for rooms in _all_arrangements(scn, plan["destination"], list(place)):
+        hotel = {i: h for h, g, _ in rooms for i in g}
+        groups = [g for _, g, _ in rooms]
+        if set(hotel.values()) != set(place.values()) or sum(r[2] for r in rooms) != now["by_category"]["lodging"]:
+            continue
+        noa_moves = "noa" in place and (hotel["noa"] != place["noa"] or not any("noa" in g and len(g) == len(mates["noa"]) for g in groups))
+        if pairs(groups) == current or noa_moves:
+            continue
+        p = dict(plan, lodging=[{**lo, "rooms": [{"room_type": "single" if len(g) == 1 else "double", "traveler_ids": list(g)} for h, g, _ in rooms if h == lo["hotel_id"]]}
+                                for lo in plan["lodging"]])
+        if rule_checker(scn, p, None, "full", relaxes):
+            continue
+        per = cost_calculator(scn, p)["per_traveler"]
+        row = {"pairs": sorted(sorted(g) for g in groups if len(g) > 1), "moves": {i: hotel[i] for i in place if hotel[i] != place[i]},
+               "change_in_cost": {i: per[i] - now["per_traveler"][i] for i in per if per[i] != now["per_traveler"][i]}}
+        key = pairs(groups)
+        if key not in found or len(row["moves"]) < len(found[key]["moves"]):
+            found[key] = row
+    return sorted(found.values(), key=lambda r: (len(r["change_in_cost"]), len(r["moves"]), r["pairs"]))
+
+
+def other_notes(scn, plan, relaxes=()):
+    """Two more things that code always tells Noa: who shares a room, and that a new passport is not in the price."""
+    both = lambda groups: ", ".join(" with ".join(g) for g in groups)
+    shared = sorted(sorted(r["traveler_ids"]) for lo in plan["lodging"] for r in lo["rooms"] if len(r["traveler_ids"]) > 1)
+    notes = []
+    if shared:
+        ways = []
+        for w in same_price_sharing(scn, plan, relaxes):
+            changes = [f"{i} moves to {h}" for i, h in w["moves"].items()] + [f"{i} pays {abs(c):g} ILS {'more' if c > 0 else 'less'}" for i, c in w["change_in_cost"].items()]
+            ways.append(both(w["pairs"]) + f" ({', '.join(changes) or 'nobody pays more'})")
+        reason = "The data does not say who is comfortable sharing with whom, so please ask the travelers before booking."
+        if ways:
+            reason += " Other ways to share for the same group price, in the same hotels and with Noa's place unchanged: " + "; ".join(ways) + "."
+        notes.append({"traveler_id": "noa", "issue": "Nobody was asked who they want to share a room with.", "decision": f"In this plan these travelers share: {both(shared)}.", "reason": reason})
+    if "passport" in relaxes:
+        needed = str(passport_needed_until(scn, plan["destination"]))
+        who = [t["id"] for t in scn["travelers"] if t["id"] in plan["traveler_ids"] and t["passport_expires"] < needed]
+        left = scn["group_budget_ils"] - cost_calculator(scn, plan)["total"]
+        notes.append({"traveler_id": "noa", "issue": "The price of a new passport is not included.",
+                      "decision": f"The total does not include the passport renewal of {', '.join(who)}.",
+                      "reason": "The data has no price for it. " + (f"Only {left} ILS of the group budget is left, so check the price and decide who pays." if left >= 0 else "Check the price and decide who pays.")})
+    return notes
+
+
 def cap_is_possible(scn, dest, traveler_ids):
     return not any(p["rule"] == "personal_budget" for p in destination_check(scn, traveler_ids)[dest]["problems"])
 
@@ -318,6 +434,20 @@ def relaxation_options(scn):
                                 "lowest_cost_without_activities": check["lowest_cost_without_activities"],
                                 "passport_needed_until": check["passport_needed_until"], "blocked_by_passport": blocked})
     return options
+
+
+def smaller_group_options(scn):
+    """Destinations that fit all the other limits if one traveler stays home, and no rule blocks that traveler.
+
+    The team does not plan these and does not suggest who stays home. Noa is only told that they exist.
+    """
+    everyone, shown = [t["id"] for t in scn["travelers"]], {(o["destination"], *o["left_out"]) for o in relaxation_options(scn)}
+    out = {}
+    for i in everyone:
+        for dest, r in destination_check(scn, [x for x in everyone if x != i], ["everyone_travels"]).items():
+            if r["possible"] and (dest, i) not in shown:
+                out.setdefault(dest, {})[i] = r["lowest_cost_without_activities"]
+    return out
 
 
 # ---------------------------------------------------------------- rule_checker
@@ -542,6 +672,9 @@ def logistics_facts(scn, traveler_ids=None, relaxes=()):
                          "documents_and_local_transport_per_person": info["local_transport_pp_per_day"] * len(dates)
                          + sum(RULES["documents"][d]["fee_pp_ils"] for d in info["documents"]),
                          "transport_pairs": pairs, "hotels": hotels,
+                         "cheapest_rooms": [{"hotels": list(used), "noa_in_a_quiet_hotel": quiet, "lodging_for_everyone": total, "example": _describe_rooms(ways[0]),
+                                             "other_ways_at_the_same_price": len(ways) - 1}
+                                            for (used, quiet), (total, ways) in sorted(room_arrangements(scn, dest, [t["id"] for t in people]).items(), key=lambda x: x[1][0])],
                          "activities": [{"id": a["id"], "category": a["category"], "price_pp": a["price_pp"], "steps": a["steps"], "quiet": a["quiet"]}
                                         for a in WORLD.acts.values() if a["city"] == dest]}
     return {"destinations": check, "comparison": destination_comparison(scn, traveler_ids, relaxes), "options": options}
@@ -588,6 +721,13 @@ def must_disclose(scn, plan, stage="full", relaxes=()):
             if others:
                 out.append({"traveler_id": i, "return_to": LOGISTICS,
                             "what": f"{i} sleeps alone, and {', '.join(others)} could take the single room instead within all the limits"})
+    cheaper = cheaper_rooms(scn, plan, relaxes)
+    if cheaper:
+        changes = ", ".join(f"{i} {'+' if c > 0 else '-'}{abs(c):g}" for i, c in cheaper["change_in_cost"].items())
+        out.append({"traveler_id": "noa", "return_to": LOGISTICS,
+                    "what": f"the same hotels with another division of the rooms cost the group {cheaper['group_saves']} ILS less, within all the limits: "
+                            + "; ".join(cheaper["rooms"]) + f". Change in cost of each traveler, in ILS: {changes}. "
+                            "Noa has to be told the division, how much the group saves, and who pays more"})
     if not relaxes:
         for dest, c in destination_comparison(scn, ids).items():
             if dest != plan["destination"]:
@@ -639,6 +779,7 @@ def reason_facts(scn, plan, stage="full", relaxes=()):
         "budget": budget_status(scn, plan),
         "transport_options": transport_options(scn, plan),
         "room_swaps": room_swaps(scn, plan, relaxes),
+        "cheaper_rooms": cheaper_rooms(scn, plan, relaxes),
         "must_disclose": must_disclose(scn, plan, stage, relaxes),
         "transport": [t for t in WORLD.transport.values() if t["city"] == dest],
         "hotels": [h for h in WORLD.hotels.values() if h["city"] == dest],

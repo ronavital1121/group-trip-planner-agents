@@ -50,16 +50,16 @@ The arrows show the order of the work. In practice each one passes through the T
 
 | Scenario | Result | Messages | Vetoes | Highest round |
 |---|---|---|---|---|
-| s1 | Feasible, Eilat, 18,675 of 38,000 ILS | 15 | 1 | 2 |
-| s2 | Feasible, Eilat, 16,830 of 17,500 ILS | 15 | 1 | 2 |
-| s3 | Feasible, Eilat, 18,675 of 30,000 ILS | 11 | 0 | 1 |
+| s1 | Feasible, Eilat, 18,455 of 38,000 ILS | 11 | 0 | 1 |
+| s2 | Feasible, Eilat, 16,220 of 17,500 ILS | 15 | 1 | 2 |
+| s3 | Feasible, Eilat, 17,365 of 30,000 ILS | 19 | 2 | 3 |
 | s4 | Infeasible, 3 alternatives and a question for Noa | 39 | 2 | 2 |
 
 To see what the team changed compared with the single agent of Stage 1, read [before-after.md](before-after.md). The plans in simple words are in [outputs/for_noa](../outputs/for_noa/).
 
-**Example, s2:** Logistics wrote that if Noa took the single room, Dana would have to move to the noisy hotel too. Control vetoed it: Itai can take Noa's place, and Dana stays where she is. Logistics fixed the sentence in round 2, and the plan was approved.
+**Example, s3:** Logistics did not tell Noa that the same hotels can be divided in a cheaper way: if she shares a room with Dana and Itai sleeps alone in the hostel, the group saves 600 ILS. Control vetoed it. Logistics kept its rooms, to leave Itai near the bars, but now the plan shows Noa the cheaper division, who would pay more and who would pay less.
 
-All four vetoes were about false or missing reasons, not about broken hard rules. s3 had no veto, and we did not add one to the trace to make it look better.
+All five vetoes were about false or missing reasons, not about broken hard rules. s1 had no veto, and we did not add one to the trace to make it look better.
 
 ## Why Eilat in s1 and s3?
 Athens is not possible in any scenario, because of Yael's passport. In s2 London is too expensive, so Eilat is the only option. In s1 and s3 London fits the budget too, so Eilat is a choice of the Logistics Agent, not a must.
@@ -70,3 +70,17 @@ In our first full run the agent explained this choice unfairly. It wrote that Lo
 3. The plan tells Noa that this is a preference, and that she can choose London.
 
 The agent still chose Eilat. We did not push it to any destination.
+
+## A cheaper room division that we had missed
+After the first submission we checked the plans again and found a mistake that the agents and the official validator had not caught. In s1, s2 and s3 the same hotels could be divided in a cheaper way, with Noa still in the quiet hotel. The s3 plan even told Noa that the only alternative was everyone in one hotel.
+
+The cause was in our code: it compared only swaps of places between two people, and never a change of room types. Now code finds the cheapest division of the same hotels (`cheaper_rooms`), and Control vetoes a plan that does not mention it. Then we ran all four scenarios again, and those are the plans in `outputs/`.
+
+## Notes that code added after the run
+An external review of the plans then found two things that Noa was not told:
+- Nobody asked the travelers who they want to share a room with. Now every plan says so, and lists other ways to share for the same group price.
+- In s4, London fits the budget if one traveler stays home. The team had left this out on purpose, so as not to choose someone to leave behind, but Noa did not know about it. Now the question mentions it, without suggesting who.
+
+We also added that the price of Yael's new passport is not included in the Athens plan.
+
+Code writes these notes, like the notes about money. We added them to the finished plans without running the agents again, so the plans themselves did not change. The traces are the original record of the run, so they do not have these notes. In a new run they are added automatically.

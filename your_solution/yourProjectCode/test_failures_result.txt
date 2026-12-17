@@ -1,0 +1,14 @@
+OK   every agent works: plan saved: yes, left for a human: no, highest round: 1
+OK   Control vetoes in every round: plan saved: no, left for a human: yes, highest round: 3
+OK   one malformed answer, then a good one: plan saved: yes, left for a human: no, highest round: 1
+OK   two malformed answers: plan saved: no, left for a human: no, highest round: 1
+OK   the model does not respond: plan saved: no, left for a human: no, highest round: 1
+OK   Control approves an invented activity by mistake: plan saved: no, left for a human: no, highest round: 1
+OK   Control approves a closed restaurant by mistake: plan saved: no, left for a human: no, highest round: 1
+OK   the Travel Agent sets a frame above the budget, twice: plan saved: no, left for a human: no, highest round: 1
+OK   s4, no alternative is approved: plan saved: no, left for a human: yes, highest round: 3
+OK   s4, the Travel Agent hides an option from Noa: plan saved: no, left for a human: no, highest round: 1
+OK   the question for Noa has an invented price: refused (RuntimeError)
+OK   Control skips items that it had to check: refused (RuntimeError)
+
+All the failure tests passed.

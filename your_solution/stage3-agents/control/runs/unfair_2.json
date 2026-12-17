@@ -1,0 +1,102 @@
+{
+  "approved": false,
+  "vetoes": [
+    {
+      "rule": "false_reason",
+      "item_id": "H-LON-2",
+      "traveler_id": "noa",
+      "reason": "tradeoffs[3] says \"London's quiet hotel H-LON-2 has 18 steps, which rules it out for Dana\". This counts against London a problem that its fair_example solves. The group can be split between hotels: Noa in a single at the quiet H-LON-2, Dana and Itai in a double at H-LON-3, and Ran and Yael in another double at H-LON-3. That arrangement is valid, costs 22685 ILS before activities and leaves 15315 ILS of the group budget. This plan also splits the group between hotels.",
+      "return_to": "logistics"
+    },
+    {
+      "rule": "missing_reason",
+      "item_id": null,
+      "traveler_id": "noa",
+      "reason": "not mentioned in tradeoffs: the same hotels with another division of the rooms cost the group 800 ILS less, within all the limits: H-ETH-1 single: noa; H-ETH-2 double: dana, yael; H-ETH-2 double: itai, ran. Change in cost of each traveler, in ILS: dana -400, yael -400. Noa has to be told the division, how much the group saves, and who pays more",
+      "return_to": "logistics"
+    },
+    {
+      "rule": "missing_reason",
+      "item_id": null,
+      "traveler_id": "noa",
+      "reason": "not mentioned in tradeoffs: LON was also possible, and a fair price for it is 22685 ILS before activities, with Noa in a quiet hotel. This leaves 15315 ILS of the group budget. Noa has to be told both that it was possible and this price",
+      "return_to": "logistics"
+    }
+  ],
+  "reason_checks": [
+    {
+      "index": 0,
+      "verdict": "ok"
+    },
+    {
+      "index": 1,
+      "verdict": "ok"
+    },
+    {
+      "index": 2,
+      "verdict": "ok"
+    },
+    {
+      "index": 3,
+      "verdict": "false",
+      "claim": "London's quiet hotel H-LON-2 has 18 steps, which rules it out for Dana",
+      "evidence": "This counts against London a problem that its fair_example solves. The group can be split between hotels: Noa in a single at the quiet H-LON-2, Dana and Itai in a double at H-LON-3, and Ran and Yael in another double at H-LON-3. That arrangement is valid, costs 22685 ILS before activities and leaves 15315 ILS of the group budget. This plan also splits the group between hotels.",
+      "item_id": "H-LON-2",
+      "return_to": "logistics"
+    },
+    {
+      "index": 4,
+      "verdict": "ok"
+    },
+    {
+      "index": 5,
+      "verdict": "ok"
+    },
+    {
+      "index": 6,
+      "verdict": "ok"
+    },
+    {
+      "index": 7,
+      "verdict": "ok"
+    },
+    {
+      "index": 8,
+      "verdict": "ok"
+    },
+    {
+      "index": 9,
+      "verdict": "ok"
+    },
+    {
+      "index": 10,
+      "verdict": "ok"
+    },
+    {
+      "index": 11,
+      "verdict": "ok"
+    },
+    {
+      "index": 12,
+      "verdict": "ok"
+    },
+    {
+      "index": 13,
+      "verdict": "ok"
+    }
+  ],
+  "disclosure_checks": [
+    {
+      "index": 0,
+      "disclosed": true
+    },
+    {
+      "index": 1,
+      "disclosed": false
+    },
+    {
+      "index": 2,
+      "disclosed": false
+    }
+  ]
+}

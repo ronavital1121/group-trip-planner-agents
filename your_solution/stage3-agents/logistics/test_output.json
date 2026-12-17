@@ -38,10 +38,9 @@
       "check_out": "2027-03-15",
       "rooms": [
         {
-          "room_type": "double",
+          "room_type": "single",
           "traveler_ids": [
-            "noa",
-            "dana"
+            "noa"
           ]
         }
       ]
@@ -52,11 +51,19 @@
       "check_out": "2027-03-15",
       "rooms": [
         {
-          "room_type": "single",
+          "room_type": "double",
           "traveler_ids": [
+            "dana",
             "itai"
           ]
-        },
+        }
+      ]
+    },
+    {
+      "hotel_id": "H-ETH-3",
+      "check_in": "2027-03-11",
+      "check_out": "2027-03-15",
+      "rooms": [
         {
           "room_type": "double",
           "traveler_ids": [
@@ -71,62 +78,76 @@
   "tradeoffs": [
     {
       "traveler_id": "noa",
-      "issue": "Noa wants quiet, while Itai wants nightlife.",
-      "decision": "The group is split: Noa and Dana stay at the quiet beach resort H-ETH-1, and Itai, Ran and Yael stay at H-ETH-2 in the entertainment centre.",
-      "reason": "Each side gets the setting that suits it, but the group does not sleep under one roof. H-ETH-2 is across from the bars and noisy in the evenings. Noa pays ILS 1800 for her half of the room, compared with ILS 1400 per person for a double at H-ETH-2.",
-      "author": "logistics"
-    },
-    {
-      "traveler_id": "itai",
-      "issue": "Itai is the one in a single room.",
-      "decision": "Itai takes the single at H-ETH-2 for ILS 2000, which is ILS 600 more than a half share of a double there.",
-      "reason": "It keeps Itai near the nightlife. Ran could take the single instead, with Itai sharing with Yael: Ran would pay ILS 2000 for the room and have ILS 640 of the personal cap left for activities. Yael could also take it for ILS 2000, with Itai sharing with Ran. Dana could take it, with Itai moving in with Noa at H-ETH-1. Noa could take it, with Itai moving in with Dana, but Noa would lose the quiet. In either of those two swaps, Itai would pay ILS 1800 and lose the central location.",
-      "author": "logistics"
-    },
-    {
-      "traveler_id": "ran",
-      "issue": "Ran has a personal cap of ILS 3200, and a cheaper bed was available.",
-      "decision": "Ran shares a double with Yael at H-ETH-2. Flights and room cost ILS 1960, leaving ILS 1240 of the cap for activities.",
-      "reason": "Ran and Yael could instead share a double at the hostel H-ETH-3 for ILS 760 each, saving ILS 640 each and leaving Ran ILS 1880. That hostel has 2 stars and 24 steps with no lift, compared with 3 stars and 4 steps at H-ETH-2, and it would spread the group over three hotels.",
-      "author": "logistics"
-    },
-    {
-      "traveler_id": "dana",
-      "issue": "Dana cannot climb more than 10 steps.",
-      "decision": "Dana shares a double with Noa at H-ETH-1, which has no steps.",
-      "reason": "The hostel H-ETH-3 has 24 steps and is ruled out for Dana. H-ETH-2, with 4 steps, would also be suitable. Dana's share at H-ETH-1 is ILS 1800.",
+      "issue": "Noa wants quiet and Itai wants nightlife, and the group is split between three hotels.",
+      "decision": "Noa stays in the quiet beach resort H-ETH-1, Dana and Itai in H-ETH-2 among the bars, and Ran and Yael in the hostel H-ETH-3.",
+      "reason": "Noa gets quiet and Itai is close to the nightlife. The price is that the group does not sleep in one place.",
       "author": "logistics"
     },
     {
       "traveler_id": "noa",
-      "issue": "Choice of transport.",
-      "decision": "Fly out on T-ETH-F1 and back on T-ETH-R2, at ILS 560 per person.",
-      "reason": "Activities can start at 08:55 on the first day and run until 16:00 on the last. The main cheaper option, the bus out (T-ETH-B1) with the same return flight, costs ILS 160 less per person (ILS 800 for the group), but activities could only start at 13:30. Bus both ways would save ILS 1600 for the group, with a 13:30 start and an 08:00 finish on the last day.",
+      "issue": "Noa sleeps alone and pays 2400 for the room, which is 600 more than her share of a double in H-ETH-1.",
+      "decision": "Noa has the single room. Dana, Itai, Yael or Ran could take it instead, with Noa taking that person's bed, but Noa would then leave the quiet hotel.",
+      "reason": "This gives Noa quiet at the lowest room total for these three hotels with Noa in the quiet one. If Ran took the single, Ran would have only 240 left for activities.",
+      "author": "logistics"
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "Noa could share a quiet double with Dana in H-ETH-1, with Itai alone in H-ETH-2 and Ran and Yael still in H-ETH-3.",
+      "decision": "Not chosen. It costs the group 400 more: Noa would pay 600 less, Dana 400 more and Itai 600 more.",
+      "reason": "The chosen rooms are cheaper for the group and give Noa a room of her own. Noa can choose this if she prefers to pay less and have Dana in the quiet hotel.",
+      "author": "logistics"
+    },
+    {
+      "traveler_id": "dana",
+      "issue": "Dana is in H-ETH-2, which faces the bars and is noisy in the evenings. It has 4 steps.",
+      "decision": "Dana shares a double there with Itai. H-ETH-3 is ruled out for Dana because it has 24 steps and no lift.",
+      "reason": "The 4 steps are within Dana's limit of 10, and sharing with Itai costs 1400 per person.",
+      "author": "logistics"
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "A cheaper arrangement would move Itai away from the nightlife: Noa and Dana share in H-ETH-1, Itai takes a single in H-ETH-3, and Ran and Yael stay there in a double.",
+      "decision": "Not chosen. It would save the group 600: Noa would pay 600 less, Itai 400 less and Dana 400 more.",
+      "reason": "Itai's wish for nightlife is better served in H-ETH-2. Noa can choose the cheaper arrangement instead.",
+      "author": "logistics"
+    },
+    {
+      "traveler_id": "ran",
+      "issue": "Ran has a personal cap of 3200.",
+      "decision": "Ran shares a double in the hostel H-ETH-3 with Yael. It is not a quiet hotel and has 24 steps with no lift.",
+      "reason": "Flights and room cost Ran 1320, which leaves 1880 for activities.",
+      "author": "logistics"
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "The flights cost more than going out by bus.",
+      "decision": "Flight T-ETH-F1 out and flight T-ETH-R2 back: activities can start at 08:55 on the first day and run until 16:00 on the last.",
+      "reason": "Taking the bus T-ETH-B1 out with the same return would save 800 for the group, 160 per person, but the first day would only start at 13:30.",
       "author": "logistics"
     },
     {
       "traveler_id": "yael",
       "issue": "Athens and London are not possible for this trip.",
-      "decision": "The trip is to ETH, with flights and hotels totalling ILS 11200 and ILS 6300 of the group budget left.",
-      "reason": "Athens requires a passport valid until 2027-06-15, and Yael's expires on 2027-05-20. London's lowest cost without activities is ILS 21305, above the group budget of ILS 17500, and its lowest cost for Ran is ILS 4165, above the cap of ILS 3200.",
+      "decision": "The trip is to ETH.",
+      "reason": "For Athens, Yael's passport must be valid until 2027-06-15, and it expires on 2027-05-20. London's lowest cost is 21305 against a group budget of 17500, and its lowest cost for Ran is 4165 against a cap of 3200.",
       "author": "logistics"
     }
   ],
   "cost": {
-    "total": 11200,
+    "total": 9520,
     "by_category": {
       "transport": 2800,
-      "lodging": 8400,
+      "lodging": 6720,
       "activities": 0,
       "documents": 0,
       "local_transport": 0
     },
     "per_traveler": {
-      "noa": 2360,
-      "dana": 2360,
-      "itai": 2560,
-      "ran": 1960,
-      "yael": 1960
+      "noa": 2960,
+      "dana": 1960,
+      "itai": 1960,
+      "ran": 1320,
+      "yael": 1320
     }
   }
 }

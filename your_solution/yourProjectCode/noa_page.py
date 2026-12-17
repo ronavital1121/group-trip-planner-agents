@@ -56,6 +56,9 @@ def money(n):
 def readable(text, scn):
     """The same sentence, with names and dates that a person can read. Nothing is added or left out."""
     trip = {str(d) for d in tools.trip_dates(scn)}
+    # "2027-03-08, 09 and 11" -> three full dates
+    text = re.sub(r"(\d{4}-\d\d-)(\d\d)((?:, \d\d)*,? and \d\d)(?![\d:.,-]*\d| ILS)",
+                  lambda m: m[1] + m[2] + re.sub(r"\d\d", lambda d: m[1] + d[0] if m[1] + d[0] in trip else d[0], m[3]), text)
     text = re.sub(rf" \((?:{ID})(?:(?:, | and )(?:{ID}))*\)", "", text)  # "the spa (A-ETH-08)" -> "the spa"
     text = re.sub(ID, lambda m: name(m.group()), text)
     text = re.sub(r"\b([\w ]+), (?:the )?\1(?=[.,])", r"\1", text, flags=re.I)

@@ -25,4 +25,4 @@ Return only one valid JSON in the format of the example, with no text before or 
 The user message contains, in this order: the scenario file, `rules.json`, `transport.json`, `hotels.json`, `activities.json` and `example_trip_plan.json`.
 
 ## Scenarios we ran
-"Busy Weekend" (s2) and "The Fine Print" (s3), one run each. The outputs are in `runs/output_s2_en.json` and `runs/output_s3_en.json`. The agent answered in Hebrew, and its explanation text was translated to English. Everything else in the plans is unchanged.
+"Busy Weekend" (s2) and "The Fine Print" (s3), one run each. The original outputs, in Hebrew, are `runs/output_s2_original.json` and `runs/output_s3_original.json`. In `runs/output_s2_en.json` and `runs/output_s3_en.json` only the explanation text was translated to English. Everything else in the plans is unchanged.

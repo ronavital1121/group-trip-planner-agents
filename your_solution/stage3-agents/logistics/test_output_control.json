@@ -1,0 +1,60 @@
+{
+  "approved": false,
+  "vetoes": [
+    {
+      "rule": "false_reason",
+      "item_id": "H-ETH-1",
+      "traveler_id": "noa",
+      "reason": "tradeoffs[1] says \"This gives Noa quiet at the lowest room total for these three hotels with Noa in the quiet one.\". cheaper_rooms shows a division of the same hotels with Noa still in the quiet H-ETH-1 that costs the group 600 less and stays within all limits: H-ETH-1 double noa, dana; H-ETH-3 single itai; H-ETH-3 double ran, yael. It leaves H-ETH-2 unused. Change in cost: noa -600, dana +400, itai -400. Tradeoff 4 describes this same cheaper arrangement.",
+      "return_to": "logistics"
+    }
+  ],
+  "reason_checks": [
+    {
+      "index": 0,
+      "verdict": "ok"
+    },
+    {
+      "index": 1,
+      "verdict": "false",
+      "claim": "This gives Noa quiet at the lowest room total for these three hotels with Noa in the quiet one.",
+      "evidence": "cheaper_rooms shows a division of the same hotels with Noa still in the quiet H-ETH-1 that costs the group 600 less and stays within all limits: H-ETH-1 double noa, dana; H-ETH-3 single itai; H-ETH-3 double ran, yael. It leaves H-ETH-2 unused. Change in cost: noa -600, dana +400, itai -400. Tradeoff 4 describes this same cheaper arrangement.",
+      "item_id": "H-ETH-1",
+      "return_to": "logistics"
+    },
+    {
+      "index": 2,
+      "verdict": "ok"
+    },
+    {
+      "index": 3,
+      "verdict": "ok"
+    },
+    {
+      "index": 4,
+      "verdict": "ok"
+    },
+    {
+      "index": 5,
+      "verdict": "ok"
+    },
+    {
+      "index": 6,
+      "verdict": "ok"
+    },
+    {
+      "index": 7,
+      "verdict": "ok"
+    }
+  ],
+  "disclosure_checks": [
+    {
+      "index": 0,
+      "disclosed": true
+    },
+    {
+      "index": 1,
+      "disclosed": true
+    }
+  ]
+}

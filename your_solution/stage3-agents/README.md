@@ -1,13 +1,7 @@
-# שלב 3: בונים כל סוכן בנפרד
+# Stage 3: the agents, each built and tested alone
 
-בונים תיקייה לכל סוכן: `stage3-agents/<שם-הסוכן>/`, ובה שלושה קבצים:
+- [logistics](logistics/agent.md): destination, transport, hotels, rooms and documents.
+- [itinerary](itinerary/agent.md): the activities of each day.
+- [control](control/agent.md): checks every proposal, and can veto it.
 
-- `agent.md`: ההגדרה של הסוכן (תפקיד, קלט, פלט, כלים, מה אסור לו, וטו, והפרומפט).
-- `test_input.json`: קלט שנתתם לסוכן הזה לבד, עם מזהים מחבילת הנתונים.
-- `test_output.json`: מה הסוכן החזיר על הקלט הזה.
-
-## מה בתיקייה `_example-agent/`
-
-זו **דוגמה לפורמט בלבד**: "סוכן מזג אוויר" שהמצאנו, ולא חלק מהפתרון המצופה. היא מכילה את שלושת הקבצים שלמעלה, כך שאפשר לראות איך נראה כל אחד.
-
-איך משתמשים בה: מעתיקים את התיקייה, משנים את שמה לשם הסוכן שלכם, מחליפים את התוכן, ומוחקים את `_example-agent/` לפני ההגשה. אם משאירים אותה, זה בסדר: תיקיות שמתחילות ב-`_` לא נספרות כסוכנים.
+Each folder has `agent.md` (the definition, the full prompt, the tests and what we learned), `test_input.json` and `test_output.json`. Other test pairs have a suffix, such as `test_input_approved.json`.

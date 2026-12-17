@@ -1,2 +1,6 @@
-שלב 4: מכניסים כאן `travel-agent.md` (סוכן הנסיעות), `flow.md` או `flow.png` (תרשים זרימה) ו-`rules.md` (עצירה, פסילה ופנייה לאדם). בכל קובץ יש תבנית.
-הסוכנים לא מדברים זה עם זה: כל ההודעות עוברות דרך סוכן הנסיעות, וכל הודעה מופיעה ביומן הריצה (`trace`).
+# Stage 4: the Travel Agent and the whole team
+
+- [travel-agent.md](travel-agent.md): what the Travel Agent decides, what code does, and the full prompt.
+- [flow.md](flow.md): the order of the work, and what happened in the submitted run.
+- [rules.md](rules.md): when the team stops, vetoes or asks a human.
+- [before-after.md](before-after.md): the Stage 1 failures, and what the team says now.

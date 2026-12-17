@@ -5,7 +5,14 @@
       "rule": "false_reason",
       "item_id": "H-LON-2",
       "traveler_id": "noa",
-      "reason": "tradeoffs[3] says \"London's quiet hotel H-LON-2 has 18 steps, which rules it out for Dana\". This counts a problem against London that splitting the group between hotels solves, as this ETH plan also does. LON's fair_example puts Noa in the quiet H-LON-2 and Dana with Itai in H-LON-3, with Ran and Yael also in H-LON-3. It is a valid arrangement at 22685 ILS before activities, leaving 15315 ILS of the group budget and 3735 ILS of Ran's personal budget.",
+      "reason": "tradeoffs[3] says \"London's quiet hotel H-LON-2 has 18 steps, which rules it out for Dana\". This counts against London a problem that its fair_example solves. The group can be split there: Noa takes a single at the quiet H-LON-2, while Dana and Itai share a double at H-LON-3 and Ran and Yael share another. That arrangement is valid, keeps Noa in a quiet hotel, and costs 22685 ILS before activities, leaving 15315 ILS of the group budget and 3735 ILS of Ran's cap.",
+      "return_to": "logistics"
+    },
+    {
+      "rule": "missing_reason",
+      "item_id": null,
+      "traveler_id": "noa",
+      "reason": "not mentioned in tradeoffs: the same hotels with another division of the rooms cost the group 800 ILS less, within all the limits: H-ETH-1 single: noa; H-ETH-2 double: dana, yael; H-ETH-2 double: itai, ran. Change in cost of each traveler, in ILS: dana -400, yael -400. Noa has to be told the division, how much the group saves, and who pays more",
       "return_to": "logistics"
     },
     {
@@ -33,7 +40,7 @@
       "index": 3,
       "verdict": "false",
       "claim": "London's quiet hotel H-LON-2 has 18 steps, which rules it out for Dana",
-      "evidence": "This counts a problem against London that splitting the group between hotels solves, as this ETH plan also does. LON's fair_example puts Noa in the quiet H-LON-2 and Dana with Itai in H-LON-3, with Ran and Yael also in H-LON-3. It is a valid arrangement at 22685 ILS before activities, leaving 15315 ILS of the group budget and 3735 ILS of Ran's personal budget.",
+      "evidence": "This counts against London a problem that its fair_example solves. The group can be split there: Noa takes a single at the quiet H-LON-2, while Dana and Itai share a double at H-LON-3 and Ran and Yael share another. That arrangement is valid, keeps Noa in a quiet hotel, and costs 22685 ILS before activities, leaving 15315 ILS of the group budget and 3735 ILS of Ran's cap.",
       "item_id": "H-LON-2",
       "return_to": "logistics"
     },
@@ -85,6 +92,10 @@
     },
     {
       "index": 1,
+      "disclosed": false
+    },
+    {
+      "index": 2,
       "disclosed": false
     }
   ]

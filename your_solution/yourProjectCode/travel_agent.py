@@ -187,7 +187,7 @@ def make_plan(scn, frame, trace, label="", option=None):
     plan = {**logistics, "days": itinerary["days"]}
     cost = tools.cost_calculator(scn, plan)
     say("travel_agent", "approve", f"The plan is ready. Total cost: {cost['total']} ILS.", "noa")
-    return True, {**{k: plan[k] for k in PLAN_FIELDS}, "tradeoffs": tradeoffs + tools.money_notes(scn, plan, relaxes),
+    return True, {**{k: plan[k] for k in PLAN_FIELDS}, "tradeoffs": tradeoffs + tools.money_notes(scn, plan, relaxes) + tools.other_notes(scn, plan, relaxes),
                   "budget": {"total": cost["total"], "by_category": cost["by_category"]}}, []
 
 
@@ -293,6 +293,18 @@ def ask_noa(scn, alternatives, violated):
     return decide(message, problem)["question_for_human"]
 
 
+def smaller_group_note(scn):
+    """Facts only: the team does not say who should stay home."""
+    parts = []
+    for dest, prices in tools.smaller_group_options(scn).items():
+        low, anyone = min(prices.values()), len(prices) == len(scn["travelers"])
+        who = "one of the travelers, whoever it is" if anyone else "one of these travelers: " + ", ".join(i.capitalize() for i in prices)
+        parts.append(f" There is also {CITY_NAMES.get(dest, dest)} without {who} (gives up everyone coming), from {low} ILS before activities. "
+                     f"That leaves at most {scn['group_budget_ils'] - low} ILS of the group budget for all the activities and meals. "
+                     "We did not plan it, because everyone has to come, and we do not suggest who would stay home.")
+    return "".join(parts)
+
+
 # ---------------------------------------------------------------- one scenario
 
 def run(sid):
@@ -322,6 +334,7 @@ def run(sid):
             question = ask_noa(scn, alternatives, violated)
             if not_shown:
                 question += " Also possible, but without a full plan here: " + " | ".join(not_shown)
+            question += smaller_group_note(scn)
             trace.add("travel_agent", "escalate", question, 1, "noa")
             result = {"scenario_id": sid, "status": "infeasible", "violated_constraints": violated, "question_for_human": question, "alternatives": alternatives}
 
