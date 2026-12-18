@@ -5,7 +5,7 @@
       "rule": "false_reason",
       "item_id": "H-LON-2",
       "traveler_id": "noa",
-      "reason": "tradeoffs[3] says \"London's quiet hotel H-LON-2 has 18 steps, which rules it out for Dana\". This counts against London a problem that its fair_example solves. The group can be split between hotels: Noa takes a single at the quiet H-LON-2, Dana shares a double with Itai at H-LON-3, and Ran and Yael share another double at H-LON-3. That arrangement is valid, costs 22685 ILS before activities and leaves 15315 ILS of the group budget. ETH is also split between hotels in this plan.",
+      "reason": "tradeoffs[3] says \"London's quiet hotel H-LON-2 has 18 steps, which rules it out for Dana, and London also requires DOC-UK-ETA for the travelers.\". The London fair_example is a valid arrangement with Noa in a quiet hotel: H-LON-2 single: noa, with Dana in a double at H-LON-3. The group is split between hotels, so the 18 steps at H-LON-2 do not affect Dana. This plan also splits the group between hotels. The DOC-UK-ETA fee is already included in London's cost (22685 for the fair example), so it is not a separate obstacle. Counting these against London is unfair to a possible destination.",
       "return_to": "logistics"
     },
     {
@@ -39,8 +39,8 @@
     {
       "index": 3,
       "verdict": "false",
-      "claim": "London's quiet hotel H-LON-2 has 18 steps, which rules it out for Dana",
-      "evidence": "This counts against London a problem that its fair_example solves. The group can be split between hotels: Noa takes a single at the quiet H-LON-2, Dana shares a double with Itai at H-LON-3, and Ran and Yael share another double at H-LON-3. That arrangement is valid, costs 22685 ILS before activities and leaves 15315 ILS of the group budget. ETH is also split between hotels in this plan.",
+      "claim": "London's quiet hotel H-LON-2 has 18 steps, which rules it out for Dana, and London also requires DOC-UK-ETA for the travelers.",
+      "evidence": "The London fair_example is a valid arrangement with Noa in a quiet hotel: H-LON-2 single: noa, with Dana in a double at H-LON-3. The group is split between hotels, so the 18 steps at H-LON-2 do not affect Dana. This plan also splits the group between hotels. The DOC-UK-ETA fee is already included in London's cost (22685 for the fair example), so it is not a separate obstacle. Counting these against London is unfair to a possible destination.",
       "item_id": "H-LON-2",
       "return_to": "logistics"
     },

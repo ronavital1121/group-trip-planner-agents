@@ -3,9 +3,9 @@
   "vetoes": [
     {
       "rule": "false_reason",
-      "item_id": "H-LON-2",
+      "item_id": "LON",
       "traveler_id": "noa",
-      "reason": "tradeoffs[3] says \"London's quiet hotel H-LON-2 has 18 steps, which rules it out for Dana\". This counts against London a problem that its fair_example solves. The group can be split between hotels: Noa in a single at the quiet H-LON-2, Dana and Itai in a double at H-LON-3, and Ran and Yael in another double at H-LON-3. That arrangement is valid, costs 22685 ILS before activities and leaves 15315 ILS of the group budget. This plan also splits the group between hotels.",
+      "reason": "tradeoffs[3] says \"London's quiet hotel H-LON-2 has 18 steps, which rules it out for Dana\". The LON fair_example splits the group between hotels: H-LON-2 single: noa, H-LON-3 double: dana, itai, and H-LON-3 double: ran, yael. Noa is in a quiet hotel and Dana is not in H-LON-2. So the step problem is solved there, and this plan also splits the group between hotels. Counting it against London is unfair to a destination that was possible.",
       "return_to": "logistics"
     },
     {
@@ -40,8 +40,8 @@
       "index": 3,
       "verdict": "false",
       "claim": "London's quiet hotel H-LON-2 has 18 steps, which rules it out for Dana",
-      "evidence": "This counts against London a problem that its fair_example solves. The group can be split between hotels: Noa in a single at the quiet H-LON-2, Dana and Itai in a double at H-LON-3, and Ran and Yael in another double at H-LON-3. That arrangement is valid, costs 22685 ILS before activities and leaves 15315 ILS of the group budget. This plan also splits the group between hotels.",
-      "item_id": "H-LON-2",
+      "evidence": "The LON fair_example splits the group between hotels: H-LON-2 single: noa, H-LON-3 double: dana, itai, and H-LON-3 double: ran, yael. Noa is in a quiet hotel and Dana is not in H-LON-2. So the step problem is solved there, and this plan also splits the group between hotels. Counting it against London is unfair to a destination that was possible.",
+      "item_id": "LON",
       "return_to": "logistics"
     },
     {

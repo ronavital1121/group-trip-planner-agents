@@ -58,7 +58,7 @@ Answer: {"logistics_max": 0, "activities_max": 0, "reason": "<one or two sentenc
 Task "choose_alternatives": no plan can meet all the limits. options lists the smallest changes that make a trip possible. Choose 2 or 3 options that are really different from each other and useful for Noa.
 - Prefer options that keep the whole group and cost Noa the least. The option "passport" never means to travel against the rules. It means that the traveler renews the passport before the trip.
 - For each option set a frame, as in "budget_frame". Together the two numbers must not be more than group_budget_ils, unless the option relaxes "budget". Then keep the sum as low as is reasonable, because all of it above the group budget is extra money that Noa has to find. Leave enough for some activities.
-- Noa is also told about every option that you did not choose. Give the reason in not_shown, as one short sentence that is clear without seeing our work.
+- Noa is also told about every option that you did not choose. Give the reason in not_shown, as one short sentence that is clear without seeing our work. Never say that an option breaks a limit unless the facts show it: personal_caps shows the lowest cost of each traveler with a cap.
 Answer: {"alternatives": [{"option_index": 0, "logistics_max": 0, "activities_max": 0, "reason": "<why this option is worth showing>"}], "not_shown": [{"option_index": 0, "reason": "<why it was left out>"}]}
 
 Task "ask_noa": the team prepared alternatives, and Noa has to choose. Write one question, in clear and simple English, for a person who has not seen our work.

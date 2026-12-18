@@ -5,36 +5,29 @@
       "rule": "false_reason",
       "item_id": "A-ETH-06",
       "traveler_id": "noa",
-      "reason": "tradeoffs[1] says \"All her other activities are quiet.\". Noa is also scheduled at A-ETH-06, the vegetarian restaurant, on 2027-03-11, 2027-03-12 and 2027-03-14, and A-ETH-06 is marked quiet: false.",
+      "reason": "tradeoffs[1] says \"All her other activities are quiet.\". Noa also attends the restaurant A-ETH-06 on 11, 12 and 14 March, and the data marks it quiet: false. The other activities she attends (A-ETH-01, A-ETH-04, A-ETH-08) are quiet. The claim is also incomplete in that the snorkeling A-ETH-01 is a quiet nature activity that already gives her the nature wish.",
       "return_to": "itinerary"
     },
     {
       "rule": "false_reason",
-      "item_id": "A-ETH-05",
-      "traveler_id": "itai",
-      "reason": "tradeoffs[3] says \"The other restaurants in Eilat have only meat dishes, so a shared meal that suits Itai cannot be planned for them on Saturday.\". A-ETH-05 is a fish restaurant, not a meat-only one, although it is not suitable for Itai. The cause is also wrong: all the restaurants (A-ETH-05, A-ETH-06 and A-ETH-09) are closed on Saturday 2027-03-13, so no restaurant meal can be planned that day whatever food the others serve.",
-      "return_to": "itinerary"
-    },
-    {
-      "rule": "false_reason",
-      "item_id": "T-ETH-F1",
+      "item_id": "T-ETH-B1",
       "traveler_id": "ran",
-      "reason": "tradeoffs[4] says \"The flights would have cost him an additional 560 ILS, so his personal cap was kept.\". With flights both ways, Ran's total is 3125 ILS, which is 320 ILS more than the current 2805 ILS, not 560 ILS more. It is still within his 3200 ILS cap, so the cap did not require taking the bus.",
+      "reason": "tradeoffs[4] says \"The flights would have cost him an additional 560 ILS, so his personal cap was kept.\". 560 is the flight price per person, not the additional cost. Switching to flights (F1+R1, F1+R2, F2+R1 or F2+R2) would raise Ran's total from 2805 to 3125, which is +320, and 3125 is still within his 3200 cap. The flights would not have broken his cap, so the cap was not the cause of choosing the bus.",
       "return_to": "logistics"
     },
     {
       "rule": "false_reason",
       "item_id": "ATH",
       "traveler_id": "yael",
-      "reason": "tradeoffs[5] says \"Athens requires a passport valid until at least 11 June 2027\". For Athens, the passport must be valid until 2027-06-15, three months after the departure on 2027-03-15.",
+      "reason": "tradeoffs[5] says \"Athens requires a passport valid until at least 11 June 2027, so Yael cannot enter.\". The data says the Athens passport must be valid until 2027-06-15 (3 months after the 2027-03-15 departure), not 11 June. Yael's passport expires on 2027-05-20, so Athens is still impossible, but the date given is wrong.",
       "return_to": "logistics"
     },
     {
       "rule": "false_reason",
       "item_id": "H-ETH-2",
       "traveler_id": "yael",
-      "reason": "tradeoffs[6] says \"Placing her in a shared double room would have raised Ran's cost above the cap, so a single room stays within the group budget.\". Yael can share a double room with Ran's cost still within his cap. With H-ETH-1 single for Noa, H-ETH-2 double for Dana and Yael, and H-ETH-2 double for Itai and Ran, all limits are met and the group saves 400 ILS. Noa, Dana or Itai could also take the single room instead of Yael within all the limits.",
-      "return_to": "logistics"
+      "reason": "tradeoffs[6] says \"Placing her in a shared double room would have raised Ran's cost above the cap, so a single room stays within the group budget.\". Putting Yael in a double room does not require raising Ran's cost. cheaper_rooms gives H-ETH-1 single: noa, H-ETH-2 double: dana+yael, H-ETH-2 double: itai+ran, which is within all limits and saves the group 400 ILS. The swap itai<->yael (Yael in a double room in H-ETH-2) is also ok at the same group total of 14865, and swaps of Yael with noa or dana are ok too. Only the ran<->yael swap puts Ran over his cap, so the claim that there was no other choice is wrong.",
+      "return_to": "rooms"
     },
     {
       "rule": "missing_reason",
@@ -67,7 +60,7 @@
       "index": 1,
       "verdict": "false",
       "claim": "All her other activities are quiet.",
-      "evidence": "Noa is also scheduled at A-ETH-06, the vegetarian restaurant, on 2027-03-11, 2027-03-12 and 2027-03-14, and A-ETH-06 is marked quiet: false.",
+      "evidence": "Noa also attends the restaurant A-ETH-06 on 11, 12 and 14 March, and the data marks it quiet: false. The other activities she attends (A-ETH-01, A-ETH-04, A-ETH-08) are quiet. The claim is also incomplete in that the snorkeling A-ETH-01 is a quiet nature activity that already gives her the nature wish.",
       "item_id": "A-ETH-06",
       "return_to": "itinerary"
     },
@@ -77,25 +70,21 @@
     },
     {
       "index": 3,
-      "verdict": "false",
-      "claim": "The other restaurants in Eilat have only meat dishes, so a shared meal that suits Itai cannot be planned for them on Saturday.",
-      "evidence": "A-ETH-05 is a fish restaurant, not a meat-only one, although it is not suitable for Itai. The cause is also wrong: all the restaurants (A-ETH-05, A-ETH-06 and A-ETH-09) are closed on Saturday 2027-03-13, so no restaurant meal can be planned that day whatever food the others serve.",
-      "item_id": "A-ETH-05",
-      "return_to": "itinerary"
+      "verdict": "ok"
     },
     {
       "index": 4,
       "verdict": "false",
       "claim": "The flights would have cost him an additional 560 ILS, so his personal cap was kept.",
-      "evidence": "With flights both ways, Ran's total is 3125 ILS, which is 320 ILS more than the current 2805 ILS, not 560 ILS more. It is still within his 3200 ILS cap, so the cap did not require taking the bus.",
-      "item_id": "T-ETH-F1",
+      "evidence": "560 is the flight price per person, not the additional cost. Switching to flights (F1+R1, F1+R2, F2+R1 or F2+R2) would raise Ran's total from 2805 to 3125, which is +320, and 3125 is still within his 3200 cap. The flights would not have broken his cap, so the cap was not the cause of choosing the bus.",
+      "item_id": "T-ETH-B1",
       "return_to": "logistics"
     },
     {
       "index": 5,
       "verdict": "false",
-      "claim": "Athens requires a passport valid until at least 11 June 2027",
-      "evidence": "For Athens, the passport must be valid until 2027-06-15, three months after the departure on 2027-03-15.",
+      "claim": "Athens requires a passport valid until at least 11 June 2027, so Yael cannot enter.",
+      "evidence": "The data says the Athens passport must be valid until 2027-06-15 (3 months after the 2027-03-15 departure), not 11 June. Yael's passport expires on 2027-05-20, so Athens is still impossible, but the date given is wrong.",
       "item_id": "ATH",
       "return_to": "logistics"
     },
@@ -103,9 +92,9 @@
       "index": 6,
       "verdict": "false",
       "claim": "Placing her in a shared double room would have raised Ran's cost above the cap, so a single room stays within the group budget.",
-      "evidence": "Yael can share a double room with Ran's cost still within his cap. With H-ETH-1 single for Noa, H-ETH-2 double for Dana and Yael, and H-ETH-2 double for Itai and Ran, all limits are met and the group saves 400 ILS. Noa, Dana or Itai could also take the single room instead of Yael within all the limits.",
+      "evidence": "Putting Yael in a double room does not require raising Ran's cost. cheaper_rooms gives H-ETH-1 single: noa, H-ETH-2 double: dana+yael, H-ETH-2 double: itai+ran, which is within all limits and saves the group 400 ILS. The swap itai<->yael (Yael in a double room in H-ETH-2) is also ok at the same group total of 14865, and swaps of Yael with noa or dana are ok too. Only the ran<->yael swap puts Ran over his cap, so the claim that there was no other choice is wrong.",
       "item_id": "H-ETH-2",
-      "return_to": "logistics"
+      "return_to": "rooms"
     }
   ],
   "disclosure_checks": [

@@ -38,23 +38,10 @@
       "check_out": "2027-03-15",
       "rooms": [
         {
-          "room_type": "single",
-          "traveler_ids": [
-            "noa"
-          ]
-        }
-      ]
-    },
-    {
-      "hotel_id": "H-ETH-2",
-      "check_in": "2027-03-11",
-      "check_out": "2027-03-15",
-      "rooms": [
-        {
           "room_type": "double",
           "traveler_ids": [
-            "dana",
-            "itai"
+            "noa",
+            "dana"
           ]
         }
       ]
@@ -64,6 +51,12 @@
       "check_in": "2027-03-11",
       "check_out": "2027-03-15",
       "rooms": [
+        {
+          "room_type": "single",
+          "traveler_ids": [
+            "itai"
+          ]
+        },
         {
           "room_type": "double",
           "traveler_ids": [
@@ -78,74 +71,67 @@
   "tradeoffs": [
     {
       "traveler_id": "noa",
-      "issue": "Noa wants quiet and Itai wants nightlife, and the group is split between three hotels.",
-      "decision": "Noa stays in the quiet beach resort H-ETH-1, Dana and Itai in H-ETH-2 among the bars, and Ran and Yael in the hostel H-ETH-3.",
-      "reason": "Noa gets quiet and Itai is close to the nightlife. The price is that the group does not sleep in one place.",
-      "author": "logistics"
-    },
-    {
-      "traveler_id": "noa",
-      "issue": "Noa sleeps alone and pays 2400 for the room, which is 600 more than her share of a double in H-ETH-1.",
-      "decision": "Noa has the single room. Dana, Itai, Yael or Ran could take it instead, with Noa taking that person's bed, but Noa would then leave the quiet hotel.",
-      "reason": "This gives Noa quiet at the lowest room total for these three hotels with Noa in the quiet one. If Ran took the single, Ran would have only 240 left for activities.",
-      "author": "logistics"
-    },
-    {
-      "traveler_id": "noa",
-      "issue": "Noa could share a quiet double with Dana in H-ETH-1, with Itai alone in H-ETH-2 and Ran and Yael still in H-ETH-3.",
-      "decision": "Not chosen. It costs the group 400 more: Noa would pay 600 less, Dana 400 more and Itai 600 more.",
-      "reason": "The chosen rooms are cheaper for the group and give Noa a room of her own. Noa can choose this if she prefers to pay less and have Dana in the quiet hotel.",
+      "issue": "Noa wants quiet and Itai wants nightlife, so the group is split between two hotels.",
+      "decision": "Noa shares a double with Dana in H-ETH-1, the quiet beach resort. The other three stay in H-ETH-3. Noa's quiet wish is fully met in her hotel.",
+      "reason": "The split meets both wishes and nobody is alone in a hotel: two travelers are in H-ETH-1 and three in H-ETH-3. Lodging is 6120 and the whole trip is 8920, which leaves 8580 of the group budget. Noa pays 1800 for her half of the double. A single in H-ETH-1 would cost her 2400 and would leave her alone in that hotel.",
       "author": "logistics"
     },
     {
       "traveler_id": "dana",
-      "issue": "Dana is in H-ETH-2, which faces the bars and is noisy in the evenings. It has 4 steps.",
-      "decision": "Dana shares a double there with Itai. H-ETH-3 is ruled out for Dana because it has 24 steps and no lift.",
-      "reason": "The 4 steps are within Dana's limit of 10, and sharing with Itai costs 1400 per person.",
+      "issue": "Dana cannot manage more than 10 steps. H-ETH-3 has 24 steps and is closed to her.",
+      "decision": "Dana stays in H-ETH-1 (0 steps) in a double with Noa.",
+      "reason": "H-ETH-1 is the only choice that keeps her with Noa in the quiet hotel at no extra cost. It also puts two travelers in H-ETH-1.",
       "author": "logistics"
     },
     {
       "traveler_id": "itai",
-      "issue": "A cheaper arrangement would move Itai away from the nightlife: Noa and Dana share in H-ETH-1, Itai takes a single in H-ETH-3, and Ran and Yael stay there in a double.",
-      "decision": "Not chosen. It would save the group 600: Noa would pay 600 less, Itai 400 less and Dana 400 more.",
-      "reason": "Itai's wish for nightlife is better served in H-ETH-2. Noa can choose the cheaper arrangement instead.",
+      "issue": "Itai sleeps in a single room in H-ETH-3, the one single in the plan. That costs 1000, against 760 if he shared a double there, so he pays 240 more. H-ETH-3 is a 2-star hostel with stairs only. It is not in the nightlife area and is not quiet.",
+      "decision": "Itai gets the single and stays in H-ETH-3 with Ran and Yael, so he is not alone in his hotel. Ran or Yael could take the single instead at the same lodging total of 6120, and Itai would then share with the other one. If Ran took it, he would pay 1000 for the room instead of 760, so his lodging and transport would be 1560 and 1640 would remain of his 3200 cap for activities.",
+      "reason": "Ran has a personal cap, so sharing keeps more of it for him. Since 1 of 5 travelers has to sleep alone, Itai gets the room. The group would pay the same if Ran or Yael took it. For better nightlife access, the division with Noa and Dana in H-ETH-1 and Itai, Ran and Yael in H-ETH-2, the hotel in the entertainment center, costs 8400 instead of 6120, which is 2280 more. In it Itai's single costs 2000 instead of 1400 shared, 600 more. Ran would pay 1400 for the double, leaving 1240 of his cap. H-ETH-2 is noisy in the evenings, so Itai would not be disturbed there. This division fits the budget. I preferred the cheaper one, so it is a preference and Noa can choose it. The plan includes 2 nightlife activities in ETH.",
       "author": "logistics"
     },
     {
       "traveler_id": "ran",
       "issue": "Ran has a personal cap of 3200.",
-      "decision": "Ran shares a double in the hostel H-ETH-3 with Yael. It is not a quiet hotel and has 24 steps with no lift.",
-      "reason": "Flights and room cost Ran 1320, which leaves 1880 for activities.",
-      "author": "logistics"
-    },
-    {
-      "traveler_id": "noa",
-      "issue": "The flights cost more than going out by bus.",
-      "decision": "Flight T-ETH-F1 out and flight T-ETH-R2 back: activities can start at 08:55 on the first day and run until 16:00 on the last.",
-      "reason": "Taking the bus T-ETH-B1 out with the same return would save 800 for the group, 160 per person, but the first day would only start at 13:30.",
+      "decision": "Ran shares a double with Yael in H-ETH-3, at 760 for the stay. With transport at 560, his lodging and transport come to 1320.",
+      "reason": "That leaves 1880 of his cap for activities. Moving to the H-ETH-2 plan would leave him 1240.",
       "author": "logistics"
     },
     {
       "traveler_id": "yael",
-      "issue": "Athens and London are not possible for this trip.",
-      "decision": "The trip is to ETH.",
-      "reason": "For Athens, Yael's passport must be valid until 2027-06-15, and it expires on 2027-05-20. London's lowest cost is 21305 against a group budget of 17500, and its lowest cost for Ran is 4165 against a cap of 3200.",
+      "issue": "Yael's passport expires on 2027-05-20.",
+      "decision": "Yael travels with everyone to ETH, which is not abroad and needs no documents. She shares a double with Ran in H-ETH-3.",
+      "reason": "ATH was not possible because her passport would need to be valid until 2027-06-15. Her sharing the double with Ran also keeps Ran's costs low.",
+      "author": "logistics"
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "Transport: the plan uses flight T-ETH-F1 out and flight T-ETH-R2 back, 2800 for everyone.",
+      "decision": "With these flights, activities can start at 08:55 on the first day and run until 16:00 on the last day.",
+      "reason": "The flight out and bus back option (T-ETH-F1 with T-ETH-B2) costs 2000, which is 800 less, but the last day ends at 08:00, so 8 hours are lost. The two-bus option (T-ETH-B1 with T-ETH-B2) costs 1200, which is 1600 less. It starts the first day at 13:30, about 4.5 hours later than the flight, and also ends the last day at 08:00. I chose the flights because the budget covers them and the stay is only 5 days.",
+      "author": "logistics"
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "Other destinations were not chosen.",
+      "decision": "ETH is the only possible destination in the facts. ATH is not possible because Yael's passport must be valid until 2027-06-15. LON is not possible because its lowest cost is 21305, above the group budget of 17500. Ran's lowest cost there is 4165, above his cap of 3200.",
+      "reason": "In ETH the whole trip costs 8920 and leaves 8580 of the group budget, and every traveler's wish is covered.",
       "author": "logistics"
     }
   ],
   "cost": {
-    "total": 9520,
+    "total": 8920,
     "by_category": {
       "transport": 2800,
-      "lodging": 6720,
+      "lodging": 6120,
       "activities": 0,
       "documents": 0,
       "local_transport": 0
     },
     "per_traveler": {
-      "noa": 2960,
-      "dana": 1960,
-      "itai": 1960,
+      "noa": 2360,
+      "dana": 2360,
+      "itai": 1560,
       "ran": 1320,
       "yael": 1320
     }

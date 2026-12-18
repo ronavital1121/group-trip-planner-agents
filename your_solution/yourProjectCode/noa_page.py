@@ -71,6 +71,10 @@ def readable(text, scn):
                   lambda m: (m[1] + day(m[2]).split(" ", 1)[1] if m[1] else day(m[2])) if m[2] in trip else (m[1] or "") + day(m[2], False), text)
     text = re.sub(r"(?<![\d-])(0[1-9]|1[0-2])-([0-3]\d)(?![\d-])", lambda m: day(f"{next(iter(trip))[:4]}-{m[1]}-{m[2]}"), text)  # a date without a year
     text = re.sub(r"\b((Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*day(?: [a-z]+)?) \2 (?=\d)", r"\1 ", text)  # "Friday morning Fri 12 March" -> "Friday morning 12 March"
+    # field names of the facts, in plain words
+    text = re.sub(r"\bin (?:its )?cannot_join(?: list)?", "among the people who cannot join it", text)
+    text = re.sub(r"\bin too_many_steps_for\b", "among the people for whom it has too many steps", text)
+    text = re.sub(r"\b([a-z]+)_([a-z]+)\b", r"\1 \2", text)  # "fair_example" -> "fair example"
     for t in scn["travelers"]:
         text = re.sub(rf"\b{t['id']}\b", t["id"].capitalize(), text)
     return re.sub(r"(^|[.:!?] )([a-z])", lambda m: m[1] + m[2].upper(), text) if text[:1].islower() else text
@@ -140,7 +144,8 @@ def question_lines(scn, plans):
         renew = passport_renewals(scn, p)
         if renew:
             text += (f" It is the passport of {' and '.join(renew)}, and it must be valid until at least {day(tools.passport_needed_until(scn, p['destination']), False)}."
-                     f" **The price of the new passport is not included**, and only {money(budget - total)} of the group budget is left.")
+                     f" **The price of the new passport is not included**, and "
+                     + (f"only {money(budget - total)} of the group budget is left." if total < budget else "this plan already uses the whole group budget, so nothing is left for it."))
         elif total <= budget:
             text += f" {money(budget - total)} of the group budget is left."
         else:

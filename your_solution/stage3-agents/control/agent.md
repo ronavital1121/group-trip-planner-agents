@@ -48,6 +48,7 @@ You receive one JSON message:
   - transport_options: the real cost of the same plan with every outbound + return pair, for the group and for travelers with a personal cap. These totals already remove the fare that is replaced.
   - room_swaps: what happens if two travelers trade places. "ok": true means the swap stays within all the limits.
   - cheaper_rooms: another way to divide the rooms of the same hotels that costs the group less and stays within all the limits, or null. change_in_cost is the difference for each traveler.
+  - cheapest_rooms: for each set of hotels, the cheapest way to divide everyone into rooms, with and without a quiet hotel for Noa. cheapest_rooms_with_nobody_alone_in_a_hotel: the same, but only divisions where every hotel has at least two travelers, or everyone is in one hotel. These prices do not check personal caps or the group budget.
   - activities: what each one is, and its hours on each trip date.
 
 Task 1, reason_checks. For every tradeoff, read issue, decision and reason, and compare each factual claim with the data: dates, prices, differences, names, steps, opening days, types of food, and causes.
@@ -86,7 +87,7 @@ These are the results with the final prompt. The output of all 16 runs is in `ru
 | The s1 plan from our first full run, with an unfair comparison to London (`test_input_unfair.json`, `test_output_unfair.json`) | 4 | Vetoed every time, both for the unfair sentence and for missing facts: the price of London and a cheaper room division |
 | An s3 plan that we had published, which hides a cheaper room division (`test_input_hidden_rooms.json`, `test_output_hidden_rooms.json`) | 4 | Vetoed every time, only for that |
 
-We read every veto of the Stage 1 plan: all 4 failures from our Stage 1 log were found in each of the 4 runs.
+We read every veto of the Stage 1 plan. Three of the 4 failures from our Stage 1 log were found in all 4 runs: the flights calculation, the passport date and the room arrangement. The false sentence about the restaurants ("the other restaurants in Eilat have only meat dishes") was found in only 1 of the 4 runs. With an earlier prompt it was found in all 4. The plan was still vetoed every time, but this shows that Control can miss a false sentence when the plan has many problems.
 
 The budget frame in the s2 inputs was set by hand, because we tested this agent before the Travel Agent was built.
 
@@ -96,6 +97,7 @@ The budget frame in the s2 inputs was set by hand, because we tested this agent 
 - Control found a mistake that we had missed in Stage 1: "All her other activities are quiet", when Noa also eats at a restaurant that is not marked as quiet (`A-ETH-06`).
 - **It can also miss things.** With an earlier prompt it approved our corrected plan 3 times, although one sentence still gave a wrong cause for Yael's single room. After we added one line about the budget frame, it found that sentence 3 times out of 3. We then fixed the sentence.
 - **Control cannot find what the facts do not show.** It approved plans that hid a cheaper room division, because our code compared only swaps between two people. After we added `cheaper_rooms`, it vetoed the same plan 4 times out of 4.
-- **It can be too strict.** It once vetoed "the lowest room total for these three hotels", although the cheaper division uses only two of them, so the sentence is true.
+- **The same test can give a different result.** One run of the corrected plan, with the prompt of our last run, vetoed it, and the next 4 runs approved it. The false sentence about the restaurants in the Stage 1 plan was found in 4 of 4 runs with an earlier prompt, and in 1 of 4 with the last one.
+- **It can be too strict.** In an earlier Logistics test it vetoed "the lowest room total for these three hotels", although the cheaper division uses only two of them, so the sentence is true.
 - **Control must get everything the planners get.** At first it did not know about the budget frame, so it vetoed a true statement about it.
 - A veto has to return to the agent that wrote the reason. When the model chose, it once sent a Logistics reason to Itinerary, which could not fix it. Now each tradeoff has an `author`, and code decides.

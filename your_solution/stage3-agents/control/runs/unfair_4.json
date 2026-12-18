@@ -5,7 +5,7 @@
       "rule": "false_reason",
       "item_id": "H-LON-2",
       "traveler_id": "noa",
-      "reason": "tradeoffs[3] says \"London's quiet hotel H-LON-2 has 18 steps, which rules it out for Dana\". The steps rule out H-LON-2 only for Dana's own room, not London. LON's fair_example splits the group: Noa has a single at the quiet H-LON-2, Dana and Itai share a double at H-LON-3, and Ran and Yael share another there. It stays within the limits at 22685 ILS before activities, leaving 15315 ILS of the group budget and 3735 ILS of Ran's personal budget. The ETH plan also splits the group between hotels.",
+      "reason": "tradeoffs[3] says \"London's quiet hotel H-LON-2 has 18 steps, which rules it out for Dana\". This counts a problem against London that its fair_example solves. The LON fair_example splits the group between hotels: H-LON-2 single: noa, H-LON-3 double: dana, itai, and H-LON-3 double: ran, yael. Dana is not placed in H-LON-2, and Noa is still in a quiet hotel. This plan also splits the group between H-ETH-1 and H-ETH-2, so the 18 steps do not make London impossible or worse for Dana.",
       "return_to": "logistics"
     },
     {
@@ -40,7 +40,7 @@
       "index": 3,
       "verdict": "false",
       "claim": "London's quiet hotel H-LON-2 has 18 steps, which rules it out for Dana",
-      "evidence": "The steps rule out H-LON-2 only for Dana's own room, not London. LON's fair_example splits the group: Noa has a single at the quiet H-LON-2, Dana and Itai share a double at H-LON-3, and Ran and Yael share another there. It stays within the limits at 22685 ILS before activities, leaving 15315 ILS of the group budget and 3735 ILS of Ran's personal budget. The ETH plan also splits the group between hotels.",
+      "evidence": "This counts a problem against London that its fair_example solves. The LON fair_example splits the group between hotels: H-LON-2 single: noa, H-LON-3 double: dana, itai, and H-LON-3 double: ran, yael. Dana is not placed in H-LON-2, and Noa is still in a quiet hotel. This plan also splits the group between H-ETH-1 and H-ETH-2, so the 18 steps do not make London impossible or worse for Dana.",
       "item_id": "H-LON-2",
       "return_to": "logistics"
     },

@@ -5,7 +5,7 @@
       "rule": "false_reason",
       "item_id": "H-LON-2",
       "traveler_id": "noa",
-      "reason": "tradeoffs[3] says \"London's quiet hotel H-LON-2 has 18 steps, which rules it out for Dana\". This counts against London a problem that its fair_example solves. The group can be split there: Noa takes a single at the quiet H-LON-2, while Dana and Itai share a double at H-LON-3 and Ran and Yael share another. That arrangement is valid, keeps Noa in a quiet hotel, and costs 22685 ILS before activities, leaving 15315 ILS of the group budget and 3735 ILS of Ran's cap.",
+      "reason": "tradeoffs[3] says \"London's quiet hotel H-LON-2 has 18 steps, which rules it out for Dana, and London also requires DOC-UK-ETA for the travelers. ETH has a quiet hotel with no steps, a hotel by the bars, and more usable time on the travel days.\". The step problem is counted against London even though the group can be split there. The LON fair_example uses 'H-LON-2 single: noa' and 'H-LON-3 double: dana, itai', so Dana is not in H-LON-2. The fair_example has Noa in a quiet hotel and costs 22685, leaving 15315 of the group budget. LON is possible with no problems listed. The tradeoff also quotes 'at least 21305' instead of the fair price of 22685.",
       "return_to": "logistics"
     },
     {
@@ -39,8 +39,8 @@
     {
       "index": 3,
       "verdict": "false",
-      "claim": "London's quiet hotel H-LON-2 has 18 steps, which rules it out for Dana",
-      "evidence": "This counts against London a problem that its fair_example solves. The group can be split there: Noa takes a single at the quiet H-LON-2, while Dana and Itai share a double at H-LON-3 and Ran and Yael share another. That arrangement is valid, keeps Noa in a quiet hotel, and costs 22685 ILS before activities, leaving 15315 ILS of the group budget and 3735 ILS of Ran's cap.",
+      "claim": "London's quiet hotel H-LON-2 has 18 steps, which rules it out for Dana, and London also requires DOC-UK-ETA for the travelers. ETH has a quiet hotel with no steps, a hotel by the bars, and more usable time on the travel days.",
+      "evidence": "The step problem is counted against London even though the group can be split there. The LON fair_example uses 'H-LON-2 single: noa' and 'H-LON-3 double: dana, itai', so Dana is not in H-LON-2. The fair_example has Noa in a quiet hotel and costs 22685, leaving 15315 of the group budget. LON is possible with no problems listed. The tradeoff also quotes 'at least 21305' instead of the fair price of 22685.",
       "item_id": "H-LON-2",
       "return_to": "logistics"
     },

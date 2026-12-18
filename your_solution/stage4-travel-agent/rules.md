@@ -23,7 +23,7 @@ Sometimes a valid plan may exist, but the team did not reach one. We do not call
 - Control still vetoes in round 3, or fewer than 2 alternatives were approved: no `trip_plan` is saved. The open problems are written to `yourProjectCode/needs_human/<scenario>.json`, and a person decides.
 - A model gives a malformed answer twice in a row, or the official checks fail: the run of that scenario stops with an error, and no `trip_plan` is saved.
 
-This did not happen in the submitted run. We tested these cases with fake agents: a veto in round 3, no approved alternatives, a malformed answer, a model that does not respond, an invented activity that Control approved by mistake, and an option that was hidden from Noa. No wrong plan was saved in any of them. The tests are in `yourProjectCode/test_failures.py`, and the result of the last run is in `test_failures_result.txt`.
+This happened once: in the first try of our last run, Control still vetoed s3 in round 3, so no plan was saved for it. We ran s3 again, and the plan in `outputs/` is from that second run (see [flow.md](flow.md)). We also tested these cases with fake agents: a veto in round 3, no approved alternatives, a malformed answer, a model that does not respond, an invented activity that Control approved by mistake, and an option that was hidden from Noa. No wrong plan was saved in any of them. The tests are in `yourProjectCode/test_failures.py`, and the result of the last run is in `test_failures_result.txt`.
 
 ## What Noa always sees
 Code writes these, so they are never missing and the numbers are right:

@@ -11,6 +11,7 @@ import copy
 import datetime as dt
 import re
 import sys
+from collections import Counter
 from itertools import combinations, product
 from pathlib import Path
 
@@ -154,14 +155,17 @@ def _all_arrangements(scn, dest, traveler_ids=None):
             yield [(h["id"], tuple(g), h["room_price_per_night"]["single" if len(g) == 1 else "double"] * nights) for h, g in zip(chosen, groups)]
 
 
-def room_arrangements(scn, dest, traveler_ids=None):
+def room_arrangements(scn, dest, traveler_ids=None, company=False):
     """For every set of hotels, with and without a quiet hotel for Noa: the cheapest way to divide everyone into rooms.
 
     room_swaps only trades places between two people. This also changes who is alone and how many rooms each hotel has.
     Equal prices are all kept, so that the closest one to a plan can be shown.
+    company: only arrangements where nobody is the only one of the group in a hotel.
     """
     best = {}
     for rooms in _all_arrangements(scn, dest, traveler_ids):
+        if company and 1 in Counter(h for h, g, _ in rooms for _ in g).values():
+            continue
         key = (tuple(sorted({h for h, _, _ in rooms})), any("noa" in g and WORLD.hotels[h]["quiet"] for h, g, _ in rooms))
         total = sum(r[2] for r in rooms)
         if key not in best or total < best[key][0]:
@@ -173,6 +177,13 @@ def room_arrangements(scn, dest, traveler_ids=None):
 
 def _describe_rooms(rooms):
     return [f"{h} {'single' if len(g) == 1 else 'double'}: {', '.join(g)}" for h, g, _ in rooms]
+
+
+def rooms_table(scn, dest, traveler_ids=None, company=False):
+    """room_arrangements for the agents, from the cheapest."""
+    return [{"hotels": list(used), "noa_in_a_quiet_hotel": quiet, "lodging_for_everyone": total, "example": _describe_rooms(ways[0]),
+             "other_ways_at_the_same_price": len(ways) - 1}
+            for (used, quiet), (total, ways) in sorted(room_arrangements(scn, dest, traveler_ids, company).items(), key=lambda x: x[1][0])]
 
 
 def cheaper_rooms(scn, plan, relaxes=()):
@@ -246,6 +257,7 @@ def destination_check(scn, traveler_ids=None, relaxes=()):
         each = fare + info["local_transport_pp_per_day"] * len(dates) + sum(
             RULES["documents"][d]["fee_pp_ils"] for d in info["documents"])
         hotels = [h for h in WORLD.hotels.values() if h["city"] == dest]
+        capped = {}
         low = len(people) * each + nights * _cheapest_rooms(list(steps), hotels, steps)
         if low > scn["group_budget_ils"] and "budget" not in relaxes:
             problems.append({"rule": "budget", "reason": f"the lowest possible cost is {low}, the group budget is {scn['group_budget_ils']}"})
@@ -254,10 +266,13 @@ def destination_check(scn, traveler_ids=None, relaxes=()):
             own = each + nights * min((min(h["room_price_per_night"]["single"], h["room_price_per_night"]["double"] / 2)
                                        for h in fits), default=float("inf"))
             cap = t["personal_budget_ils"]
+            if cap is not None:
+                capped[t["id"]] = {"cap": cap, "lowest_cost_without_activities": own}
             if cap is not None and own > cap and "budget" not in relaxes:
                 problems.append({"rule": "personal_budget", "traveler_ids": [t["id"]], "reason": f"the lowest possible cost is {own:g}, the cap is {cap}"})
         out[dest] = {"possible": not problems, "problems": problems, "abroad": info["abroad"],
-                     "passport_needed_until": str(need) if need else None, "lowest_cost_without_activities": low}
+                     "passport_needed_until": str(need) if need else None, "lowest_cost_without_activities": low,
+                     "personal_caps": capped}
     return out
 
 
@@ -478,7 +493,8 @@ def relaxation_options(scn):
             if check["possible"]:
                 options.append({"destination": dest, "relaxes": list(dict.fromkeys(relaxes)), "traveler_ids": ids, "left_out": [i for i in everyone if i not in ids],
                                 "lowest_cost_without_activities": check["lowest_cost_without_activities"],
-                                "passport_needed_until": check["passport_needed_until"], "blocked_by_passport": blocked})
+                                "passport_needed_until": check["passport_needed_until"], "blocked_by_passport": blocked,
+                                "personal_caps": check["personal_caps"]})
     return options
 
 
@@ -718,9 +734,8 @@ def logistics_facts(scn, traveler_ids=None, relaxes=()):
                          "documents_and_local_transport_per_person": info["local_transport_pp_per_day"] * len(dates)
                          + sum(RULES["documents"][d]["fee_pp_ils"] for d in info["documents"]),
                          "transport_pairs": pairs, "hotels": hotels,
-                         "cheapest_rooms": [{"hotels": list(used), "noa_in_a_quiet_hotel": quiet, "lodging_for_everyone": total, "example": _describe_rooms(ways[0]),
-                                             "other_ways_at_the_same_price": len(ways) - 1}
-                                            for (used, quiet), (total, ways) in sorted(room_arrangements(scn, dest, [t["id"] for t in people]).items(), key=lambda x: x[1][0])],
+                         "cheapest_rooms": rooms_table(scn, dest, traveler_ids),
+                         "cheapest_rooms_with_nobody_alone_in_a_hotel": rooms_table(scn, dest, traveler_ids, company=True),
                          "activities": [{"id": a["id"], "category": a["category"], "price_pp": a["price_pp"], "steps": a["steps"], "quiet": a["quiet"]}
                                         for a in WORLD.acts.values() if a["city"] == dest]}
     return {"destinations": check, "comparison": destination_comparison(scn, traveler_ids, relaxes), "options": options}
@@ -826,6 +841,8 @@ def reason_facts(scn, plan, stage="full", relaxes=()):
         "transport_options": transport_options(scn, plan),
         "room_swaps": room_swaps(scn, plan, relaxes),
         "cheaper_rooms": cheaper_rooms(scn, plan, relaxes),
+        "cheapest_rooms": rooms_table(scn, dest, plan.get("traveler_ids")),
+        "cheapest_rooms_with_nobody_alone_in_a_hotel": rooms_table(scn, dest, plan.get("traveler_ids"), company=True),
         "must_disclose": must_disclose(scn, plan, stage, relaxes),
         "transport": [t for t in WORLD.transport.values() if t["city"] == dest],
         "hotels": [h for h in WORLD.hotels.values() if h["city"] == dest],
