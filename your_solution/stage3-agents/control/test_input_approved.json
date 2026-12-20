@@ -108,7 +108,6 @@
             "end": "23:30",
             "traveler_ids": [
               "itai",
-              "ran",
               "yael"
             ]
           }
@@ -117,18 +116,6 @@
       {
         "date": "2027-03-12",
         "items": [
-          {
-            "activity_id": "A-ETH-02",
-            "start": "08:00",
-            "end": "13:00",
-            "traveler_ids": [
-              "noa",
-              "dana",
-              "itai",
-              "ran",
-              "yael"
-            ]
-          },
           {
             "activity_id": "A-ETH-06",
             "start": "13:30",
@@ -164,7 +151,6 @@
             "end": "23:30",
             "traveler_ids": [
               "itai",
-              "ran",
               "yael"
             ]
           }
@@ -208,14 +194,14 @@
       {
         "traveler_id": "noa",
         "issue": "Noa wants quiet, and Itai wants nightlife",
-        "decision": "Noa and Dana stay in the quiet hotel H-ETH-1, in ground-floor rooms. Itai, Ran and Yael stay in H-ETH-2, opposite the bars, and the nightlife evenings are planned only for them.",
+        "decision": "Noa and Dana stay in the quiet hotel H-ETH-1, in ground-floor rooms. Itai, Ran and Yael stay in H-ETH-2, opposite the bars, and the nightlife evenings are planned only for Itai and Yael.",
         "reason": "Everyone sleeps in surroundings that suit them. The evening activities belong to the young group, and Noa gets quiet activities such as snorkeling, a spa and a sunset cruise."
       },
       {
         "traveler_id": "noa",
-        "issue": "Noa wants nature and quiet, and the jeep tour in the Eilat mountains is not marked as quiet",
-        "decision": "The jeep tour stays in the group plan on Friday.",
-        "reason": "This is one of the nature activities in Eilat, and it gives Noa her nature wish. Her snorkeling, spa and sunset cruise are quiet. The restaurant is not marked as quiet."
+        "issue": "The jeep tour in the Eilat mountains is not in the plan",
+        "decision": "Nobody does the jeep tour.",
+        "reason": "It costs 220 ILS per person, 1100 ILS for everyone, and that money is kept for the lunches and dinners that are not planned. It is also not marked as quiet, and Noa asked for quiet. Noa's nature activities are the snorkeling and the sunset cruise."
       },
       {
         "traveler_id": "dana",
@@ -232,8 +218,8 @@
       {
         "traveler_id": "ran",
         "issue": "A limited personal budget of 3200 ILS",
-        "decision": "Travel by bus instead of by plane, a double room shared with Itai, and activities within budget. Ran's total is 2805 ILS.",
-        "reason": "Flights both ways would add 320 ILS for Ran (3125 in total, still under his cap). We chose the bus because it saves the group 1600 ILS. The cost: the bus leaves at 09:00, so the last day, 15 March, has no activities."
+        "decision": "Travel by bus instead of by plane, a double room shared with Itai, and activities within budget. Ran's total is 2385 ILS.",
+        "reason": "Flights both ways would add 320 ILS for Ran (2705 in total, still under his cap). We chose the bus because it saves the group 1600 ILS. The cost: the bus leaves at 09:00, so the last day, 15 March, has no activities."
       },
       {
         "traveler_id": "yael",
@@ -245,13 +231,19 @@
         "traveler_id": "yael",
         "issue": "There are five travelers and at most two per room, so one person sleeps alone",
         "decision": "A single room in H-ETH-2, with Itai and Ran in the same hotel in a separate double room.",
-        "reason": "Five travelers need one single room. Yael pays more for it (3405 ILS in total). Noa, Dana or Itai could take the single room instead within all the limits; Ran could not, because of his cap."
+        "reason": "Five travelers need one single room. Yael pays more for it (3185 ILS in total). Noa, Dana, Itai or Ran could take the single room instead within all the limits."
       },
       {
         "traveler_id": "noa",
         "issue": "The same two hotels with another division of the rooms would cost the group 400 ILS less",
         "decision": "Noa and Dana share a double in H-ETH-1. The cheaper division is Noa alone in a single in H-ETH-1, Dana and Yael in a double in H-ETH-2, and Itai and Ran in a double in H-ETH-2.",
         "reason": "In the cheaper division Noa would pay 600 ILS more, Dana 400 ILS less and Yael 600 ILS less, and Dana would move to the hotel that is not quiet. It is within all the limits, so Noa can choose it."
+      },
+      {
+        "traveler_id": "yael",
+        "issue": "Yael did not ask for nightlife",
+        "decision": "Yael goes with Itai to the bars on 11 March and 13 March, to keep him company.",
+        "reason": "Nobody asked Yael, so Noa can check with her. It costs her 200 ILS."
       }
     ]
   }

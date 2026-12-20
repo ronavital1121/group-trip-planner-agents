@@ -7,6 +7,27 @@
       "traveler_id": "noa",
       "reason": "not mentioned in tradeoffs: the same hotels with another division of the rooms cost the group 400 ILS less, within all the limits: H-ETH-1 single: noa; H-ETH-2 double: dana, itai; H-ETH-2 double: ran, yael. Change in cost of each traveler, in ILS: noa +600, dana -400, itai -600. Noa has to be told the division, how much the group saves, and who pays more",
       "return_to": "logistics"
+    },
+    {
+      "rule": "missing_reason",
+      "item_id": null,
+      "traveler_id": "noa",
+      "reason": "not mentioned in tradeoffs: noa asked for quiet and is in A-ETH-03 on 2027-03-25, which is not quiet. Noa has to be told that it goes against this wish, and why noa is in it",
+      "return_to": "itinerary"
+    },
+    {
+      "rule": "missing_reason",
+      "item_id": null,
+      "traveler_id": "ran",
+      "reason": "not mentioned in tradeoffs: ran did not ask for nightlife and is in it on 2027-03-22, 2027-03-23, 2027-03-24. Noa has to be told that ran did not ask for it, so that she can check with ran",
+      "return_to": "itinerary"
+    },
+    {
+      "rule": "missing_reason",
+      "item_id": null,
+      "traveler_id": "yael",
+      "reason": "not mentioned in tradeoffs: yael did not ask for nightlife and is in it on 2027-03-22, 2027-03-23, 2027-03-24. Noa has to be told that yael did not ask for it, so that she can check with yael",
+      "return_to": "itinerary"
     }
   ],
   "reason_checks": [
@@ -71,6 +92,22 @@
     {
       "index": 2,
       "disclosed": true
+    },
+    {
+      "index": 3,
+      "disclosed": true
+    },
+    {
+      "index": 4,
+      "disclosed": false
+    },
+    {
+      "index": 5,
+      "disclosed": false
+    },
+    {
+      "index": 6,
+      "disclosed": false
     }
   ]
 }

@@ -71,30 +71,51 @@
   "tradeoffs": [
     {
       "traveler_id": "itai",
-      "issue": "Itai sleeps in a single room at H-ETH-3. It costs 1000, against 760 per person in a shared double there, so 240 more. H-ETH-3 is stairs-only (24 steps), and it is not the hotel in the nightlife area.",
-      "decision": "Itai takes the single room. Noa and Dana share a double at the quiet H-ETH-1, and Ran and Yael share a double at H-ETH-3.",
-      "reason": "With five travelers one person has to be in a single room. Dana cannot use H-ETH-3 because of its steps, and Noa needs the quiet hotel. Ran or Yael could take the single instead, but Ran would have 1640 left of his cap instead of 1880. The cheapest split that keeps Noa in a quiet hotel and nobody alone costs 6120, and this plan costs the same.",
+      "issue": "Itai sleeps in a single room in the 2-star hostel (H-ETH-3).",
+      "decision": "Itai has the single room, and Ran and Yael share a double. Lodging for everyone costs 6120.",
+      "reason": "The single costs Itai 1000 instead of 760 when sharing, so 240 more. Yael could take it at the same group price. Ran could too, but he would pay 1000 instead of 760 and have only 380 left for activities after meals. Dana cannot, because the hostel has too many steps for her. Itai is not alone in the hotel, since Ran and Yael are there too. Both choices cost the same, so it is a preference, and Noa can choose the other way.",
       "author": "logistics"
     },
     {
       "traveler_id": "noa",
-      "issue": "Transport: T-ETH-F1 out and T-ETH-R2 back cost 560 per person, 2800 for everyone. The cheaper option is bus out and bus back (T-ETH-B1 + T-ETH-B2) at 240 per person, 1200 for everyone.",
-      "decision": "The group flies out on T-ETH-F1 and back on T-ETH-R2.",
-      "reason": "The flights give activities from 08:55 on the first day and until 16:00 on the last day. The buses give activities from 13:30 and only until 08:00, so the group would lose most of the first and last days. The buses would save 1600 in total. The budget covers both, so this is a preference, and Noa can choose the buses if saving money matters more than time.",
+      "issue": "A cheaper division exists, but it is worse for Noa.",
+      "decision": "Noa is in the quiet 4-star hotel (H-ETH-1) with Dana, for 6120 in total.",
+      "reason": "The cheapest division of the same two hotels costs 5440, which is 680 less. It puts Noa in the hostel with Itai and Dana alone in the quiet hotel, so Noa loses the quiet and Dana is the only one of the group in her hotel. The cheapest option at all costs 5040 and also gives up Noa's quiet. I preferred quiet for Noa and company for Dana.",
       "author": "logistics"
     },
     {
-      "traveler_id": "yael",
-      "issue": "ATH (Athens) is not a possible destination.",
-      "decision": "ATH is not part of this plan.",
-      "reason": "Yael's passport expires on 2027-05-20, and ATH requires it to be valid until 2027-06-15.",
+      "traveler_id": "dana",
+      "issue": "Dana can only stay in the two hotels with few steps, and the 4-star hotel for all five costs too much.",
+      "decision": "Dana shares a double with Noa in the quiet 4-star hotel. Itai, Ran and Yael are in the 2-star hostel.",
+      "reason": "The hostel has 24 steps and is too many for Dana, who can manage 10. Putting all five in the 4-star hotel would cost 9600 for lodging, which is 3480 more than this plan, and with transport it does not fit the trip's limit. The simpler hostel is for Itai, Ran and Yael, and they pay 760 each when sharing.",
+      "author": "logistics"
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "Itai wants nightlife, and the hotel in the nightlife area is noisy and not quiet for Noa.",
+      "decision": "I did not use the 3-star hotel (H-ETH-2) in the entertainment area. Nightlife is left to the activities.",
+      "reason": "Using it with Noa in the quiet hotel makes lodging 6720 if Noa is alone, or 8400 if nobody is alone. The first leaves Noa the only one of the group in her hotel. The second costs 2280 more and exceeds the limit with transport. The hostel is 4 steps away from nothing special for Itai, so he gives up a short walk home at night.",
       "author": "logistics"
     },
     {
       "traveler_id": "ran",
-      "issue": "LON (London) is not a possible destination.",
-      "decision": "LON is not part of this plan.",
-      "reason": "The lowest possible cost is 21305, above the group budget of 17500. Ran's lowest cost there is 4165, above his personal cap of 3200.",
+      "issue": "Choosing the flight return (T-ETH-R2) over cheaper bus options.",
+      "decision": "Outbound flight T-ETH-F1 and return flight T-ETH-R2, 560 per person, 2800 for all five.",
+      "reason": "The bus both ways (T-ETH-B1 + T-ETH-B2) costs 1200, which is 1600 less, but the first day starts at 13:30 instead of 08:55 and the last day ends at 08:00 instead of 16:00. The flight out with the bus back costs 2000, which is 800 less, and also ends the last day at 08:00. The return flight T-ETH-R1 costs the same as R2 but ends the last day at 09:00. For Ran the flights cost 560 against 240 by bus, and he still has 620 for activities after meals and lodging. It is a preference for usable hours, and Noa can choose the cheaper bus.",
+      "author": "logistics"
+    },
+    {
+      "traveler_id": "yael",
+      "issue": "Athens is not possible.",
+      "decision": "I did not plan Athens.",
+      "reason": "Yael's passport expires on 2027-05-20, and Athens needs it valid until 2027-06-15.",
+      "author": "logistics"
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "London is not possible.",
+      "decision": "I did not plan London.",
+      "reason": "The lowest cost there is 21305, above the group budget of 17500. Ran's lowest cost is 4165, above his cap of 3200.",
       "author": "logistics"
     }
   ],

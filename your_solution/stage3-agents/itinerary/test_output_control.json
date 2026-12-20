@@ -1,14 +1,6 @@
 {
-  "approved": false,
-  "vetoes": [
-    {
-      "rule": "false_reason",
-      "item_id": null,
-      "traveler_id": "noa",
-      "reason": "tradeoffs[5] says \"Noa has only a lunch on Monday and one activity plus lunch on Friday and Sunday\". In the plan, Noa's only item on Friday 2027-03-12 is the lunch at A-ETH-06 (13:00-14:30). On Sunday 2027-03-14 her only item is the lunch at A-ETH-06 (13:30-15:00). Neither day has any other activity for her. Noa's only non-lunch activities are on Thursday (spa A-ETH-08 and sunset cruise A-ETH-04) and Saturday (snorkeling A-ETH-01).",
-      "return_to": "itinerary"
-    }
-  ],
+  "approved": true,
+  "vetoes": [],
   "reason_checks": [
     {
       "index": 0,
@@ -32,11 +24,7 @@
     },
     {
       "index": 5,
-      "verdict": "false",
-      "claim": "Noa has only a lunch on Monday and one activity plus lunch on Friday and Sunday",
-      "evidence": "In the plan, Noa's only item on Friday 2027-03-12 is the lunch at A-ETH-06 (13:00-14:30). On Sunday 2027-03-14 her only item is the lunch at A-ETH-06 (13:30-15:00). Neither day has any other activity for her. Noa's only non-lunch activities are on Thursday (spa A-ETH-08 and sunset cruise A-ETH-04) and Saturday (snorkeling A-ETH-01).",
-      "item_id": null,
-      "return_to": "itinerary"
+      "verdict": "ok"
     },
     {
       "index": 6,
@@ -61,11 +49,35 @@
     {
       "index": 11,
       "verdict": "ok"
+    },
+    {
+      "index": 12,
+      "verdict": "ok"
+    },
+    {
+      "index": 13,
+      "verdict": "ok"
+    },
+    {
+      "index": 14,
+      "verdict": "ok"
+    },
+    {
+      "index": 15,
+      "verdict": "ok"
     }
   ],
   "disclosure_checks": [
     {
       "index": 0,
+      "disclosed": true
+    },
+    {
+      "index": 1,
+      "disclosed": true
+    },
+    {
+      "index": 2,
       "disclosed": true
     }
   ]

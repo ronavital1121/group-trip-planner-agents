@@ -6,6 +6,7 @@ Writes trip_plan_<id>.json, trace_<id>.json and a readable page (for_noa/<id>.md
 The order, the rounds, the stop conditions and the trace are code. The model makes three
 decisions: the budget frame, which alternatives to show, and the question for Noa.
 """
+import copy
 import json
 import re
 import subprocess
@@ -70,7 +71,8 @@ def decide(message, check):
     raise RuntimeError(f"travel_agent: {problem}")
 
 
-def frame_problem(scn, frame, lowest, relaxes=()):
+def frame_problem(scn, frame, lowest, relaxes=(), meals=0):
+    """meals: what the lunches and dinners cost, and a little for activities. 0 if the budget cannot pay for them anyway."""
     try:
         a, b = int(frame["logistics_max"]), int(frame["activities_max"])
     except (KeyError, TypeError, ValueError):
@@ -79,9 +81,25 @@ def frame_problem(scn, frame, lowest, relaxes=()):
         return f"logistics_max must be at least {lowest}"
     if b <= 0:
         return "activities_max must be more than 0"
+    if b < meals:
+        return f"activities_max must be at least {meals}, to pay for every lunch and dinner and for some activities"
     if a + b > scn["group_budget_ils"] and "budget" not in relaxes:
         return f"the two numbers are more than the group budget of {scn['group_budget_ils']}"
     return None
+
+
+def money_to_keep(scn, dest, lowest, traveler_ids=None, relaxes=()):
+    """What activities_max has to cover in this destination, or 0 if even the cheapest trip does not leave that much."""
+    meals = tools.main_meals(scn, dest, traveler_ids)
+    need = sum(m["meals"] * m["price_of_one"] for m in meals.values()) + tools.MIN_ACTIVITIES_PP * len(meals)
+    return need if "budget" not in relaxes and lowest + need <= scn["group_budget_ils"] else 0
+
+
+def logistics_floor(scn, dest, lowest, traveler_ids=None, relaxes=()):
+    """The least that logistics_max may be: enough for full days and company, if the budget can pay for that and for what activities_max has to cover."""
+    fair = tools.fair_logistics_cost(scn, dest, traveler_ids, relaxes)
+    rest = money_to_keep(scn, dest, lowest, traveler_ids, relaxes) or tools.MIN_ACTIVITIES_PP * len(traveler_ids or scn["travelers"])
+    return fair if "budget" not in relaxes and fair + rest <= scn["group_budget_ils"] else lowest
 
 
 # ---------------------------------------------------------------- one plan, up to 3 rounds
@@ -101,8 +119,11 @@ def summary_of_itinerary(p):
 
 def make_plan(scn, frame, trace, label="", option=None):
     """Runs Logistics, Itinerary and Control. Returns (approved, plan, last vetoes)."""
-    sid, ceiling = scn["scenario_id"], frame
-    relaxes = option["relaxes"] if option else []
+    sid, relaxes = scn["scenario_id"], option["relaxes"] if option else []
+    if "budget" in relaxes:  # here the split is only our estimate, so a small price difference must not decide for Logistics. The total stays the same
+        spare = frame["activities_max"] // 10
+        frame = {"logistics_max": frame["logistics_max"] + spare, "activities_max": frame["activities_max"] - spare}
+    ceiling = frame
     base = {"scenario_id": sid, "relaxes": relaxes, "alternative": option and option["text"]}
     if option:
         base.update(traveler_ids=option["traveler_ids"], only_destination=option["destination"])
@@ -124,16 +145,20 @@ def make_plan(scn, frame, trace, label="", option=None):
             say("control", "veto", f"{len(result['vetoes'])} problem(s). {text}", "travel_agent", vetoes=result["vetoes"])
         return result["vetoes"]
 
-    def ask_logistics(vetoes=()):
-        nonlocal logistics, frame
+    def ask_logistics(vetoes=(), better=None):
+        nonlocal logistics
         request = {**base, "budget_frame": ceiling}
         if vetoes:
             say("travel_agent", "revise", f"Returns the proposal to Logistics with {len(vetoes)} veto reason(s).", "logistics")
             request.update(previous=logistics, vetoes=vetoes)
+        elif better:
+            say("travel_agent", "revise", f"The plan is approved and {better['left_of_group_budget']} ILS of the group budget is free after the meals that are not planned. Asks Logistics once if a better option is worth it: "
+                f"{len(better['transport'])} for transport, {len(better['lodging'])} for hotels.", "logistics", upgrades=better)
+            request.update(previous=logistics, upgrades=better)
         else:
             say("travel_agent", "propose", f"Asks Logistics for transport, hotels and documents, up to {ceiling['logistics_max']} ILS.", "logistics")
         logistics = retry(planners.logistics, request)
-        say("logistics", "revise" if vetoes else "propose", summary_of_logistics(logistics), "travel_agent")
+        say("logistics", "revise" if vetoes or better else "propose", summary_of_logistics(logistics), "travel_agent")
 
     def update_frame():
         """What Logistics did not spend goes to activities. With a relaxed budget, the Travel Agent's ceiling stays."""
@@ -142,16 +167,20 @@ def make_plan(scn, frame, trace, label="", option=None):
         total = sum(ceiling[k] for k in ("logistics_max", "activities_max")) if "budget" in relaxes else scn["group_budget_ils"]
         frame = {"logistics_max": spent, "activities_max": total - spent}
 
-    def ask_itinerary(vetoes=()):
+    def ask_itinerary(vetoes=(), refresh=False):
+        """refresh: the hotels or the prices changed after the days were planned, so the explanations may have old numbers."""
         nonlocal itinerary
-        request = {**base, "budget_frame": frame, "logistics": logistics}
+        request = {**base, "budget_frame": frame, "logistics": logistics, "logistics_changed": refresh}
         if vetoes:
             say("travel_agent", "revise", f"Returns the days to Itinerary with {len(vetoes)} veto reason(s).", "itinerary")
             request.update(previous=itinerary, vetoes=vetoes)
+        elif refresh:
+            say("travel_agent", "revise", f"The logistics changed, and {frame['activities_max']} ILS is now the most for activities. Asks Itinerary to update its explanations before Control checks them.", "itinerary")
+            request.update(previous=itinerary)
         else:
             say("travel_agent", "propose", f"Passes the approved logistics to Itinerary, with {frame['activities_max']} ILS for activities.", "itinerary")
         itinerary = retry(planners.itinerary, request)
-        say("itinerary", "revise" if vetoes else "propose", summary_of_itinerary(itinerary), "travel_agent")
+        say("itinerary", "revise" if vetoes or refresh else "propose", summary_of_itinerary(itinerary), "travel_agent")
 
     def stop(vetoes):
         say("travel_agent", "escalate", f"Stops. Control did not approve the plan after {MAX_ROUNDS} rounds. Nothing is presented as ready.", "noa")
@@ -164,24 +193,59 @@ def make_plan(scn, frame, trace, label="", option=None):
         round_ += 1
         ask_logistics(vetoes)
 
-    update_frame()
-    ask_itinerary()
-    while vetoes := control_says("full"):
-        if round_ == MAX_ROUNDS:
-            return stop(vetoes)
-        round_ += 1
+    def check_full_plan():
+        """Control checks the full plan until it approves. Returns the vetoes that are still open after the last round."""
+        nonlocal round_
+        while vetoes := control_says("full"):
+            if round_ == MAX_ROUNDS:
+                return vetoes
+            round_ += 1
+            revise(vetoes)
+        return []
+
+    def revise(vetoes):
+        nonlocal frame
+        changed = False
         for_logistics = [v for v in vetoes if v["return_to"] == "logistics"]
         for_itinerary = [v for v in vetoes if v["return_to"] == "itinerary"]
         if for_logistics:
-            old = logistics["destination"]
+            old = logistics
             frame = ceiling
             ask_logistics(for_logistics)
             update_frame()
-            if logistics["destination"] != old:
+            if logistics["destination"] != old["destination"]:
                 ask_itinerary()  # the old days belong to another city
-                continue
-        if for_itinerary:
-            ask_itinerary(for_itinerary)
+                return
+            changed = is_changed(old)
+        if for_itinerary or changed:
+            ask_itinerary(for_itinerary, refresh=changed)
+
+    def is_changed(old):
+        return any(logistics[k] != old[k] for k in ("transport", "lodging", "documents"))
+
+    update_frame()
+    ask_itinerary()
+    if vetoes := check_full_plan():
+        return stop(vetoes)
+
+    # The frame was set before anyone knew what the activities cost. So now, once: can the money that is left buy something better?
+    full = {**logistics, "days": itinerary["days"]}
+    better = tools.upgrades(scn, full, relaxes)
+    if better and round_ < MAX_ROUNDS:
+        approved = copy.deepcopy((logistics, itinerary))
+        legs = sorted(t["transport_id"] for t in logistics["transport"])
+        activities = tools.cost_calculator(scn, full)["by_category"]["activities"]
+        ceiling = frame = {"logistics_max": scn["group_budget_ils"] - activities, "activities_max": activities}
+        round_ += 1
+        ask_logistics(better=better)
+        update_frame()
+        if logistics["destination"] != full["destination"] or sorted(t["transport_id"] for t in logistics["transport"]) != legs:
+            ask_itinerary()  # the hours of the first and last days changed
+        elif is_changed(approved[0]):
+            ask_itinerary(refresh=True)  # the days stay, but what is left for activities changed
+        if check_full_plan():
+            logistics, itinerary = approved
+            say("travel_agent", "revise", "Control did not approve the changed plan in the rounds that were left. Goes back to the plan that Control approved before.", "team")
 
     tradeoffs = [{k: v for k, v in t.items() if k != "author"} for t in logistics["tradeoffs"] + itinerary["tradeoffs"]]
     plan = {**logistics, "days": itinerary["days"]}
@@ -233,7 +297,9 @@ def plan_alternatives(scn, trace):
     options = tools.relaxation_options(scn)
     if len(options) < 2:
         raise RuntimeError("fewer than 2 ways to relax the limits, a human has to look at this scenario")
-    details = [{"option_index": n, **o, "prices": tools.logistics_facts(scn, o["traveler_ids"], o["relaxes"])["options"][o["destination"]]}
+    least = [{"logistics_max": logistics_floor(scn, o["destination"], o["lowest_cost_without_activities"], o["traveler_ids"], o["relaxes"]),
+              "activities_max": money_to_keep(scn, o["destination"], o["lowest_cost_without_activities"], o["traveler_ids"], o["relaxes"]) or 1} for o in options]
+    details = [{"option_index": n, **o, "least_frame": least[n], "prices": tools.logistics_facts(scn, o["traveler_ids"], o["relaxes"])["options"][o["destination"]]}
                for n, o in enumerate(options)]
 
     def problem(answer):
@@ -243,7 +309,8 @@ def plan_alternatives(scn, trace):
             return f"choose 2 or 3 different option_index values from 0 to {len(options) - 1}"
         for c in chosen:
             o = options[c["option_index"]]
-            bad = frame_problem(scn, c, o["lowest_cost_without_activities"], o["relaxes"])
+            low = least[c["option_index"]]
+            bad = frame_problem(scn, c, low["logistics_max"], o["relaxes"], low["activities_max"])
             if bad:
                 return f"option {c['option_index']}: {bad}"
         left_out = {c.get("option_index") for c in answer.get("not_shown") or [] if c.get("reason")}
@@ -320,8 +387,9 @@ def run(sid):
 
     if possible:
         options = tools.logistics_facts(scn)["options"]
-        lowest = min(check[d]["lowest_cost_without_activities"] for d in possible)
-        frame = decide({"task": "budget_frame", "scenario": scn, "destinations": check, "options": options}, lambda a: frame_problem(scn, a, lowest))
+        lowest = min(logistics_floor(scn, d, check[d]["lowest_cost_without_activities"]) for d in possible)
+        meals = min(money_to_keep(scn, d, check[d]["lowest_cost_without_activities"]) for d in possible)
+        frame = decide({"task": "budget_frame", "scenario": scn, "destinations": check, "options": options}, lambda a: frame_problem(scn, a, lowest, meals=meals))
         trace.add("travel_agent", "propose", f"Sets the budget frame before booking: {frame['logistics_max']} ILS for transport and lodging, {frame['activities_max']} ILS for activities. {frame['reason']}", 1, "team")
         approved, plan, vetoes = make_plan(scn, {k: int(frame[k]) for k in ("logistics_max", "activities_max")}, trace)
         result = {"scenario_id": sid, "status": "feasible", **plan} if approved else None

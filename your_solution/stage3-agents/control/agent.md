@@ -50,7 +50,9 @@ You receive one JSON message:
   - cheaper_rooms: another way to divide the rooms of the same hotels that costs the group less and stays within all the limits, or null. change_in_cost is the difference for each traveler.
   - cheapest_rooms: for each set of hotels, the cheapest way to divide everyone into rooms, with and without a quiet hotel for Noa. cheapest_rooms_with_nobody_alone_in_a_hotel: the same, but only divisions where every hotel has at least two travelers, or everyone is in one hotel. These prices do not check personal caps or the group budget.
   - noa_out_of_a_noisy_hotel: if the notes of Noa's hotel say it is noisy, the cheapest division within all the limits that puts her in a hotel that is not noted as noisy, and what it would change in price. Otherwise null.
-  - activities: what each one is, and its hours on each trip date.
+  - upgrades: better transport or hotels that the money left after the activities and the meals can pay for, within all the limits, or null. If an option is listed here, a claim that it does not fit the money, or that something has to be saved to pay for it, is false.
+  - meals: the lunches and dinners that are not planned, about what they cost (estimate), and the money that is left to pay for them. These are estimates, not limits.
+  - activities: what each one is, its hours on each trip date, and whose wish for quiet it goes against (against_wish_of).
 
 Task 1, reason_checks. For every tradeoff, read issue, decision and reason, and compare each factual claim with the data: dates, prices, differences, names, steps, opening days, types of food, and causes.
 The verdict is "false" if at least one claim
@@ -79,16 +81,16 @@ Answer with one JSON object and nothing else. Include every index exactly once. 
 ## Tests
 Run from the repo root: `python your_solution/yourProjectCode/control.py <input.json> <output.json>`
 
-The 16 runs in `runs/` (4 for each test) are from the prompt before we added `noa_out_of_a_noisy_hotel` to the facts. After that change we ran each test once more, and the `test_output*.json` files are from that run. The results did not change.
+The 16 runs in `runs/` (4 for each test) are from an earlier prompt. After we added facts (noisy hotels, upgrades, activities against a wish, money for meals, and travelers who did not ask for nightlife) we ran each test once more, and the `test_output*.json` files are from that run. Every plan got the same decision. The new facts added vetoes to the Stage 1 plan and to the s3 plan. We changed the corrected plan to fit the new rule: it has no jeep tour, and only Yael goes with Itai to the bars. In the first try we left an old sentence in it ("Ran could not, because of his cap"), which was no longer true. Control vetoed it, and after we fixed the sentence it approved the plan.
 
 | Test | Runs | Result |
 |---|---|---|
 | The Stage 1 plan for s2 (`test_input.json`, `test_output.json`) | 4 | Vetoed every time |
 | The same plan with corrected tradeoffs (`test_input_approved.json`, `test_output_approved.json`) | 4 | Approved every time, so it does not veto for no reason |
 | The s1 plan from our first full run, with an unfair comparison to London (`test_input_unfair.json`, `test_output_unfair.json`) | 4 | Vetoed every time, both for the unfair sentence and for missing facts: the price of London and a cheaper room division |
-| An s3 plan that we had published, which hides a cheaper room division (`test_input_hidden_rooms.json`, `test_output_hidden_rooms.json`) | 4 | Vetoed every time, only for that |
+| An s3 plan that we had published, which hides a cheaper room division (`test_input_hidden_rooms.json`, `test_output_hidden_rooms.json`) | 4 | Vetoed every time, at first only for that. With the newest facts also for the activity that is not quiet, and for Ran and Yael in the nightlife |
 
-We read every veto of the Stage 1 plan. Three of the 4 failures from our Stage 1 log were found in all 4 runs: the flights calculation, the passport date and the room arrangement. The false sentence about the restaurants ("the other restaurants in Eilat have only meat dishes") was found in only 1 of the 4 runs. With an earlier prompt it was found in all 4. The plan was still vetoed every time, but this shows that Control can miss a false sentence when the plan has many problems.
+We read every veto of the Stage 1 plan. Three of the 4 failures from our Stage 1 log were found in all 4 runs: the flights calculation, the passport date and the room arrangement. The false sentence about the restaurants ("the other restaurants in Eilat have only meat dishes") was found in only 1 of the 4 runs. With an earlier prompt it was found in all 4, and in the newest run it was found too. The plan was still vetoed every time, but this shows that Control can miss a false sentence when the plan has many problems.
 
 The budget frame in the s2 inputs was set by hand, because we tested this agent before the Travel Agent was built.
 
@@ -101,4 +103,5 @@ The budget frame in the s2 inputs was set by hand, because we tested this agent 
 - **The same test can give a different result.** One run of the corrected plan, with the prompt of our last run, vetoed it, and the next 4 runs approved it. The false sentence about the restaurants in the Stage 1 plan was found in 4 of 4 runs with an earlier prompt, and in 1 of 4 with the last one.
 - **It can be too strict.** In an earlier Logistics test it vetoed "the lowest room total for these three hotels", although the cheaper division uses only two of them, so the sentence is true.
 - **Control must get everything the planners get.** At first it did not know about the budget frame, so it vetoed a true statement about it.
+- **A missed sentence again.** In the last saved tests it found a wrong price in the Logistics proposal, and approved the same sentence later, in the full plan.
 - A veto has to return to the agent that wrote the reason. When the model chose, it once sent a Logistics reason to Itinerary, which could not fix it. Now each tradeoff has an `author`, and code decides.

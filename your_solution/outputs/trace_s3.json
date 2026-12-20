@@ -12,7 +12,7 @@
     "agent": "travel_agent",
     "to": "team",
     "action": "propose",
-    "summary": "Sets the budget frame before booking: 23000 ILS for transport and lodging, 7000 ILS for activities. London is the only possible destination with a real-choice budget (lowest 21,305), so Logistics gets 23,000 to allow a quiet hotel for Noa and better flight times. The remaining 7,000 gives about 1,400 per person for activities and meals, which covers every day and fits within Ran's 6,000 cap (his London logistics cost is 4,165).",
+    "summary": "Sets the budget frame before booking: 22700 ILS for transport and lodging, 7300 ILS for activities. London is the only possible destination that is not Eilat and not blocked by a passport, and it needs at least 21,305 for transport, lodging and documents. I set aside 6,750 for lunches and dinners, which leaves 550 for activities, and the 22,700 logistics cap allows a daytime flight pair and a quiet hotel for Noa. Eilat fits easily inside the same split.",
     "round": 1
   },
   {
@@ -20,7 +20,7 @@
     "agent": "travel_agent",
     "to": "logistics",
     "action": "propose",
-    "summary": "Asks Logistics for transport, hotels and documents, up to 23000 ILS.",
+    "summary": "Asks Logistics for transport, hotels and documents, up to 22700 ILS.",
     "round": 1
   },
   {
@@ -28,7 +28,7 @@
     "agent": "logistics",
     "to": "travel_agent",
     "action": "propose",
-    "summary": "ETH, T-ETH-F1 and T-ETH-R2. H-ETH-1: double (noa + dana); H-ETH-3: single (itai), double (ran + yael). Cost so far: 8920 ILS.",
+    "summary": "ETH, T-ETH-F1 and T-ETH-R2. H-ETH-1: single (noa), double (dana + itai), double (ran + yael). Cost so far: 12400 ILS.",
     "round": 1
   },
   {
@@ -52,7 +52,7 @@
     "agent": "travel_agent",
     "to": "itinerary",
     "action": "propose",
-    "summary": "Passes the approved logistics to Itinerary, with 21080 ILS for activities.",
+    "summary": "Passes the approved logistics to Itinerary, with 17600 ILS for activities.",
     "round": 1
   },
   {
@@ -60,7 +60,7 @@
     "agent": "itinerary",
     "to": "travel_agent",
     "action": "propose",
-    "summary": "2027-03-21: A-ETH-01, A-ETH-06, A-ETH-04, A-ETH-06; 2027-03-22: A-ETH-02, A-ETH-08, A-ETH-06, A-ETH-10; 2027-03-23: A-ETH-03, A-ETH-08, A-ETH-06, A-ETH-06, A-ETH-07; 2027-03-24: A-ETH-06, A-ETH-06, A-ETH-10; 2027-03-25: A-ETH-03, A-ETH-06. Total cost: 17865 ILS.",
+    "summary": "2027-03-21: A-ETH-08, A-ETH-06; 2027-03-22: A-ETH-02, A-ETH-06, A-ETH-07; 2027-03-23: A-ETH-06, A-ETH-04, A-ETH-10; 2027-03-24: A-ETH-03, A-ETH-06; 2027-03-25: A-ETH-01, A-ETH-06. Total cost: 19090 ILS.",
     "round": 1
   },
   {
@@ -75,16 +75,57 @@
     "step": 10,
     "agent": "control",
     "to": "travel_agent",
-    "action": "approve",
-    "summary": "The full plan meets the rules, and its reasons are true.",
-    "round": 1
+    "action": "veto",
+    "summary": "1 problem(s). false_reason: tradeoffs[3] says \"The other return flight costs the same as mine but leaves at 09:00.\". T-ETH-R1 departs at 12:30 and costs 280 per person, the same as T-ETH-R2. The 09:00 in the data is the last-day activity cutoff for R1 (last_day_activities_until 09:00), not its departure time. The only transport leaving at 09:00 is the bus T-ETH-B2. The claim gives the wrong departure time for R1.",
+    "round": 1,
+    "vetoes": [
+      {
+        "rule": "false_reason",
+        "item_id": "T-ETH-R1",
+        "traveler_id": "ran",
+        "reason": "tradeoffs[3] says \"The other return flight costs the same as mine but leaves at 09:00.\". T-ETH-R1 departs at 12:30 and costs 280 per person, the same as T-ETH-R2. The 09:00 in the data is the last-day activity cutoff for R1 (last_day_activities_until 09:00), not its departure time. The only transport leaving at 09:00 is the bus T-ETH-B2. The claim gives the wrong departure time for R1.",
+        "return_to": "logistics"
+      }
+    ]
   },
   {
     "step": 11,
     "agent": "travel_agent",
+    "to": "logistics",
+    "action": "revise",
+    "summary": "Returns the proposal to Logistics with 1 veto reason(s).",
+    "round": 2
+  },
+  {
+    "step": 12,
+    "agent": "logistics",
+    "to": "travel_agent",
+    "action": "revise",
+    "summary": "ETH, T-ETH-F1 and T-ETH-R2. H-ETH-1: single (noa), double (dana + itai), double (ran + yael). Cost so far: 12400 ILS.",
+    "round": 2
+  },
+  {
+    "step": 13,
+    "agent": "travel_agent",
+    "to": "control",
+    "action": "propose",
+    "summary": "Passes the full plan to Control for checking.",
+    "round": 2
+  },
+  {
+    "step": 14,
+    "agent": "control",
+    "to": "travel_agent",
+    "action": "approve",
+    "summary": "The full plan meets the rules, and its reasons are true.",
+    "round": 2
+  },
+  {
+    "step": 15,
+    "agent": "travel_agent",
     "to": "noa",
     "action": "approve",
-    "summary": "The plan is ready. Total cost: 17865 ILS.",
-    "round": 1
+    "summary": "The plan is ready. Total cost: 19090 ILS.",
+    "round": 2
   }
 ]

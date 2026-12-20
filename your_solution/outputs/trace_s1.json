@@ -12,7 +12,7 @@
     "agent": "travel_agent",
     "to": "team",
     "action": "propose",
-    "summary": "Sets the budget frame before booking: 25000 ILS for transport and lodging, 13000 ILS for activities. London is the costliest possible destination, at 21,305 minimum, so 25,000 leaves about 3,700 for a quiet hotel for Noa and better flight times. The 13,000 for activities and meals is about 2,600 per person, which covers every day and stays under Ran's 8,000 cap even in London (4,165 + 2,600).",
+    "summary": "Sets the budget frame before booking: 26000 ILS for transport and lodging, 12000 ILS for activities. Activities_max keeps 6,750 ILS for lunches and dinners in London (6,300 in Eilat) and leaves about 1,000 ILS per person for activities. Logistics_max is well above the cheapest London trip (21,305 ILS), so it covers better flight times and a quiet hotel for Noa, and Eilat fits easily. Ran's personal cap of 8,000 ILS also fits in both cities.",
     "round": 1
   },
   {
@@ -20,7 +20,7 @@
     "agent": "travel_agent",
     "to": "logistics",
     "action": "propose",
-    "summary": "Asks Logistics for transport, hotels and documents, up to 25000 ILS.",
+    "summary": "Asks Logistics for transport, hotels and documents, up to 26000 ILS.",
     "round": 1
   },
   {
@@ -28,7 +28,7 @@
     "agent": "logistics",
     "to": "travel_agent",
     "action": "propose",
-    "summary": "ETH, T-ETH-F1 and T-ETH-R2. H-ETH-1: double (noa + dana); H-ETH-3: single (itai), double (ran + yael). Cost so far: 8920 ILS.",
+    "summary": "ETH, T-ETH-F1 and T-ETH-R2. H-ETH-1: single (noa), double (dana + itai), double (ran + yael). Cost so far: 12400 ILS.",
     "round": 1
   },
   {
@@ -52,7 +52,7 @@
     "agent": "travel_agent",
     "to": "itinerary",
     "action": "propose",
-    "summary": "Passes the approved logistics to Itinerary, with 29080 ILS for activities.",
+    "summary": "Passes the approved logistics to Itinerary, with 25600 ILS for activities.",
     "round": 1
   },
   {
@@ -60,7 +60,7 @@
     "agent": "itinerary",
     "to": "travel_agent",
     "action": "propose",
-    "summary": "2027-03-07: A-ETH-01, A-ETH-06, A-ETH-04, A-ETH-07; 2027-03-08: A-ETH-08, A-ETH-06, A-ETH-03, A-ETH-05, A-ETH-10; 2027-03-09: A-ETH-02, A-ETH-06, A-ETH-05, A-ETH-10; 2027-03-10: A-ETH-06, A-ETH-05, A-ETH-10; 2027-03-11: A-ETH-06. Total cost: 17675 ILS.",
+    "summary": "2027-03-07: A-ETH-01, A-ETH-06; 2027-03-08: A-ETH-02, A-ETH-06, A-ETH-07; 2027-03-09: A-ETH-08, A-ETH-06, A-ETH-10; 2027-03-10: A-ETH-04, A-ETH-06; 2027-03-11: A-ETH-03, A-ETH-06. Total cost: 19090 ILS.",
     "round": 1
   },
   {
@@ -75,64 +75,16 @@
     "step": 10,
     "agent": "control",
     "to": "travel_agent",
-    "action": "veto",
-    "summary": "2 problem(s). opening_hours: open 09:00-16:00 on 2027-03-08, planned 14:30-16:30 | false_reason: tradeoffs[14] says \"Itai, Ran and Yael had a late night before.\". The last day is 2027-03-11, so the night before is 2027-03-10. In the plan, only Itai and Yael do the A-ETH-10 nightlife on 03-10 (21:00-23:30). Ran has only A-ETH-06 and the A-ETH-05 dinner that day, so he did not have a late night. Also, the jeep tour A-ETH-02 runs 08:00-13:00 on 03-11, and the group is free until 16:00 on that day.",
-    "round": 1,
-    "vetoes": [
-      {
-        "rule": "opening_hours",
-        "item_id": "A-ETH-03",
-        "traveler_id": null,
-        "reason": "open 09:00-16:00 on 2027-03-08, planned 14:30-16:30",
-        "return_to": "itinerary"
-      },
-      {
-        "rule": "false_reason",
-        "item_id": "A-ETH-02",
-        "traveler_id": "noa",
-        "reason": "tradeoffs[14] says \"Itai, Ran and Yael had a late night before.\". The last day is 2027-03-11, so the night before is 2027-03-10. In the plan, only Itai and Yael do the A-ETH-10 nightlife on 03-10 (21:00-23:30). Ran has only A-ETH-06 and the A-ETH-05 dinner that day, so he did not have a late night. Also, the jeep tour A-ETH-02 runs 08:00-13:00 on 03-11, and the group is free until 16:00 on that day.",
-        "return_to": "itinerary"
-      }
-    ]
+    "action": "approve",
+    "summary": "The full plan meets the rules, and its reasons are true.",
+    "round": 1
   },
   {
     "step": 11,
     "agent": "travel_agent",
-    "to": "itinerary",
-    "action": "revise",
-    "summary": "Returns the days to Itinerary with 2 veto reason(s).",
-    "round": 2
-  },
-  {
-    "step": 12,
-    "agent": "itinerary",
-    "to": "travel_agent",
-    "action": "revise",
-    "summary": "2027-03-07: A-ETH-01, A-ETH-06, A-ETH-04, A-ETH-07; 2027-03-08: A-ETH-03, A-ETH-08, A-ETH-06, A-ETH-05, A-ETH-10; 2027-03-09: A-ETH-02, A-ETH-06, A-ETH-05, A-ETH-10; 2027-03-10: A-ETH-06, A-ETH-05, A-ETH-10; 2027-03-11: A-ETH-06. Total cost: 17675 ILS.",
-    "round": 2
-  },
-  {
-    "step": 13,
-    "agent": "travel_agent",
-    "to": "control",
-    "action": "propose",
-    "summary": "Passes the full plan to Control for checking.",
-    "round": 2
-  },
-  {
-    "step": 14,
-    "agent": "control",
-    "to": "travel_agent",
-    "action": "approve",
-    "summary": "The full plan meets the rules, and its reasons are true.",
-    "round": 2
-  },
-  {
-    "step": 15,
-    "agent": "travel_agent",
     "to": "noa",
     "action": "approve",
-    "summary": "The plan is ready. Total cost: 17675 ILS.",
-    "round": 2
+    "summary": "The plan is ready. Total cost: 19090 ILS.",
+    "round": 1
   }
 ]

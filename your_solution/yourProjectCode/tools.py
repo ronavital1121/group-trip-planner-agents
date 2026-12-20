@@ -253,6 +253,141 @@ def noa_out_of_a_noisy_hotel(scn, plan, relaxes=()):
             "lodging_now": now["by_category"]["lodging"], "lodging_then": lodging, "group_pays_more": s["total"] - now["total"]}
 
 
+def upgrades(scn, plan, relaxes=()):
+    """What the money that is left after the activities could improve: {'left_of_group_budget', 'transport', 'lodging'}, or None.
+
+    The activities stay in the plan, and every option here meets all the limits, with the personal caps.
+    transport: pairs that give more usable time on the first or last day, and less on neither.
+    lodging: for each set of hotels, the cheapest division where nobody gets a hotel with fewer stars and someone gets a better one,
+    Noa does not lose a quiet hotel, and no more travelers are alone in a hotel.
+    cheaper_division_of_the_same_hotels: what Noa has to be told if that option is taken, or None.
+    Every option also leaves enough money for the meals that are not planned, and left_of_group_budget is what is free after them.
+    None if nothing is free, or if the money may be needed for a new passport, whose price is not in the data.
+    """
+    now = cost_calculator(scn, plan)
+    if "budget" in relaxes or "passport" in relaxes or not now:
+        return None
+    meals = meal_money(scn, plan, relaxes)
+    free = meals["left_of_group_budget"] - (meals["estimate_for_everyone"] if meals["keep"] else 0)
+    if free <= 0:
+        return None
+    allowed = lambda p: not rule_checker(scn, p, None, "full", relaxes) and not meal_vetoes(scn, p, "full", relaxes)
+    ids, dates, stars = list(now["per_traveler"]), trip_dates(scn), lambda h: WORLD.hotels[h]["stars"]
+
+    def row(p, **extra):
+        c = cost_calculator(scn, p)
+        return {**extra, "group_pays_more": c["total"] - now["total"],
+                "change_in_cost": {i: c["per_traveler"][i] - now["per_traveler"][i] for i in ids if c["per_traveler"][i] != now["per_traveler"][i]}}
+
+    legs = {WORLD.transport[t["transport_id"]]["direction"]: t["transport_id"] for t in plan["transport"]}
+    options = {(o["outbound"], o["return"]): o for o in transport_options(scn, plan)}
+    mine, transport = options.get((legs["outbound"], legs["return"])), []
+    for (out, ret), o in options.items():
+        gains = mine and (o["first_day_activities_from"] <= mine["first_day_activities_from"] and o["last_day_activities_until"] >= mine["last_day_activities_until"]
+                          and (o["first_day_activities_from"], o["last_day_activities_until"]) != (mine["first_day_activities_from"], mine["last_day_activities_until"]))
+        p = dict(plan, transport=[{"transport_id": out, "date": str(dates[0]), "traveler_ids": ids}, {"transport_id": ret, "date": str(dates[-1]), "traveler_ids": ids}])
+        if gains and allowed(p):
+            transport.append(row(p, outbound=out, **{"return": ret}, first_day_activities_from=o["first_day_activities_from"], last_day_activities_until=o["last_day_activities_until"]))
+
+    place = {i: lo["hotel_id"] for lo in plan["lodging"] for r in lo["rooms"] for i in r["traveler_ids"]}
+    alone = lambda where: sum(n == 1 for n in Counter(where.values()).values())
+    best = {}
+    for rooms in _all_arrangements(scn, plan["destination"], ids):
+        then = {i: h for h, g, _ in rooms for i in g}
+        if any(stars(then[i]) < stars(place[i]) for i in ids) or all(stars(then[i]) == stars(place[i]) for i in ids) or alone(then) > alone(place):
+            continue
+        if "noa" in ids and WORLD.hotels[place["noa"]]["quiet"] and not WORLD.hotels[then["noa"]]["quiet"]:
+            continue
+        key, total = tuple(sorted(set(then.values()))), sum(x[2] for x in rooms)
+        if key in best and best[key][0] <= total:
+            continue
+        p = dict(plan, lodging=[{"hotel_id": h, "check_in": str(dates[0]), "check_out": str(dates[-1]),
+                                 "rooms": [{"room_type": "single" if len(g) == 1 else "double", "traveler_ids": list(g)} for x, g, _ in rooms if x == h]} for h in key])
+        if allowed(p):
+            best[key] = (total, row(p, hotels=list(key), rooms=_describe_rooms(rooms), everyone_in_one_hotel=len(key) == 1,
+                                   cheaper_division_of_the_same_hotels=cheaper_rooms(scn, p, relaxes)))
+    if not transport and not best:
+        return None
+    by_price = lambda rows: sorted(rows, key=lambda x: x["group_pays_more"])
+    return {"left_of_group_budget": free, "transport": by_price(transport), "lodging": by_price(v for _, v in best.values())}
+
+
+# ---------------------------------------------------------------- money for the meals
+
+MIN_ACTIVITIES_PP = 100  # if the meals leave less than this for activities, they cannot all be paid from the budget
+
+
+def main_meals(scn, dest, traveler_ids=None, transport=()):
+    """Lunches and dinners of each traveler during the trip, and what one costs: {id: {'meals', 'price_of_one'}}.
+
+    The price is the cheapest restaurant in the destination that suits the traveler. Breakfast is included in every hotel.
+    Without transport, every lunch and dinner is counted, except dinner on the last day.
+    """
+    days = len(trip_dates(scn))
+    out = {}
+    for t in scn["travelers"]:
+        if traveler_ids and t["id"] not in traveler_ids:
+            continue
+        meals = 2 * days - 1
+        for leg in transport:
+            if t["id"] in leg["traveler_ids"]:
+                x = WORLD.transport[leg["transport_id"]]
+                limit = time_limits(x, dest)
+                if x["direction"] == "outbound":
+                    meals -= limit > 14 * 60  # too late for lunch on the first day
+                else:
+                    meals -= limit < 13 * 60  # too early for lunch on the last day
+        prices = [a["price_pp"] for a in WORLD.acts.values() if a["city"] == dest and a["category"] == "food"
+                  and (t["dietary"] != "vegetarian" or a["vegetarian_ok"]) and (t["max_steps"] is None or a["steps"] <= t["max_steps"])]
+        out[t["id"]] = {"meals": meals, "price_of_one": min(prices)}
+    return out
+
+
+def meal_money(scn, plan, relaxes=()):
+    """The meals that are not in the plan, about what they cost, and if the money that is left can pay for them.
+
+    keep is False if even the cheapest trip to this destination cannot pay for all the meals, or if Noa might go over the budget.
+    Then nothing is required, and Noa is only told the numbers.
+    """
+    dest, cost = plan["destination"], cost_calculator(scn, plan)
+    ids = list(cost["per_traveler"])
+    meals, planned = main_meals(scn, dest, ids, plan["transport"]), Counter()
+    for day in plan.get("days", []):
+        for it in day["items"]:
+            if WORLD.acts[it["activity_id"]]["category"] == "food":
+                planned.update(it["traveler_ids"])
+    missing = {i: max(0, m["meals"] - planned[i]) for i, m in meals.items()}
+    estimate = {i: missing[i] * meals[i]["price_of_one"] for i in ids}
+    everything = {i: m["meals"] * m["price_of_one"] for i, m in main_meals(scn, dest, ids).items()}
+    lowest = destination_check(scn, ids, relaxes)[dest]["lowest_cost_without_activities"]
+    caps = {t["id"]: t["personal_budget_ils"] for t in scn["travelers"] if t["id"] in ids and t["personal_budget_ils"] is not None}
+    return {"planned": {i: planned[i] for i in ids}, "missing": missing, "estimate": estimate, "estimate_for_everyone": sum(estimate.values()),
+            "left_of_group_budget": scn["group_budget_ils"] - cost["total"],
+            "left_of_personal_cap": {i: cap - cost["per_traveler"][i] for i, cap in caps.items()},
+            "keep": "budget" not in relaxes and lowest + sum(everything.values()) + MIN_ACTIVITIES_PP * len(ids) <= scn["group_budget_ils"]
+            and all(lowest / len(ids) + everything[i] + MIN_ACTIVITIES_PP <= cap for i, cap in caps.items())}
+
+
+def meal_vetoes(scn, plan, stage="full", relaxes=()):
+    """Vetoes if the plan spends the money that the travelers need for the meals that are not planned."""
+    m = meal_money(scn, dict(plan, days=[]) if stage == "logistics" else plan, relaxes)
+    if not m["keep"]:
+        return []
+    owner = LOGISTICS if stage == "logistics" else ITINERARY
+    spare = MIN_ACTIVITIES_PP if stage == "logistics" else 0
+    also = f", and at least {spare} ILS per traveler is needed for activities" if spare else ""
+    out = []
+    need = m["estimate_for_everyone"] + spare * len(m["missing"])
+    if m["left_of_group_budget"] < need:
+        out.append({"rule": "meal_money", "item_id": None, "traveler_id": None, "return_to": owner,
+                    "reason": f"{m['left_of_group_budget']:g} ILS of the group budget is left, but the lunches and dinners that are not planned cost about {m['estimate_for_everyone']} ILS for the group{also}. Spend at least {need - m['left_of_group_budget']:g} ILS less"})
+    for i, left in m["left_of_personal_cap"].items():
+        if left < m["estimate"][i] + spare:
+            out.append({"rule": "meal_money", "item_id": None, "traveler_id": i, "return_to": owner,
+                        "reason": f"{i} has {left:g} ILS left under the personal cap, but the lunches and dinners that are not planned cost {i} about {m['estimate'][i]} ILS{also}. {i} has to spend at least {m['estimate'][i] + spare - left:g} ILS less"})
+    return out
+
+
 # ---------------------------------------------------------------- destination_check
 
 def _cheapest_rooms(people, hotels, steps):
@@ -375,14 +510,35 @@ def destination_comparison(scn, traveler_ids=None, relaxes=()):
     return out
 
 
+def fair_logistics_cost(scn, dest, traveler_ids=None, relaxes=()):
+    """The price of the fair_example, but with nobody alone in a hotel and Noa not in a noisy one, if that is possible.
+
+    A budget frame below this would force Logistics to lose hours of the trip or to leave someone alone.
+    """
+    example = destination_comparison(scn, traveler_ids, relaxes)[dest]["fair_example"]
+    per_person = logistics_facts(scn, traveler_ids, relaxes)["options"][dest]
+    people = [t["id"] for t in scn["travelers"] if not traveler_ids or t["id"] in traveler_ids]
+    outbound, back = example["transport"].split(" + ")
+    travel = (WORLD.transport[outbound]["price_pp"] + WORLD.transport[back]["price_pp"] + per_person["documents_and_local_transport_per_person"]) * len(people)
+    rooms = [total for (_, quiet), (total, _) in room_arrangements(scn, dest, traveler_ids, company=True, calm=True).items() if quiet == example["noa_in_a_quiet_hotel"]]
+    return travel + min(rooms) if rooms else example["cost_without_activities"]
+
+
 def money_notes(scn, plan, relaxes=()):
     """What every plan tells Noa about money, written by code so that it is always there and always right."""
     cost, dest, budget = cost_calculator(scn, plan), plan["destination"], scn["group_budget_ils"]
-    ids, total = list(cost["per_traveler"]), cost["total"]
+    ids, total, m = list(cost["per_traveler"]), cost["total"], meal_money(scn, plan, relaxes)
+    extra = m["estimate_for_everyone"]
     if total <= budget:
         issue = f"{budget - total} ILS of the group budget is not used."
         decision = f"The plan costs {total} ILS out of {budget} ILS."
-        reason = "The team does not add spending only to use up the budget. Noa can keep this money or add to the plan."
+        reason = "The team does not add spending only to use up the budget. "
+        if not extra:
+            reason += "Noa can keep this money or add to the plan."
+        elif extra <= budget - total:
+            reason += f"About {extra} ILS of it is needed for the meals that are not planned. Noa can keep the rest or add to the plan."
+        else:
+            reason += f"The meals that are not planned cost about {extra} ILS, which is more than this."
     else:
         low = destination_check(scn, ids, relaxes)[dest]["lowest_cost_without_activities"]
         issue = f"The plan is {total - budget} ILS over the group budget."
@@ -394,15 +550,17 @@ def money_notes(scn, plan, relaxes=()):
     notes.append({"traveler_id": "noa", "issue": "The plan does not cost the same for every traveler.",
                   "decision": "Cost of each traveler: " + ", ".join(f"{i} {c:g} ILS" for i, c in per) + ".",
                   "reason": "This is transport, an equal share of the room, documents, local transport and the activities each one joins. How to share the cost is Noa's decision."})
-    meals = {i: 0 for i in ids}
-    for day in plan.get("days", []):
-        for it in day["items"]:
-            if WORLD.acts[it["activity_id"]]["category"] == "food":
-                for i in it["traveler_ids"]:
-                    meals[i] += 1
-    notes.append({"traveler_id": "noa", "issue": "The total does not include every meal.",
-                  "decision": "Planned restaurant meals in the whole trip: " + ", ".join(f"{i} {n}" for i, n in meals.items()) + ".",
-                  "reason": "Breakfast is included in the hotel. Any other lunch or dinner is an extra cost on top of this plan."})
+    planned = "Planned restaurant meals in the whole trip: " + ", ".join(f"{i} {n}" for i, n in m["planned"].items()) + "."
+    if not extra:
+        notes.append({"traveler_id": "noa", "issue": "Every lunch and dinner is planned.", "decision": planned, "reason": "Breakfast is included in the hotel."})
+        return notes
+    reason = (f"Breakfast is included in the hotel. The other lunches and dinners are an extra cost of about {extra} ILS for the group, at the price of the cheapest restaurant that suits each traveler: "
+              + ", ".join(f"{i} {n} meals, about {m['estimate'][i]} ILS" for i, n in m["missing"].items() if n) + ".")
+    if total <= budget:
+        reason += " The group budget that is left covers this." if extra <= budget - total else f" The group budget that is left is {budget - total} ILS, so about {extra - budget + total} ILS is missing."
+    for i, left in m["left_of_personal_cap"].items():
+        reason += f" {i} has {left:g} ILS left under the personal limit, which " + ("covers these meals." if m["estimate"][i] <= left else "does not cover these meals.")
+    notes.append({"traveler_id": "noa", "issue": "The total does not include every meal.", "decision": planned, "reason": reason})
     return notes
 
 
@@ -769,6 +927,7 @@ def logistics_facts(scn, traveler_ids=None, relaxes=()):
         options[dest] = {"documents_needed": info["documents"],
                          "documents_and_local_transport_per_person": info["local_transport_pp_per_day"] * len(dates)
                          + sum(RULES["documents"][d]["fee_pp_ils"] for d in info["documents"]),
+                         "lunches_and_dinners_per_person": {i: m["meals"] * m["price_of_one"] for i, m in main_meals(scn, dest, traveler_ids).items()},
                          "transport_pairs": pairs, "hotels": hotels,
                          "cheapest_rooms": rooms_table(scn, dest, traveler_ids),
                          "cheapest_rooms_with_nobody_alone_in_a_hotel": rooms_table(scn, dest, traveler_ids, company=True),
@@ -791,8 +950,12 @@ def itinerary_facts(scn, logistics, frame=None, relaxes=()):
             limits[i]["first_day_from" if t["direction"] == "outbound" else "last_day_until"] = hhmm(time_limits(t, dest))
     # When Noa might go over the group budget, the only limit is the Travel Agent's frame.
     left = frame["activities_max"] if "budget" in relaxes else scn["group_budget_ils"] - cost["total"]
+    money = min(left, frame["activities_max"]) if frame else left
+    meals = meal_money(scn, dict(logistics, days=[]), relaxes)
+    besides = {"group": money - meals["estimate_for_everyone"], **{i: c - meals["estimate"][i] for i, c in meals["left_of_personal_cap"].items()}} if meals["keep"] else None
     return {"dates": [f"{d} {official.dow(d)}" for d in dates], "time_limits": limits,
-            "money_for_activities": min(left, frame["activities_max"]) if frame else left,
+            "lunches_and_dinners": meals["missing"], "money_besides_lunches_and_dinners": besides,
+            "money_for_activities": money,
             "money_for_activities_of_capped_travelers": {t["id"]: t["personal_budget_ils"] - cost["per_traveler"][t["id"]]
                                                          for t in scn["travelers"] if t["id"] in ids and t["personal_budget_ils"] is not None},
             "activities": activity_table(scn, dest)}
@@ -851,12 +1014,29 @@ def must_disclose(scn, plan, stage="full", relaxes=()):
     for i, category, wish in (("noa", "nature", "nature"), ("itai", "nightlife", "nightlife")):
         if i in ids and category not in [c for _, c in joined.get(i, [])]:
             out.append({"traveler_id": i, "what": f"{i} asked for {wish} and has no {category} activity", "return_to": ITINERARY})
+    for day in plan.get("days", []):
+        for it in day.get("items", []):
+            a = WORLD.acts.get(it.get("activity_id"))
+            for i in against_wish(scn, a) if a else []:
+                if i in it.get("traveler_ids", []):
+                    out.append({"traveler_id": i, "return_to": ITINERARY,
+                                "what": f"{i} asked for quiet and is in {a['id']} on {day.get('date')}, which is not quiet. Noa has to be told that it goes against this wish, and why {i} is in it"})
+    for i in ids:
+        nights = [date for date, category in joined.get(i, []) if category == "nightlife"]
+        if nights and i not in [t["id"] for t in scn["travelers"] if "חיי לילה" in t["wishes"]]:
+            out.append({"traveler_id": i, "return_to": ITINERARY,
+                        "what": f"{i} did not ask for nightlife and is in it on {', '.join(nights)}. Noa has to be told that {i} did not ask for it, so that she can check with {i}"})
     for date in map(str, trip_dates(scn)):
         idle = [i for i in ids if date not in [d for d, _ in joined.get(i, [])]]
         if idle:
             who = "everyone" if len(idle) == len(ids) else ", ".join(idle)
             out.append({"traveler_id": None, "what": f"no activity on {date} for {who}", "return_to": ITINERARY})
     return out
+
+
+def against_wish(scn, activity):
+    """Travelers who asked for quiet, for an activity that is not quiet. Meals do not count, because no restaurant in the data is quiet."""
+    return [t["id"] for t in scn["travelers"] if "שקט" in t["wishes"] and not activity["quiet"] and activity["category"] != "food"]
 
 
 def activity_table(scn, dest):
@@ -868,6 +1048,7 @@ def activity_table(scn, dest):
         hours = {f"{d} {official.dow(d)}": "-".join(opening(a, d)) if opening(a, d) else "closed" for d in trip_dates(scn)}
         table.append({**{k: a[k] for k in ("id", "name", "category", "price_pp", "duration_min", "steps", "quiet", "vegetarian_ok", "notes")},
                       "hours": hours, "fixed_start": fixed_start(a),
+                      "against_wish_of": against_wish(scn, a),
                       "cannot_join": [t["id"] for t in scn["travelers"]
                                       if (t["max_steps"] is not None and a["steps"] > t["max_steps"])
                                       or (t["dietary"] == "vegetarian" and a["category"] == "food" and not a["vegetarian_ok"])]})
@@ -888,6 +1069,8 @@ def reason_facts(scn, plan, stage="full", relaxes=()):
         "cheapest_rooms": rooms_table(scn, dest, plan.get("traveler_ids")),
         "cheapest_rooms_with_nobody_alone_in_a_hotel": rooms_table(scn, dest, plan.get("traveler_ids"), company=True),
         "noa_out_of_a_noisy_hotel": noa_out_of_a_noisy_hotel(scn, plan, relaxes),
+        "upgrades": upgrades(scn, plan, relaxes) if stage == "full" else None,
+        "meals": meal_money(scn, dict(plan, days=[]) if stage == "logistics" else plan, relaxes),
         "must_disclose": must_disclose(scn, plan, stage, relaxes),
         "transport": [t for t in WORLD.transport.values() if t["city"] == dest],
         "hotels": [h for h in WORLD.hotels.values() if h["city"] == dest],

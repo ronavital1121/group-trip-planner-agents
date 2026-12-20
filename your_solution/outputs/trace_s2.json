@@ -12,7 +12,7 @@
     "agent": "travel_agent",
     "to": "team",
     "action": "propose",
-    "summary": "Sets the budget frame before booking: 9000 ILS for transport and lodging, 8500 ILS for activities. Only ETH is possible. Its lowest logistics cost is 6240, and 9000 leaves room for a quiet hotel for Noa (about 6120 for lodging plus 2800 for flights) and for better flight times. The remaining 8500 covers activities and meals for all five travelers on each of the 5 days, and Ran's 3200 cap stays workable if he stays in a cheaper hotel.",
+    "summary": "Sets the budget frame before booking: 9000 ILS for transport and lodging, 8500 ILS for activities. Only Eilat is possible (Athens fails on Yael's passport, London is over budget). Meals take 6300 of the activities_max, which leaves 2200 (440 per person) for activities. Logistics of 9000 covers good Eilat flights (2800) and a quiet hotel for Noa (6120), and stays well within Ran's personal cap.",
     "round": 1
   },
   {
@@ -44,14 +44,14 @@
     "agent": "control",
     "to": "travel_agent",
     "action": "veto",
-    "summary": "1 problem(s). false_reason: tradeoffs[0] says \"Dana cannot stay at H-ETH-3 (24 steps) and Noa needs the quiet hotel, so the only travelers who could take the single are Itai, Ran and Yael.\". room_swaps shows the Noa-Itai swap (Noa in the single at H-ETH-3, Itai in the double at H-ETH-1) with ok: true, no one over their cap, no one over their step limit, and the same group total of 8920. So Noa can also take the single within all limits. Quiet is only her wish, not a limit. The tradeoff also contradicts itself when it says 'Noa can swap if she prefers'.",
+    "summary": "1 problem(s). false_reason: tradeoffs[1] says \"The cheapest bus-only transport (1200) still leaves each of them above that total.\". Bus-only transport costs 1200 for everyone (T-ETH-B1 + T-ETH-B2, 240 per person). All in H-ETH-2 costs 7600 for lodging, so 7600 + 1200 = 8800. That is below the plan's 8920 and within the logistics_max of 9000, so that option is not above the plan's total. It does leave Noa out of a quiet hotel. The related claim that the hostel division saves 'at least 1480' is also unsupported: 8400 - 6120 = 2280 on lodging, less the 1600 bus saving, leaves 680.",
     "round": 1,
     "vetoes": [
       {
         "rule": "false_reason",
-        "item_id": "H-ETH-3",
-        "traveler_id": "itai",
-        "reason": "tradeoffs[0] says \"Dana cannot stay at H-ETH-3 (24 steps) and Noa needs the quiet hotel, so the only travelers who could take the single are Itai, Ran and Yael.\". room_swaps shows the Noa-Itai swap (Noa in the single at H-ETH-3, Itai in the double at H-ETH-1) with ok: true, no one over their cap, no one over their step limit, and the same group total of 8920. So Noa can also take the single within all limits. Quiet is only her wish, not a limit. The tradeoff also contradicts itself when it says 'Noa can swap if she prefers'.",
+        "item_id": "H-ETH-2",
+        "traveler_id": "noa",
+        "reason": "tradeoffs[1] says \"The cheapest bus-only transport (1200) still leaves each of them above that total.\". Bus-only transport costs 1200 for everyone (T-ETH-B1 + T-ETH-B2, 240 per person). All in H-ETH-2 costs 7600 for lodging, so 7600 + 1200 = 8800. That is below the plan's 8920 and within the logistics_max of 9000, so that option is not above the plan's total. It does leave Noa out of a quiet hotel. The related claim that the hostel division saves 'at least 1480' is also unsupported: 8400 - 6120 = 2280 on lodging, less the 1600 bus saving, leaves 680.",
         "return_to": "logistics"
       }
     ]
@@ -101,7 +101,7 @@
     "agent": "itinerary",
     "to": "travel_agent",
     "action": "propose",
-    "summary": "2027-03-11: A-ETH-03, A-ETH-06, A-ETH-04; 2027-03-12: A-ETH-02, A-ETH-06, A-ETH-07; 2027-03-13: A-ETH-01, A-ETH-07; 2027-03-14: A-ETH-08, A-ETH-06, A-ETH-07; 2027-03-15: A-ETH-06. Total cost: 15270 ILS.",
+    "summary": "2027-03-11: A-ETH-08, A-ETH-06; 2027-03-12: A-ETH-03, A-ETH-06, A-ETH-07; 2027-03-13: A-ETH-01, A-ETH-07; 2027-03-14: A-ETH-04, A-ETH-06; 2027-03-15: A-ETH-06. Total cost: 13990 ILS.",
     "round": 2
   },
   {
@@ -125,7 +125,7 @@
     "agent": "travel_agent",
     "to": "noa",
     "action": "approve",
-    "summary": "The plan is ready. Total cost: 15270 ILS.",
+    "summary": "The plan is ready. Total cost: 13990 ILS.",
     "round": 2
   }
 ]

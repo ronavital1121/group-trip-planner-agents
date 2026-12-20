@@ -21,6 +21,7 @@ def run(request):
         # Facts cannot be calculated for things that do not exist. Fix those first.
         return {"approved": False, "vetoes": vetoes, "reason_checks": None, "disclosure_checks": None}
 
+    vetoes += tools.meal_vetoes(scn, plan, stage, relaxes)
     facts = tools.reason_facts(scn, plan, stage, relaxes)
     tradeoffs = plan.get("tradeoffs", [])
     answer = ask_json("control", {

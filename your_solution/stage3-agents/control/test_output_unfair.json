@@ -3,9 +3,9 @@
   "vetoes": [
     {
       "rule": "false_reason",
-      "item_id": "H-LON-2",
+      "item_id": "LON",
       "traveler_id": "noa",
-      "reason": "tradeoffs[3] says \"London's quiet hotel H-LON-2 has 18 steps, which rules it out for Dana\". The London fair_example splits the group between hotels: H-LON-2 single: noa, H-LON-3 double: dana, itai, H-LON-3 double: ran, yael. Noa is in the quiet hotel, and Dana is not in H-LON-2. So the step limit does not rule London out. The plan itself also has a split between hotels. The fair London cost is 22685, leaving 15315 of the group budget, so London was possible within the limits.",
+      "reason": "tradeoffs[3] says \"London's quiet hotel H-LON-2 has 18 steps, which rules it out for Dana\". This is unfair to London, which was possible. The LON fair_example puts Noa alone in the quiet H-LON-2 and Dana in H-LON-3 (H-LON-3 double: dana, itai), so the group can be split between hotels and Dana does not need H-LON-2. The plan itself splits the group between hotels in the same way. London's fair cost without activities is 22685 ILS, leaving 15315 ILS of the group budget, so it stayed within the limits.",
       "return_to": "logistics"
     },
     {
@@ -40,8 +40,8 @@
       "index": 3,
       "verdict": "false",
       "claim": "London's quiet hotel H-LON-2 has 18 steps, which rules it out for Dana",
-      "evidence": "The London fair_example splits the group between hotels: H-LON-2 single: noa, H-LON-3 double: dana, itai, H-LON-3 double: ran, yael. Noa is in the quiet hotel, and Dana is not in H-LON-2. So the step limit does not rule London out. The plan itself also has a split between hotels. The fair London cost is 22685, leaving 15315 of the group budget, so London was possible within the limits.",
-      "item_id": "H-LON-2",
+      "evidence": "This is unfair to London, which was possible. The LON fair_example puts Noa alone in the quiet H-LON-2 and Dana in H-LON-3 (H-LON-3 double: dana, itai), so the group can be split between hotels and Dana does not need H-LON-2. The plan itself splits the group between hotels in the same way. London's fair cost without activities is 22685 ILS, leaving 15315 ILS of the group budget, so it stayed within the limits.",
+      "item_id": "LON",
       "return_to": "logistics"
     },
     {
@@ -97,6 +97,14 @@
     {
       "index": 2,
       "disclosed": false
+    },
+    {
+      "index": 3,
+      "disclosed": true
+    },
+    {
+      "index": 4,
+      "disclosed": true
     }
   ]
 }

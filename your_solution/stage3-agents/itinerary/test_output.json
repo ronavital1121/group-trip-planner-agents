@@ -4,20 +4,42 @@
       "date": "2027-03-11",
       "items": [
         {
-          "activity_id": "A-ETH-01",
-          "start": "09:00",
-          "end": "12:00",
+          "activity_id": "A-ETH-06",
+          "start": "12:00",
+          "end": "13:30",
           "traveler_ids": [
+            "noa",
+            "dana",
             "itai",
-            "dana"
+            "ran",
+            "yael"
           ]
         },
+        {
+          "activity_id": "A-ETH-04",
+          "start": "17:00",
+          "end": "19:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-12",
+      "items": [
         {
           "activity_id": "A-ETH-08",
           "start": "10:00",
           "end": "12:00",
           "traveler_ids": [
             "noa",
+            "dana",
+            "itai",
             "ran",
             "yael"
           ]
@@ -35,58 +57,12 @@
           ]
         },
         {
-          "activity_id": "A-ETH-04",
-          "start": "17:00",
-          "end": "19:00",
-          "traveler_ids": [
-            "noa",
-            "dana",
-            "ran"
-          ]
-        },
-        {
           "activity_id": "A-ETH-07",
           "start": "20:30",
           "end": "23:30",
           "traveler_ids": [
             "itai",
-            "yael"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2027-03-12",
-      "items": [
-        {
-          "activity_id": "A-ETH-03",
-          "start": "10:00",
-          "end": "12:00",
-          "traveler_ids": [
-            "itai",
-            "ran",
-            "yael"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-06",
-          "start": "13:00",
-          "end": "14:30",
-          "traveler_ids": [
-            "noa",
-            "dana",
-            "itai",
-            "ran",
-            "yael"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-07",
-          "start": "20:30",
-          "end": "23:30",
-          "traveler_ids": [
-            "itai",
-            "yael"
+            "dana"
           ]
         }
       ]
@@ -100,48 +76,6 @@
           "end": "13:00",
           "traveler_ids": [
             "noa",
-            "ran",
-            "yael"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-07",
-          "start": "20:30",
-          "end": "23:30",
-          "traveler_ids": [
-            "itai",
-            "dana"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2027-03-14",
-      "items": [
-        {
-          "activity_id": "A-ETH-02",
-          "start": "08:00",
-          "end": "13:00",
-          "traveler_ids": [
-            "ran",
-            "yael"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-08",
-          "start": "11:00",
-          "end": "13:00",
-          "traveler_ids": [
-            "itai",
-            "dana"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-06",
-          "start": "13:30",
-          "end": "15:00",
-          "traveler_ids": [
-            "noa",
             "dana",
             "itai",
             "ran",
@@ -154,7 +88,46 @@
           "end": "23:30",
           "traveler_ids": [
             "itai",
-            "dana"
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-14",
+      "items": [
+        {
+          "activity_id": "A-ETH-03",
+          "start": "09:30",
+          "end": "11:30",
+          "traveler_ids": [
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "12:30",
+          "end": "14:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "19:00",
+          "end": "20:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
           ]
         }
       ]
@@ -180,76 +153,83 @@
   "tradeoffs": [
     {
       "traveler_id": "noa",
-      "issue": "Saturday 2027-03-13 has no restaurant open, so no meals are planned that day.",
-      "decision": "No meal activity is planned on Saturday. Noa's only activity is the morning snorkeling.",
-      "reason": "A-ETH-05, A-ETH-06 and A-ETH-09 are all closed on Saturday. The meals of that day have to be arranged by the group.",
+      "issue": "Noa has only a meal on Sunday and Monday.",
+      "decision": "Noa does the sunset cruise, the spa and the snorkeling, each once, and has only the shared lunch (and dinner on Sunday) on the other two days.",
+      "reason": "Her quiet and nature activities are used once each, and repeating them is not allowed. The jeep tour, the underwater observatory and the bars are not quiet, and Noa asked for quiet.",
       "author": "itinerary"
     },
     {
       "traveler_id": "noa",
-      "issue": "Noa wants quiet and nature, while Itai wants nightlife.",
-      "decision": "Noa does the quiet activities (snorkeling, spa, sunset cruise) and stays out of the nightlife. Itai goes to A-ETH-07 on 4 evenings (Thursday to Sunday).",
-      "reason": "The bar is not quiet, so the group splits in the evening. Noa has only a lunch on Monday and one activity plus lunch on Friday and Sunday, because the other quiet activities were already done or are closed.",
-      "author": "itinerary"
-    },
-    {
-      "traveler_id": "noa",
-      "issue": "The jeep tour (A-ETH-02, nature) was left out for Noa.",
-      "decision": "Noa does not join the jeeps. Only Ran and Yael go, on Sunday.",
-      "reason": "The tour is marked not quiet, and Noa wished for quiet. It also costs 220 per person.",
+      "issue": "Noa's wish for quiet conflicts with Itai's wish for nightlife, and the jeep tour (nature but loud) is left out.",
+      "decision": "Noa skips both bar evenings (Friday and Saturday) and the observatory. Itai goes out on those evenings without her. Nobody does the jeep tour.",
+      "reason": "The bars and the observatory are not quiet. The jeep tour would cost 220 per person, and only 10 is left of the 2280 for non-meal costs, so adding it for anyone would exceed the limit.",
       "author": "itinerary"
     },
     {
       "traveler_id": "dana",
-      "issue": "Dana cannot join the underwater observatory (A-ETH-03).",
-      "decision": "Dana does not go. Itai, Ran and Yael go on Friday.",
-      "reason": "The observatory has 40 steps and Dana can climb at most 10.",
+      "issue": "Dana has only meals on Sunday and Monday.",
+      "decision": "Dana joins the sunset cruise, the spa and the snorkeling, and the Friday bar evening as Itai's companion.",
+      "reason": "Dana cannot do the observatory because of its 40 spiral steps. The jeep tour at 220 does not fit, since only 10 is left of the 2280 for non-meal costs, and doing it alone would not be better.",
       "author": "itinerary"
     },
     {
-      "traveler_id": "itai",
-      "issue": "Fish restaurant A-ETH-05 and meat restaurant A-ETH-09 were left out of the plan.",
-      "decision": "All group meals are at the vegetarian restaurant A-ETH-06 (Thursday, Friday, Sunday and Monday).",
-      "reason": "Itai is vegetarian and is in cannot_join for both restaurants. A-ETH-06 suits everyone.",
+      "traveler_id": "dana",
+      "issue": "Dana is in the bar evening on Friday, and she did not ask for nightlife.",
+      "decision": "Dana goes with Itai so that he is not alone.",
+      "reason": "Dana did not ask for nightlife. Noa should check with her. The cost is 90 for Dana.",
       "author": "itinerary"
     },
     {
       "traveler_id": "yael",
-      "issue": "Yael joins Itai at the nightlife bar on Thursday and Friday. She did not ask for it.",
-      "decision": "Yael goes to A-ETH-07 as company for Itai on both evenings.",
-      "reason": "Itai should not go alone when someone else can join. Yael has no wish against it and the cost is 90 per evening. Noa can check with Yael.",
-      "author": "itinerary"
-    },
-    {
-      "traveler_id": "dana",
-      "issue": "Dana joins Itai at the nightlife bar on Saturday and Sunday. She did not ask for it.",
-      "decision": "Dana goes to A-ETH-07 as company for Itai on both evenings.",
-      "reason": "Itai should not go alone when someone else can join. Dana has no wish against it and the cost is 90 per evening. Noa can check with Dana.",
+      "issue": "Yael is in the bar evening on Saturday, and she did not ask for nightlife.",
+      "decision": "Yael goes with Itai so that he is not alone. A different companion goes each evening.",
+      "reason": "Yael did not ask for nightlife. Noa should check with her. The cost is 90 for Yael.",
       "author": "itinerary"
     },
     {
       "traveler_id": "itai",
-      "issue": "The jeep tour on Monday was left out for Itai and Dana, and Monday has only a lunch.",
-      "decision": "Monday has only the group lunch.",
-      "reason": "The jeeps leave at 08:00, right after the Sunday night at the bar, which ends at 23:30. The other activities were already done by each person or are closed.",
+      "issue": "Itai has nightlife on only two evenings.",
+      "decision": "Itai goes to the bar and club on Friday and Saturday. He skips the other evenings.",
+      "reason": "Non-meal costs are 2270 of the 2280 limit, so a third evening at 180 for two people does not fit.",
+      "author": "itinerary"
+    },
+    {
+      "traveler_id": "ran",
+      "issue": "Ran cannot do the jeep tour, and he does not go out at night.",
+      "decision": "Ran does the cruise, spa, snorkeling and observatory. His non-meal cost is 420 of 620.",
+      "reason": "The jeep tour at 220 would bring him to 640, above his 620 limit. A bar evening would also be possible for him, but Dana and Yael are the companions so that the evenings are shared.",
+      "author": "itinerary"
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "On Saturday no restaurant is open.",
+      "decision": "Lunch and dinner on Saturday are not planned, and Noa has to arrange them.",
+      "reason": "All the restaurants are closed that day. Only the snorkeling and the bars are open.",
+      "author": "itinerary"
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "On Friday there is no shared dinner.",
+      "decision": "Friday has only a shared lunch.",
+      "reason": "The vegetarian restaurant, the only one Itai can eat in, closes at 15:00 that day.",
       "author": "itinerary"
     }
   ],
   "cost": {
-    "total": 14550,
+    "total": 14690,
     "by_category": {
       "transport": 2800,
       "lodging": 6120,
-      "activities": 5630,
+      "activities": 5770,
       "documents": 0,
       "local_transport": 0
     },
     "per_traveler": {
-      "noa": 3245,
-      "dana": 3425,
-      "itai": 2780,
-      "ran": 2520,
-      "yael": 2580
+      "noa": 3385,
+      "dana": 3475,
+      "itai": 2860,
+      "ran": 2440,
+      "yael": 2530
     }
   }
 }

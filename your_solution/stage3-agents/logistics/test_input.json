@@ -1,4 +1,7 @@
 {
   "scenario_id": "s2",
-  "budget_frame": { "logistics_max": 12000, "activities_max": 5500 }
+  "budget_frame": {
+    "logistics_max": 10700,
+    "activities_max": 6800
+  }
 }

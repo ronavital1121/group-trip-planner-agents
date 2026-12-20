@@ -53,8 +53,11 @@ def money(n):
     return f"{n:,} ILS"
 
 
-def readable(text, scn):
+def readable(text, scn, dest=None):
     """The same sentence, with names and dates that a person can read. Nothing is added or left out."""
+    # the agents sometimes shorten T-ETH-R2 to R2: "The F2 outbound flight" -> "The 15:00 flight"
+    text = re.sub(r"(?<![\w-])(?:([Tt])he )?([A-Z]\d)\b(?: (?:outbound |return )?(?:flight|bus|train)\b)?",
+                  lambda m: (m[1] or "t") + name(f"T-{dest}-{m[2]}")[1:] if f"T-{dest}-{m[2]}" in ITEMS else m[0], text)
     trip = {str(d) for d in tools.trip_dates(scn)}
     # "2027-03-08, 09 and 11" -> three full dates
     text = re.sub(r"(\d{4}-\d\d-)(\d\d)((?:, \d\d)*,? and \d\d)(?![\d:.,-]*\d| ILS)",
@@ -62,8 +65,12 @@ def readable(text, scn):
     text = re.sub(rf" \((?:{ID})(?:(?:, | and )(?:{ID}))*\)", "", text)  # "the spa (A-ETH-08)" -> "the spa"
     text = re.sub(r"\b(trip|snorkeling|spa|cruise|observatory) A-[A-Z]{3}-\d+", r"\1", text)  # "the jeep trip A-ETH-02" -> "the jeep trip"
     text = re.sub(r"\bFlights (?=T-)", "", text)  # the name already says "flight"
+    text = re.sub(r"\b[Tt]he (T-[A-Z]{3}-[A-Z]\d)\b", r"\1", text)  # the name already has "the"
+    text = re.sub(r"\b(T-[A-Z]{3}-[A-Z]\d) (?:outbound |return )?(?:flight|bus|train)\b", r"\1", text)  # and "flight"
+    text = re.sub(r"\b(return|outbound) (T-[A-Z]{3}-[A-Z]\d)\b", r"\1 (\2)", text)
     text = re.sub(rf"\ban ({ID})", lambda m: ("an " if name(m[1])[0] in "AEIOU" else "a ") + name(m[1]), text)
     text = re.sub(ID, lambda m: name(m.group()), text)
+    text = re.sub(r"(?<=\. )the (?=\d\d:\d\d)", "The ", text)
     text = re.sub(r"\b([\w ]+), (?:the )?\1(?=[.,])", r"\1", text, flags=re.I)
     text = re.sub(r"\b(ETH|ATH|LON)\b", lambda m: CITIES[m.group()], text)
     text = re.sub(r"(?<![\d,.-])\d{4,6}(?![\d-])", lambda m: m.group() if re.search(MONTH + " $", text[:m.start()]) else f"{int(m.group()):,}", text)
@@ -125,7 +132,7 @@ def plan_lines(scn, plan, level="##", fold=False):
         mine = [t for t in plan["tradeoffs"] if t["traveler_id"] == i and (fold or t["issue"] != tools.TOGETHER_QUESTION)]
         if mine:
             out += [f"**{'Noa, and the whole group' if i == 'noa' else i.capitalize()}**", ""]
-            out += [f"- **{readable(t['issue'], scn)}** {readable(t['decision'], scn)} *Why:* {readable(t['reason'], scn)}" for t in mine] + [""]
+            out += ["- **{}** {} *Why:* {}".format(*(readable(t[k], scn, plan["destination"]) for k in ("issue", "decision", "reason"))) for t in mine] + [""]
     return out + (["</details>", ""] if fold else [])
 
 
@@ -158,6 +165,11 @@ def question_lines(scn, plans):
     for dest, prices in tools.smaller_group_options(scn).items():
         who = "one traveler, whoever it is" if len(prices) == len(scn["travelers"]) else "one of these travelers: " + ", ".join(i.capitalize() for i in prices)
         smaller.append(f"- {CITIES[dest]} without {who}: from {money(min(prices.values()))} before activities. We do not suggest who would stay home.")
+    planned_cities = {p["destination"] for p in plans}
+    raised = [f"- {CITIES[o['destination']]} for everyone: from {money(o['lowest_cost_without_activities'])} before activities, so the group budget of {money(budget)} has to be raised."
+              for o in tools.relaxation_options(scn) if o["relaxes"] == ["budget"] and not o["left_out"] and o["destination"] not in planned_cities]
+    if raised:
+        out += ["", "Also possible, but not planned, because it costs more than the budget:", ""] + raised
     if smaller:
         out += ["", "Also possible, but not planned, because not everyone would come:", ""] + smaller
     return out
@@ -219,6 +231,11 @@ def page(scn, result):
             "Quiet hotel for Noa": lambda p: "Yes" if quiet(p) else "No",
             "Shared restaurant meals": lambda p: str(sum(ITEMS[i["activity_id"]]["category"] == "food" and len(i["traveler_ids"]) == len(p["traveler_ids"]) for d in p["days"] for i in d["items"])),
         }
+        def other_meals(p):
+            m = tools.meal_money(scn, p, p["relaxes"])
+            return f"About {money(m['estimate_for_everyone'])}" if m["estimate_for_everyone"] else "Every meal is planned"
+
+        rows["Lunches and dinners that are not in the price"] = other_meals
         out += ["", "## The options side by side", "", "| | " + " | ".join(f"{n}. {CITIES[p['destination']]}" for n, p in enumerate(plans, 1)) + " |", "|---" * (len(plans) + 1) + "|"]
         out += [f"| {label} | " + " | ".join(f(p) for p in plans) + " |" for label, f in rows.items()] + [""]
         for n, p in enumerate(plans, 1):

@@ -33,6 +33,10 @@
     {
       "index": 7,
       "verdict": "ok"
+    },
+    {
+      "index": 8,
+      "verdict": "ok"
     }
   ],
   "disclosure_checks": [
@@ -46,6 +50,10 @@
     },
     {
       "index": 2,
+      "disclosed": true
+    },
+    {
+      "index": 3,
       "disclosed": true
     }
   ]

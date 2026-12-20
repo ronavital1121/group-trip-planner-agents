@@ -5,10 +5,11 @@
 - Round 1 is the first proposal. Every veto that is returned for revision opens a new round.
 - In s4 every alternative is a separate plan, so each one has its own 3 rounds.
 - A veto in round 3 stops the plan. There is no round 4.
+- If Control approved the full plan and money is left, the team uses one more round to ask Logistics about a better hotel or transport, if a round is left. If Control still vetoes the changed plan in round 3, the plan that was approved before is used.
 
 ## When a plan is ready (`feasible`)
 All of these must be true:
-1. Control approved the logistics proposal, and then the full plan. This means that no hard rule is broken, the reasons are true, and what the travelers give up is written.
+1. Control approved the logistics proposal, and then the full plan. This means that no hard rule is broken, the reasons are true, what the travelers give up is written, and enough money is left for the lunches and dinners that are not planned (if the budget can pay for them at all).
 2. The costs were calculated by code, not by a model.
 3. The official validator's checks pass, for the plan and for the trace.
 
@@ -23,19 +24,19 @@ Sometimes a valid plan may exist, but the team did not reach one. We do not call
 - Control still vetoes in round 3, or fewer than 2 alternatives were approved: no `trip_plan` is saved. The open problems are written to `yourProjectCode/needs_human/<scenario>.json`, and a person decides.
 - A model gives a malformed answer twice in a row, or the official checks fail: the run of that scenario stops with an error, and no `trip_plan` is saved.
 
-This happened twice while we worked on our last changes: once in s1, and once in the Athens alternative of s4, so no plan was saved for them. We fixed the causes and ran them again, and in the run that we submit no plan stopped (see [flow.md](flow.md)). We also tested these cases with fake agents: a veto in round 3, no approved alternatives, a malformed answer, a model that does not respond, an invented activity that Control approved by mistake, and an option that was hidden from Noa. No wrong plan was saved in any of them. The tests are in `yourProjectCode/test_failures.py`, and the result of the last run is in `test_failures_result.txt`.
+This happened twice while we worked on our last changes: once in s1, and once in the Athens alternative of s4, so no plan was saved for them. We fixed the causes and ran them again, and none of the plans that we submit stopped. In our last run s4 also stopped once, with an error, before any plan was made (see [flow.md](flow.md)). We also tested these cases with fake agents: a veto in round 3, no approved alternatives, a malformed answer, a model that does not respond, an invented activity that Control approved by mistake, an upgrade that Control vetoes, an explanation with names from our code, and an option that was hidden from Noa. No wrong plan was saved in any of them. The tests are in `yourProjectCode/test_failures.py`, and the result of the last run is in `test_failures_result.txt`.
 
 ## What Noa always sees
 Code writes these, so they are never missing and the numbers are right:
 - How much of the group budget is not used, or how much the plan is over it, and how much of that cannot be avoided.
-- What each traveler costs, and how many meals are planned. Other meals are an extra cost.
+- What each traveler costs, how many meals are planned, about how much the other lunches and dinners cost, and if the money that is left covers them.
 - Who shares a room, that nobody was asked about it, and other ways to share for the same group price.
 - If Noa sleeps in a quiet hotel apart from everyone, and all of them can stay there within the limits: the price of that, as a question to her.
 - If no restaurant suits a vegetarian for a full day or more, from when until when.
 - If a passport has to be renewed, that the price of the renewal is not included.
 - In `question_for_human`: every option that was left out, with its lowest cost and the reason. If a destination becomes possible only when one traveler stays home, this is also mentioned, but the team does not plan it and does not suggest who.
 
-Control vetoes a plan that does not tell her about another possible destination and a fair price for it.
+Control vetoes a plan that does not tell her about another possible destination and a fair price for it. It also vetoes a plan that puts her in an activity that is not quiet without telling her why.
 
 Noa does not have to read JSON. After every run, code (`noa_page.py`) turns the plan into a page with names instead of IDs: `outputs/for_noa/<scenario>.md`. No model is involved, so the page cannot say something that the plan does not. If another destination was possible, the page opens with a side-by-side comparison. If no plan meets all the limits, the page opens with a short question, which code builds from the plans and the data.
 

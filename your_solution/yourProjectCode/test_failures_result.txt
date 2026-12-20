@@ -1,6 +1,10 @@
-OK   every agent works: plan saved: yes, left for a human: no, highest round: 1
+OK   every agent works, and Logistics is asked once about the money that is left: plan saved: yes, left for a human: no, highest round: 2
+OK   Control vetoes the upgrade in every round, so the approved plan is kept: plan saved: yes, left for a human: no, highest round: 3
+OK   the saved plan is the one that Control approved: checked
+OK   the hotels change after the days are planned: plan saved: yes, left for a human: no, highest round: 2
+OK   Itinerary is then asked to update its explanations: [(False, False), (True, True)]
 OK   Control vetoes in every round: plan saved: no, left for a human: yes, highest round: 3
-OK   one malformed answer, then a good one: plan saved: yes, left for a human: no, highest round: 1
+OK   one malformed answer, then a good one: plan saved: yes, left for a human: no, highest round: 2
 OK   two malformed answers: plan saved: no, left for a human: no, highest round: 1
 OK   the model does not respond: plan saved: no, left for a human: no, highest round: 1
 OK   Control approves an invented activity by mistake: plan saved: no, left for a human: no, highest round: 1
@@ -9,6 +13,12 @@ OK   the Travel Agent sets a frame above the budget, twice: plan saved: no, left
 OK   s4, no alternative is approved: plan saved: no, left for a human: yes, highest round: 3
 OK   s4, the Travel Agent hides an option from Noa: plan saved: no, left for a human: no, highest round: 1
 OK   the question for Noa has an invented price: refused (RuntimeError)
+OK   an explanation for Noa uses a name from our code, once: corrected
+OK   an explanation for Noa uses a name from our code, twice: refused (RuntimeError)
+OK   an alternative writes about a destination that Noa gets as another option: corrected
 OK   Control skips items that it had to check: refused (RuntimeError)
+OK   the hotels leave no money for the meals: vetoed, back to Logistics
+OK   the activities leave no money for the meals: vetoed, back to Itinerary
+OK   a plan that leaves enough money for the meals: no veto
 
 All the failure tests passed.
