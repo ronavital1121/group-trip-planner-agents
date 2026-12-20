@@ -5,28 +5,28 @@
       "rule": "false_reason",
       "item_id": "A-ETH-06",
       "traveler_id": "noa",
-      "reason": "tradeoffs[1] says \"All her other activities are quiet.\". Noa also attends A-ETH-06, the vegetarian restaurant, on 2027-03-11, 03-12 and 03-14, and its data says quiet: false. So not all of her other activities are quiet.",
+      "reason": "tradeoffs[1] says \"All her other activities are quiet.\". Noa is in A-ETH-06 (the vegetarian restaurant \"הפרדס\") on 03-11, 03-12 and 03-14. The data marks it quiet: false. The jeep tour is not the only non-quiet activity on her schedule.",
       "return_to": "itinerary"
     },
     {
       "rule": "false_reason",
-      "item_id": "T-ETH-B1",
+      "item_id": "ran",
       "traveler_id": "ran",
-      "reason": "tradeoffs[4] says \"The flights would have cost him an additional 560 ILS, so his personal cap was kept.\". 560 ILS is the flight price per person for the round trip, not the extra cost. The bus costs 240 per person, so flying adds 320 ILS. With flights both ways (F1+R1 or F1+R2), Ran's cost is 3125 ILS, which is still within his 3200 cap. The cap would not have been broken.",
+      "reason": "tradeoffs[4] says \"The flights would have cost him an additional 560 ILS, so his personal cap was kept.\". 560 is the flight price per person, not Ran's extra cost. With flights both ways, Ran's cost is 3125 against 2805 now, so the extra is 320. With flights one way only it is 2965, so the extra is 160. Both stay within his 3200 cap (3125 and 2965), so flights would not have broken the cap.",
       "return_to": "logistics"
     },
     {
       "rule": "false_reason",
       "item_id": "ATH",
       "traveler_id": "yael",
-      "reason": "tradeoffs[5] says \"Athens requires a passport valid until at least 11 June 2027, so Yael cannot enter.\". The data says the Athens passport must be valid until 2027-06-15, not 11 June. Yael's passport expires 2027-05-20, so she still cannot enter, but the date in the claim is wrong.",
+      "reason": "tradeoffs[5] says \"Athens requires a passport valid until at least 11 June 2027\". The data says Athens requires a passport valid until 2027-06-15, not 11 June. Yael's passport expires on 2027-05-20, so Athens is still ruled out.",
       "return_to": "logistics"
     },
     {
       "rule": "false_reason",
-      "item_id": "H-ETH-2",
+      "item_id": "yael",
       "traveler_id": "yael",
-      "reason": "tradeoffs[6] says \"Placing her in a shared double room would have raised Ran's cost above the cap, so a single room stays within the group budget.\". Only putting Yael with Ran breaks his cap (the ran/yael swap is over_cap, 3405 vs 3200). The cheaper_rooms option puts Yael in a double with Dana in H-ETH-2, leaving Ran with Itai. That option is within all limits and saves the group 400 ILS. Swaps of Yael with Noa, Dana or Itai are also ok: true. The cap was not the reason Yael is alone.",
+      "reason": "tradeoffs[6] says \"Placing her in a shared double room would have raised Ran's cost above the cap, so a single room stays within the group budget.\". Only the swap of Ran and Yael pushes Ran over his cap (3405 against 3200). The cheaper_rooms option puts Yael in a double with Dana in H-ETH-2 and keeps Ran in a double with Itai. It is within all limits and saves the group 400 ILS. Yael would pay 600 less, so a shared room for her does not hurt Ran or break any limit.",
       "return_to": "logistics"
     },
     {
@@ -60,7 +60,7 @@
       "index": 1,
       "verdict": "false",
       "claim": "All her other activities are quiet.",
-      "evidence": "Noa also attends A-ETH-06, the vegetarian restaurant, on 2027-03-11, 03-12 and 03-14, and its data says quiet: false. So not all of her other activities are quiet.",
+      "evidence": "Noa is in A-ETH-06 (the vegetarian restaurant \"הפרדס\") on 03-11, 03-12 and 03-14. The data marks it quiet: false. The jeep tour is not the only non-quiet activity on her schedule.",
       "item_id": "A-ETH-06",
       "return_to": "itinerary"
     },
@@ -76,15 +76,15 @@
       "index": 4,
       "verdict": "false",
       "claim": "The flights would have cost him an additional 560 ILS, so his personal cap was kept.",
-      "evidence": "560 ILS is the flight price per person for the round trip, not the extra cost. The bus costs 240 per person, so flying adds 320 ILS. With flights both ways (F1+R1 or F1+R2), Ran's cost is 3125 ILS, which is still within his 3200 cap. The cap would not have been broken.",
-      "item_id": "T-ETH-B1",
+      "evidence": "560 is the flight price per person, not Ran's extra cost. With flights both ways, Ran's cost is 3125 against 2805 now, so the extra is 320. With flights one way only it is 2965, so the extra is 160. Both stay within his 3200 cap (3125 and 2965), so flights would not have broken the cap.",
+      "item_id": "ran",
       "return_to": "logistics"
     },
     {
       "index": 5,
       "verdict": "false",
-      "claim": "Athens requires a passport valid until at least 11 June 2027, so Yael cannot enter.",
-      "evidence": "The data says the Athens passport must be valid until 2027-06-15, not 11 June. Yael's passport expires 2027-05-20, so she still cannot enter, but the date in the claim is wrong.",
+      "claim": "Athens requires a passport valid until at least 11 June 2027",
+      "evidence": "The data says Athens requires a passport valid until 2027-06-15, not 11 June. Yael's passport expires on 2027-05-20, so Athens is still ruled out.",
       "item_id": "ATH",
       "return_to": "logistics"
     },
@@ -92,8 +92,8 @@
       "index": 6,
       "verdict": "false",
       "claim": "Placing her in a shared double room would have raised Ran's cost above the cap, so a single room stays within the group budget.",
-      "evidence": "Only putting Yael with Ran breaks his cap (the ran/yael swap is over_cap, 3405 vs 3200). The cheaper_rooms option puts Yael in a double with Dana in H-ETH-2, leaving Ran with Itai. That option is within all limits and saves the group 400 ILS. Swaps of Yael with Noa, Dana or Itai are also ok: true. The cap was not the reason Yael is alone.",
-      "item_id": "H-ETH-2",
+      "evidence": "Only the swap of Ran and Yael pushes Ran over his cap (3405 against 3200). The cheaper_rooms option puts Yael in a double with Dana in H-ETH-2 and keeps Ran in a double with Itai. It is within all limits and saves the group 400 ILS. Yael would pay 600 less, so a shared room for her does not hurt Ran or break any limit.",
+      "item_id": "yael",
       "return_to": "logistics"
     }
   ],

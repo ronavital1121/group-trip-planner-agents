@@ -49,6 +49,7 @@ You receive one JSON message:
   - room_swaps: what happens if two travelers trade places. "ok": true means the swap stays within all the limits.
   - cheaper_rooms: another way to divide the rooms of the same hotels that costs the group less and stays within all the limits, or null. change_in_cost is the difference for each traveler.
   - cheapest_rooms: for each set of hotels, the cheapest way to divide everyone into rooms, with and without a quiet hotel for Noa. cheapest_rooms_with_nobody_alone_in_a_hotel: the same, but only divisions where every hotel has at least two travelers, or everyone is in one hotel. These prices do not check personal caps or the group budget.
+  - noa_out_of_a_noisy_hotel: if the notes of Noa's hotel say it is noisy, the cheapest division within all the limits that puts her in a hotel that is not noted as noisy, and what it would change in price. Otherwise null.
   - activities: what each one is, and its hours on each trip date.
 
 Task 1, reason_checks. For every tradeoff, read issue, decision and reason, and compare each factual claim with the data: dates, prices, differences, names, steps, opening days, types of food, and causes.
@@ -78,7 +79,7 @@ Answer with one JSON object and nothing else. Include every index exactly once. 
 ## Tests
 Run from the repo root: `python your_solution/yourProjectCode/control.py <input.json> <output.json>`
 
-These are the results with the final prompt. The output of all 16 runs is in `runs/`.
+The 16 runs in `runs/` (4 for each test) are from the prompt before we added `noa_out_of_a_noisy_hotel` to the facts. After that change we ran each test once more, and the `test_output*.json` files are from that run. The results did not change.
 
 | Test | Runs | Result |
 |---|---|---|

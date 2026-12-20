@@ -12,7 +12,7 @@
     "agent": "travel_agent",
     "to": "team",
     "action": "propose",
-    "summary": "Sets the budget frame before booking: 23000 ILS for transport and lodging, 7000 ILS for activities. Logistics covers London's lowest cost of 21305 with about 1700 spare for a quiet hotel and better flight times, and it leaves plenty for Ethiopia. The 7000 for activities and meals is about 1400 per person, which is enough for every traveler every day and keeps Ran under his 6000 cap.",
+    "summary": "Sets the budget frame before booking: 23000 ILS for transport and lodging, 7000 ILS for activities. London is the only possible destination with a real-choice budget (lowest 21,305), so Logistics gets 23,000 to allow a quiet hotel for Noa and better flight times. The remaining 7,000 gives about 1,400 per person for activities and meals, which covers every day and fits within Ran's 6,000 cap (his London logistics cost is 4,165).",
     "round": 1
   },
   {
@@ -28,7 +28,7 @@
     "agent": "logistics",
     "to": "travel_agent",
     "action": "propose",
-    "summary": "ETH, T-ETH-F1 and T-ETH-R2. H-ETH-1: double (noa + dana); H-ETH-2: single (itai), double (ran + yael). Cost so far: 11200 ILS.",
+    "summary": "ETH, T-ETH-F1 and T-ETH-R2. H-ETH-1: double (noa + dana); H-ETH-3: single (itai), double (ran + yael). Cost so far: 8920 ILS.",
     "round": 1
   },
   {
@@ -43,89 +43,48 @@
     "step": 6,
     "agent": "control",
     "to": "travel_agent",
-    "action": "veto",
-    "summary": "1 problem(s). false_reason: tradeoffs[4] says \"Ran gives up 640 of his remaining budget so that the group sleeps where its wishes are served.\". The tradeoff says the cheaper split with Itai in H-ETH-3 is the only way to save Ran money, and that Ran's extra 640 is the price of serving the wishes. The data shows another valid division that serves both wishes and is cheaper. cheapest_rooms for H-ETH-1, H-ETH-2 and H-ETH-3 with a quiet hotel for Noa costs 6720: H-ETH-1 single for Noa, H-ETH-2 double for Dana and Itai, H-ETH-3 double for Ran and Yael. Noa gets quiet, Itai is in the nightlife hotel, and Ran and Yael pay 760 each, so Ran would keep 4680. The plan's lodging is 8400, so Ran's loss is not required to serve the wishes.",
-    "round": 1,
-    "vetoes": [
-      {
-        "rule": "false_reason",
-        "item_id": "H-ETH-3",
-        "traveler_id": "ran",
-        "reason": "tradeoffs[4] says \"Ran gives up 640 of his remaining budget so that the group sleeps where its wishes are served.\". The tradeoff says the cheaper split with Itai in H-ETH-3 is the only way to save Ran money, and that Ran's extra 640 is the price of serving the wishes. The data shows another valid division that serves both wishes and is cheaper. cheapest_rooms for H-ETH-1, H-ETH-2 and H-ETH-3 with a quiet hotel for Noa costs 6720: H-ETH-1 single for Noa, H-ETH-2 double for Dana and Itai, H-ETH-3 double for Ran and Yael. Noa gets quiet, Itai is in the nightlife hotel, and Ran and Yael pay 760 each, so Ran would keep 4680. The plan's lodging is 8400, so Ran's loss is not required to serve the wishes.",
-        "return_to": "logistics"
-      }
-    ]
+    "action": "approve",
+    "summary": "The logistics proposal meets the rules, and its reasons are true.",
+    "round": 1
   },
   {
     "step": 7,
     "agent": "travel_agent",
-    "to": "logistics",
-    "action": "revise",
-    "summary": "Returns the proposal to Logistics with 1 veto reason(s).",
-    "round": 2
+    "to": "itinerary",
+    "action": "propose",
+    "summary": "Passes the approved logistics to Itinerary, with 21080 ILS for activities.",
+    "round": 1
   },
   {
     "step": 8,
-    "agent": "logistics",
+    "agent": "itinerary",
     "to": "travel_agent",
-    "action": "revise",
-    "summary": "ETH, T-ETH-F1 and T-ETH-R2. H-ETH-1: double (noa + dana); H-ETH-2: single (itai), double (ran + yael). Cost so far: 11200 ILS.",
-    "round": 2
+    "action": "propose",
+    "summary": "2027-03-21: A-ETH-01, A-ETH-06, A-ETH-04, A-ETH-06; 2027-03-22: A-ETH-02, A-ETH-08, A-ETH-06, A-ETH-10; 2027-03-23: A-ETH-03, A-ETH-08, A-ETH-06, A-ETH-06, A-ETH-07; 2027-03-24: A-ETH-06, A-ETH-06, A-ETH-10; 2027-03-25: A-ETH-03, A-ETH-06. Total cost: 17865 ILS.",
+    "round": 1
   },
   {
     "step": 9,
     "agent": "travel_agent",
     "to": "control",
     "action": "propose",
-    "summary": "Passes the logistics proposal to Control for checking.",
-    "round": 2
+    "summary": "Passes the full plan to Control for checking.",
+    "round": 1
   },
   {
     "step": 10,
     "agent": "control",
     "to": "travel_agent",
     "action": "approve",
-    "summary": "The logistics proposal meets the rules, and its reasons are true.",
-    "round": 2
+    "summary": "The full plan meets the rules, and its reasons are true.",
+    "round": 1
   },
   {
     "step": 11,
     "agent": "travel_agent",
-    "to": "itinerary",
-    "action": "propose",
-    "summary": "Passes the approved logistics to Itinerary, with 18800 ILS for activities.",
-    "round": 2
-  },
-  {
-    "step": 12,
-    "agent": "itinerary",
-    "to": "travel_agent",
-    "action": "propose",
-    "summary": "2027-03-21: A-ETH-01, A-ETH-06, A-ETH-04, A-ETH-07; 2027-03-22: A-ETH-02, A-ETH-08, A-ETH-06, A-ETH-08, A-ETH-10; 2027-03-23: A-ETH-03, A-ETH-08, A-ETH-06, A-ETH-07; 2027-03-24: A-ETH-06, A-ETH-05, A-ETH-06, A-ETH-10; 2027-03-25: A-ETH-08, A-ETH-06. Total cost: 18845 ILS.",
-    "round": 2
-  },
-  {
-    "step": 13,
-    "agent": "travel_agent",
-    "to": "control",
-    "action": "propose",
-    "summary": "Passes the full plan to Control for checking.",
-    "round": 2
-  },
-  {
-    "step": 14,
-    "agent": "control",
-    "to": "travel_agent",
-    "action": "approve",
-    "summary": "The full plan meets the rules, and its reasons are true.",
-    "round": 2
-  },
-  {
-    "step": 15,
-    "agent": "travel_agent",
     "to": "noa",
     "action": "approve",
-    "summary": "The plan is ready. Total cost: 18845 ILS.",
-    "round": 2
+    "summary": "The plan is ready. Total cost: 17865 ILS.",
+    "round": 1
   }
 ]

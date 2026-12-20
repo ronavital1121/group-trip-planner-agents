@@ -155,16 +155,19 @@ def _all_arrangements(scn, dest, traveler_ids=None):
             yield [(h["id"], tuple(g), h["room_price_per_night"]["single" if len(g) == 1 else "double"] * nights) for h, g in zip(chosen, groups)]
 
 
-def room_arrangements(scn, dest, traveler_ids=None, company=False):
+def room_arrangements(scn, dest, traveler_ids=None, company=False, calm=False):
     """For every set of hotels, with and without a quiet hotel for Noa: the cheapest way to divide everyone into rooms.
 
     room_swaps only trades places between two people. This also changes who is alone and how many rooms each hotel has.
     Equal prices are all kept, so that the closest one to a plan can be shown.
     company: only arrangements where nobody is the only one of the group in a hotel.
+    calm: only arrangements where Noa is not in a hotel whose notes say it is noisy.
     """
     best = {}
     for rooms in _all_arrangements(scn, dest, traveler_ids):
         if company and 1 in Counter(h for h, g, _ in rooms for _ in g).values():
+            continue
+        if calm and any("noa" in g and noisy(h) for h, g, _ in rooms):
             continue
         key = (tuple(sorted({h for h, _, _ in rooms})), any("noa" in g and WORLD.hotels[h]["quiet"] for h, g, _ in rooms))
         total = sum(r[2] for r in rooms)
@@ -179,11 +182,11 @@ def _describe_rooms(rooms):
     return [f"{h} {'single' if len(g) == 1 else 'double'}: {', '.join(g)}" for h, g, _ in rooms]
 
 
-def rooms_table(scn, dest, traveler_ids=None, company=False):
+def rooms_table(scn, dest, traveler_ids=None, company=False, calm=False):
     """room_arrangements for the agents, from the cheapest."""
     return [{"hotels": list(used), "noa_in_a_quiet_hotel": quiet, "lodging_for_everyone": total, "example": _describe_rooms(ways[0]),
              "other_ways_at_the_same_price": len(ways) - 1}
-            for (used, quiet), (total, ways) in sorted(room_arrangements(scn, dest, traveler_ids, company).items(), key=lambda x: x[1][0])]
+            for (used, quiet), (total, ways) in sorted(room_arrangements(scn, dest, traveler_ids, company, calm).items(), key=lambda x: x[1][0])]
 
 
 def cheaper_rooms(scn, plan, relaxes=()):
@@ -215,6 +218,39 @@ def cheaper_rooms(scn, plan, relaxes=()):
     _, rooms, moved, s = min(found, key=lambda x: x[0])
     return {"rooms": _describe_rooms(rooms), "group_saves": now["total"] - s["total"], "moves_to_another_hotel": moved,
             "change_in_cost": {i: c - now["per_traveler"][i] for i, c in s["per_traveler"].items() if c != now["per_traveler"][i]}}
+
+
+def noisy(hotel_id):
+    """The data has no 'noisy' field, only notes such as "רועש" (noisy)."""
+    return "רועש" in WORLD.hotels.get(hotel_id, {}).get("notes", "")
+
+
+def noa_out_of_a_noisy_hotel(scn, plan, relaxes=()):
+    """If Noa is in a hotel whose notes say it is noisy: the cheapest division, within all the limits, that puts her in a hotel
+    that is quiet or at least not noted as noisy. None if she is not in a noisy hotel or there is no such division."""
+    now, ids = cost_calculator(scn, plan), plan.get("traveler_ids") or [t["id"] for t in scn["travelers"]]
+    noa_hotel = next((lo["hotel_id"] for lo in plan.get("lodging", []) for r in lo.get("rooms", []) if "noa" in r.get("traveler_ids", [])), None)
+    if not now or not noa_hotel or not noisy(noa_hotel):
+        return None
+    found = []
+    for rooms in _all_arrangements(scn, plan["destination"], ids):
+        noa_now = next(h for h, g, _ in rooms if "noa" in g)
+        if noisy(noa_now):
+            continue
+        hotels = sorted({h for h, _, _ in rooms})
+        p = dict(plan, lodging=[{"hotel_id": h, "check_in": plan["lodging"][0].get("check_in"), "check_out": plan["lodging"][0].get("check_out"),
+                                 "rooms": [{"room_type": "single" if len(g) == 1 else "double", "traveler_ids": list(g)} for x, g, _ in rooms if x == h]}
+                                for h in hotels])
+        s = budget_status(scn, p)
+        if any(not c["within_cap"] for c in s["capped_travelers"].values()) or not (s["within_group_budget"] or "budget" in relaxes):
+            continue
+        found.append((sum(r[2] for r in rooms), rooms, noa_now, s))
+    if not found:
+        return None
+    lodging, rooms, noa_now, s = min(found, key=lambda x: x[0])
+    return {"noa_now_in": noa_hotel, "notes_of_her_hotel": WORLD.hotels[noa_hotel]["notes"], "noa_would_be_in": noa_now,
+            "notes_of_that_hotel": WORLD.hotels[noa_now]["notes"], "rooms": _describe_rooms(rooms),
+            "lodging_now": now["by_category"]["lodging"], "lodging_then": lodging, "group_pays_more": s["total"] - now["total"]}
 
 
 # ---------------------------------------------------------------- destination_check
@@ -736,6 +772,8 @@ def logistics_facts(scn, traveler_ids=None, relaxes=()):
                          "transport_pairs": pairs, "hotels": hotels,
                          "cheapest_rooms": rooms_table(scn, dest, traveler_ids),
                          "cheapest_rooms_with_nobody_alone_in_a_hotel": rooms_table(scn, dest, traveler_ids, company=True),
+                         **({"cheapest_rooms_with_noa_not_in_a_noisy_hotel": rooms_table(scn, dest, traveler_ids, calm=True)}
+                            if not any(h["quiet"] for h in WORLD.hotels.values() if h["city"] == dest) else {}),
                          "activities": [{"id": a["id"], "category": a["category"], "price_pp": a["price_pp"], "steps": a["steps"], "quiet": a["quiet"]}
                                         for a in WORLD.acts.values() if a["city"] == dest]}
     return {"destinations": check, "comparison": destination_comparison(scn, traveler_ids, relaxes), "options": options}
@@ -774,6 +812,12 @@ def must_disclose(scn, plan, stage="full", relaxes=()):
     rooms = [(lo["hotel_id"], r) for lo in plan.get("lodging", []) for r in lo.get("rooms", [])]
     if "noa" in ids and any("noa" in r.get("traveler_ids", []) and not WORLD.hotels.get(h, {}).get("quiet") for h, r in rooms):
         out.append({"traveler_id": "noa", "what": "Noa asked for quiet and her hotel is not quiet", "return_to": LOGISTICS})
+    calmer = noa_out_of_a_noisy_hotel(scn, plan, relaxes)
+    if calmer:
+        out.append({"traveler_id": "noa", "return_to": LOGISTICS,
+                    "what": f"the notes of Noa's hotel {calmer['noa_now_in']} say it is noisy, and within all the limits she could be in {calmer['noa_would_be_in']}, "
+                            f"which is not noted as noisy: " + "; ".join(calmer["rooms"]) + f". The group would pay {calmer['group_pays_more']} ILS more. "
+                            "Noa has to be told this option and its price"})
     valid_swaps = [s for s in room_swaps(scn, plan, relaxes) if s["ok"]]
     for h, r in rooms:
         if r.get("room_type") == "single" and r.get("traveler_ids"):
@@ -843,6 +887,7 @@ def reason_facts(scn, plan, stage="full", relaxes=()):
         "cheaper_rooms": cheaper_rooms(scn, plan, relaxes),
         "cheapest_rooms": rooms_table(scn, dest, plan.get("traveler_ids")),
         "cheapest_rooms_with_nobody_alone_in_a_hotel": rooms_table(scn, dest, plan.get("traveler_ids"), company=True),
+        "noa_out_of_a_noisy_hotel": noa_out_of_a_noisy_hotel(scn, plan, relaxes),
         "must_disclose": must_disclose(scn, plan, stage, relaxes),
         "transport": [t for t in WORLD.transport.values() if t["city"] == dest],
         "hotels": [h for h in WORLD.hotels.values() if h["city"] == dest],

@@ -20,7 +20,7 @@
     "agent": "travel_agent",
     "to": "noa",
     "action": "propose",
-    "summary": "The team will prepare full plans for these options: ETH, giving up abroad_only: Cheapest way to keep all five travelers within the 17,000 budget. The only thing given up is the abroad-only rule, and there is room for the quiet hotel, flights and activities for everyone. | ATH, giving up passport: Stays abroad and within the 17,000 budget with the whole group. Yael only has to renew her passport before the trip, and the plan has about 900 per person for activities. | LON, giving up budget: Keeps the whole group abroad with no passport problem, but costs about 7,200 more than the budget. Activities are kept small because Ran's 4,500 cap leaves him only about 335 after his lowest trip cost of 4,165.",
+    "summary": "The team will prepare full plans for these options: ETH, giving up abroad_only: Cheapest way to keep all five travelers together, from 6,240 for transport and lodging. It is not abroad, so it gives up the management's abroad-only rule. It leaves room for a quiet hotel for Noa and good activities, and the total stays within the 17,000 budget. | ATH, giving up passport: Keeps the whole group abroad within the 17,000 budget. The only cost to Noa is that Yael must renew her passport before the trip. The frame leaves room for the better flight times and some activities every day. | LON, giving up budget: Keeps the whole group abroad with no passport problem, but it needs about 7,200 more than the 17,000 budget. The frame fits a quiet hotel for Noa and mostly low-cost or free activities. The extra money is the price of this option.",
     "round": 1
   },
   {
@@ -52,14 +52,14 @@
     "agent": "control",
     "to": "travel_agent",
     "action": "veto",
-    "summary": "[Alternative 1: ETH, gives up abroad_only] 2 problem(s). false_reason: tradeoffs[2] says \"Only Itai, Ran and Yael can take the single at this price, because Dana cannot use H-ETH-3 (24 steps, her limit is 10) and Noa would be alone in a hotel.\". The room_swaps entry for noa and itai has ok: true. Noa would take the single in H-ETH-3, where Ran and Yael are staying, so she would not be alone in a hotel. The group total stays 8920 and the lodging stays 6120. The cheapest_rooms_with_nobody_alone_in_a_hotel entry for H-ETH-1 and H-ETH-3 lists 'H-ETH-3 single: noa' at 6120. The real cost to Noa is that she would no longer sleep in the quiet hotel H-ETH-1. It is not that she would be alone. | missing_reason: not mentioned in tradeoffs: itai sleeps alone, and noa, ran, yael could take the single room instead within all the limits",
+    "summary": "[Alternative 1: ETH, gives up abroad_only] 2 problem(s). false_reason: tradeoffs[1] says \"Noa in a single would move her away from Dana and cost more.\". The room_swaps entry for noa and itai is ok: true. Noa would take the single in H-ETH-3 and Itai would share the H-ETH-1 double with Dana. Noa's cost would fall from 2360 to 1560, and the group total stays 8920. It does not cost more, and it stays within all limits. It is true that Noa would be away from Dana. | missing_reason: not mentioned in tradeoffs: itai sleeps alone, and noa, ran, yael could take the single room instead within all the limits",
     "round": 1,
     "vetoes": [
       {
         "rule": "false_reason",
         "item_id": "H-ETH-3",
-        "traveler_id": "ran",
-        "reason": "tradeoffs[2] says \"Only Itai, Ran and Yael can take the single at this price, because Dana cannot use H-ETH-3 (24 steps, her limit is 10) and Noa would be alone in a hotel.\". The room_swaps entry for noa and itai has ok: true. Noa would take the single in H-ETH-3, where Ran and Yael are staying, so she would not be alone in a hotel. The group total stays 8920 and the lodging stays 6120. The cheapest_rooms_with_nobody_alone_in_a_hotel entry for H-ETH-1 and H-ETH-3 lists 'H-ETH-3 single: noa' at 6120. The real cost to Noa is that she would no longer sleep in the quiet hotel H-ETH-1. It is not that she would be alone.",
+        "traveler_id": "itai",
+        "reason": "tradeoffs[1] says \"Noa in a single would move her away from Dana and cost more.\". The room_swaps entry for noa and itai is ok: true. Noa would take the single in H-ETH-3 and Itai would share the H-ETH-1 double with Dana. Noa's cost would fall from 2360 to 1560, and the group total stays 8920. It does not cost more, and it stays within all limits. It is true that Noa would be away from Dana.",
         "return_to": "logistics"
       },
       {
@@ -116,7 +116,7 @@
     "agent": "itinerary",
     "to": "travel_agent",
     "action": "propose",
-    "summary": "[Alternative 1: ETH, gives up abroad_only] 2027-03-07: A-ETH-01, A-ETH-06, A-ETH-04; 2027-03-08: A-ETH-02, A-ETH-06, A-ETH-10; 2027-03-09: A-ETH-03, A-ETH-05, A-ETH-06, A-ETH-07; 2027-03-10: A-ETH-08, A-ETH-06, A-ETH-10; 2027-03-11: A-ETH-06. Total cost: 16615 ILS.",
+    "summary": "[Alternative 1: ETH, gives up abroad_only] 2027-03-07: A-ETH-01, A-ETH-06, A-ETH-07; 2027-03-08: A-ETH-08, A-ETH-03, A-ETH-06, A-ETH-10; 2027-03-09: A-ETH-02, A-ETH-06, A-ETH-07; 2027-03-10: A-ETH-06, A-ETH-04, A-ETH-07; 2027-03-11: A-ETH-06. Total cost: 14690 ILS.",
     "round": 2
   },
   {
@@ -132,14 +132,14 @@
     "agent": "control",
     "to": "travel_agent",
     "action": "veto",
-    "summary": "[Alternative 1: ETH, gives up abroad_only] 1 problem(s). false_reason: tradeoffs[13] says \"Yael has no activity apart from the shared lunch on the last day, 11 March. / The jeep tour, snorkeling, cruise and spa are already used earlier in the trip, and an activity is not repeated for the same person.\". The plan puts Yael in many activities. On 7 March she does A-ETH-01 snorkeling, A-ETH-06 and A-ETH-04 cruise. On 8 March she does A-ETH-02 jeep, A-ETH-06 and A-ETH-10 cocktails. On 9 March she does A-ETH-03, A-ETH-05 and A-ETH-07. On 10 March she does A-ETH-08 spa, A-ETH-06 and A-ETH-10. On 11 March she does A-ETH-06. Her activity cost is 3010 - 1320 = 1690, not just one lunch. The claim that activities are not repeated for the same person is also contradicted, since A-ETH-06 and A-ETH-10 appear several times for her. The activities are not 'used up earlier', because the spa on 10 March comes after the cruise and the jeep tour.",
+    "summary": "[Alternative 1: ETH, gives up abroad_only] 1 problem(s). false_reason: tradeoffs[8] says \"He is free and within his cap: he spends 1,110 of 3,180.\". Ran's activities in the plan are 5 lunches at A-ETH-06 (5x140=700), A-ETH-01 (45), A-ETH-03 (95), A-ETH-10 (110) and A-ETH-07 (90). That totals 1,040, not 1,110. This matches the room_swaps data, where Ran's cost is 2600 with a 1560 single (2600-1560=1040). He has 3,180 of his 4,500 left after lodging and transport, so he is within his cap. The stated 1,110 is wrong.",
     "round": 2,
     "vetoes": [
       {
         "rule": "false_reason",
-        "item_id": "yael",
-        "traveler_id": "yael",
-        "reason": "tradeoffs[13] says \"Yael has no activity apart from the shared lunch on the last day, 11 March. / The jeep tour, snorkeling, cruise and spa are already used earlier in the trip, and an activity is not repeated for the same person.\". The plan puts Yael in many activities. On 7 March she does A-ETH-01 snorkeling, A-ETH-06 and A-ETH-04 cruise. On 8 March she does A-ETH-02 jeep, A-ETH-06 and A-ETH-10 cocktails. On 9 March she does A-ETH-03, A-ETH-05 and A-ETH-07. On 10 March she does A-ETH-08 spa, A-ETH-06 and A-ETH-10. On 11 March she does A-ETH-06. Her activity cost is 3010 - 1320 = 1690, not just one lunch. The claim that activities are not repeated for the same person is also contradicted, since A-ETH-06 and A-ETH-10 appear several times for her. The activities are not 'used up earlier', because the spa on 10 March comes after the cruise and the jeep tour.",
+        "item_id": "ran",
+        "traveler_id": "ran",
+        "reason": "tradeoffs[8] says \"He is free and within his cap: he spends 1,110 of 3,180.\". Ran's activities in the plan are 5 lunches at A-ETH-06 (5x140=700), A-ETH-01 (45), A-ETH-03 (95), A-ETH-10 (110) and A-ETH-07 (90). That totals 1,040, not 1,110. This matches the room_swaps data, where Ran's cost is 2600 with a 1560 single (2600-1560=1040). He has 3,180 of his 4,500 left after lodging and transport, so he is within his cap. The stated 1,110 is wrong.",
         "return_to": "itinerary"
       }
     ]
@@ -157,7 +157,7 @@
     "agent": "itinerary",
     "to": "travel_agent",
     "action": "revise",
-    "summary": "[Alternative 1: ETH, gives up abroad_only] 2027-03-07: A-ETH-01, A-ETH-06, A-ETH-04; 2027-03-08: A-ETH-02, A-ETH-06, A-ETH-10; 2027-03-09: A-ETH-03, A-ETH-05, A-ETH-06, A-ETH-07; 2027-03-10: A-ETH-08, A-ETH-06, A-ETH-10; 2027-03-11: A-ETH-06. Total cost: 16615 ILS.",
+    "summary": "[Alternative 1: ETH, gives up abroad_only] 2027-03-07: A-ETH-01, A-ETH-06, A-ETH-07; 2027-03-08: A-ETH-08, A-ETH-03, A-ETH-06, A-ETH-10; 2027-03-09: A-ETH-02, A-ETH-06, A-ETH-07; 2027-03-10: A-ETH-06, A-ETH-04, A-ETH-07; 2027-03-11: A-ETH-06. Total cost: 14690 ILS.",
     "round": 3
   },
   {
@@ -181,7 +181,7 @@
     "agent": "travel_agent",
     "to": "noa",
     "action": "approve",
-    "summary": "[Alternative 1: ETH, gives up abroad_only] The plan is ready. Total cost: 16615 ILS.",
+    "summary": "[Alternative 1: ETH, gives up abroad_only] The plan is ready. Total cost: 14690 ILS.",
     "round": 3
   },
   {
@@ -212,65 +212,65 @@
     "step": 24,
     "agent": "control",
     "to": "travel_agent",
-    "action": "approve",
-    "summary": "[Alternative 2: ATH, gives up passport] The logistics proposal meets the rules, and its reasons are true.",
-    "round": 1
+    "action": "veto",
+    "summary": "[Alternative 2: ATH, gives up passport] 1 problem(s). missing_reason: not mentioned in tradeoffs: the same hotels with another division of the rooms cost the group 160 ILS less, within all the limits: H-ATH-3 double: noa, itai; H-ATH-2 single: dana; H-ATH-3 double: ran, yael. Change in cost of each traveler, in ILS: noa -520, dana +560, itai -200. Noa has to be told the division, how much the group saves, and who pays more",
+    "round": 1,
+    "vetoes": [
+      {
+        "rule": "missing_reason",
+        "item_id": null,
+        "traveler_id": "noa",
+        "reason": "not mentioned in tradeoffs: the same hotels with another division of the rooms cost the group 160 ILS less, within all the limits: H-ATH-3 double: noa, itai; H-ATH-2 single: dana; H-ATH-3 double: ran, yael. Change in cost of each traveler, in ILS: noa -520, dana +560, itai -200. Noa has to be told the division, how much the group saves, and who pays more",
+        "return_to": "logistics"
+      }
+    ]
   },
   {
     "step": 25,
     "agent": "travel_agent",
-    "to": "itinerary",
-    "action": "propose",
-    "summary": "[Alternative 2: ATH, gives up passport] Passes the approved logistics to Itinerary, with 5385 ILS for activities.",
-    "round": 1
+    "to": "logistics",
+    "action": "revise",
+    "summary": "[Alternative 2: ATH, gives up passport] Returns the proposal to Logistics with 1 veto reason(s).",
+    "round": 2
   },
   {
     "step": 26,
-    "agent": "itinerary",
+    "agent": "logistics",
     "to": "travel_agent",
-    "action": "propose",
-    "summary": "[Alternative 2: ATH, gives up passport] 2027-03-07: A-ATH-04, A-ATH-06, A-ATH-08; 2027-03-08: A-ATH-01, A-ATH-09, A-ATH-08; 2027-03-09: A-ATH-02, A-ATH-03, A-ATH-10; 2027-03-10: A-ATH-05, A-ATH-08; 2027-03-11: A-ATH-07. Total cost: 16900 ILS.",
-    "round": 1
+    "action": "revise",
+    "summary": "[Alternative 2: ATH, gives up passport] ATH, T-ATH-F1 and T-ATH-R2. H-ATH-2: double (noa + dana); H-ATH-3: single (itai), double (ran + yael). Cost so far: 11615 ILS.",
+    "round": 2
   },
   {
     "step": 27,
     "agent": "travel_agent",
     "to": "control",
     "action": "propose",
-    "summary": "[Alternative 2: ATH, gives up passport] Passes the full plan to Control for checking.",
-    "round": 1
+    "summary": "[Alternative 2: ATH, gives up passport] Passes the logistics proposal to Control for checking.",
+    "round": 2
   },
   {
     "step": 28,
     "agent": "control",
     "to": "travel_agent",
-    "action": "veto",
-    "summary": "[Alternative 2: ATH, gives up passport] 1 problem(s). false_reason: tradeoffs[8] says \"Only 100 of the 5385 activity budget is left, and the hammam costs 140, so nothing more could be added for her on 2027-03-10.\". The hammam does cost 140, which is more than the 100 left. But the plan spends 5285 of 5385, so 100 remains. The Gazi bars (A-ATH-08) cost 100 per person, have 0 steps, and run 20:30-23:30 on 2027-03-10. Dana could join them for exactly 100, which stays within the 5385 activity budget and the 17000 group budget. Cheaper options also exist: the Acropolis Museum costs 85 and the cable car costs 60, both open that day with steps within her limit of 10. So something could be added for her on 2027-03-10.",
-    "round": 1,
-    "vetoes": [
-      {
-        "rule": "false_reason",
-        "item_id": "A-ATH-08",
-        "traveler_id": "dana",
-        "reason": "tradeoffs[8] says \"Only 100 of the 5385 activity budget is left, and the hammam costs 140, so nothing more could be added for her on 2027-03-10.\". The hammam does cost 140, which is more than the 100 left. But the plan spends 5285 of 5385, so 100 remains. The Gazi bars (A-ATH-08) cost 100 per person, have 0 steps, and run 20:30-23:30 on 2027-03-10. Dana could join them for exactly 100, which stays within the 5385 activity budget and the 17000 group budget. Cheaper options also exist: the Acropolis Museum costs 85 and the cable car costs 60, both open that day with steps within her limit of 10. So something could be added for her on 2027-03-10.",
-        "return_to": "itinerary"
-      }
-    ]
+    "action": "approve",
+    "summary": "[Alternative 2: ATH, gives up passport] The logistics proposal meets the rules, and its reasons are true.",
+    "round": 2
   },
   {
     "step": 29,
     "agent": "travel_agent",
     "to": "itinerary",
-    "action": "revise",
-    "summary": "[Alternative 2: ATH, gives up passport] Returns the days to Itinerary with 1 veto reason(s).",
+    "action": "propose",
+    "summary": "[Alternative 2: ATH, gives up passport] Passes the approved logistics to Itinerary, with 5385 ILS for activities.",
     "round": 2
   },
   {
     "step": 30,
     "agent": "itinerary",
     "to": "travel_agent",
-    "action": "revise",
-    "summary": "[Alternative 2: ATH, gives up passport] 2027-03-07: A-ATH-04, A-ATH-06, A-ATH-08; 2027-03-08: A-ATH-01, A-ATH-09, A-ATH-08; 2027-03-09: A-ATH-02, A-ATH-03, A-ATH-10; 2027-03-10: A-ATH-05, A-ATH-08; 2027-03-11: A-ATH-07. Total cost: 17000 ILS.",
+    "action": "propose",
+    "summary": "[Alternative 2: ATH, gives up passport] 2027-03-07: A-ATH-04, A-ATH-06, A-ATH-08; 2027-03-08: A-ATH-09, A-ATH-01; 2027-03-09: A-ATH-02, A-ATH-10; 2027-03-10: A-ATH-09, A-ATH-07, A-ATH-08; 2027-03-11: A-ATH-03, A-ATH-07. Total cost: 16350 ILS.",
     "round": 2
   },
   {
@@ -286,14 +286,14 @@
     "agent": "control",
     "to": "travel_agent",
     "action": "veto",
-    "summary": "[Alternative 2: ATH, gives up passport] 1 problem(s). false_reason: tradeoffs[11] says \"Ran joins the same activities as Yael and Itai, except the Dana-only hammam.\". Itai is not in the plan's A-ATH-07 (Souvlaki grill) on 2027-03-11, because the grill lists him in cannot_join. Ran and Yael are both in that lunch. So Ran's activities differ from Itai's by the grill as well as the hammam. Ran's activities cost 1235 (320+250+285+270+110), while Itai's cost 1125.",
+    "summary": "[Alternative 2: ATH, gives up passport] 1 problem(s). false_reason: tradeoffs[8] says \"Ran was not chosen because his personal budget is capped (2425 for activities).\". The cap was not the cause. Ran's activities cost 905 of his 2425 left, so he has 1520 free. The bars (A-ATH-08) cost only 100 per person, which fits easily. Ran joining the bars would stay within all the limits, so the cap does not explain why he was not chosen.",
     "round": 2,
     "vetoes": [
       {
         "rule": "false_reason",
-        "item_id": "A-ATH-07",
-        "traveler_id": "ran",
-        "reason": "tradeoffs[11] says \"Ran joins the same activities as Yael and Itai, except the Dana-only hammam.\". Itai is not in the plan's A-ATH-07 (Souvlaki grill) on 2027-03-11, because the grill lists him in cannot_join. Ran and Yael are both in that lunch. So Ran's activities differ from Itai's by the grill as well as the hammam. Ran's activities cost 1235 (320+250+285+270+110), while Itai's cost 1125.",
+        "item_id": "A-ATH-08",
+        "traveler_id": "yael",
+        "reason": "tradeoffs[8] says \"Ran was not chosen because his personal budget is capped (2425 for activities).\". The cap was not the cause. Ran's activities cost 905 of his 2425 left, so he has 1520 free. The bars (A-ATH-08) cost only 100 per person, which fits easily. Ran joining the bars would stay within all the limits, so the cap does not explain why he was not chosen.",
         "return_to": "itinerary"
       }
     ]
@@ -311,7 +311,7 @@
     "agent": "itinerary",
     "to": "travel_agent",
     "action": "revise",
-    "summary": "[Alternative 2: ATH, gives up passport] 2027-03-07: A-ATH-04, A-ATH-06, A-ATH-08; 2027-03-08: A-ATH-01, A-ATH-09, A-ATH-08; 2027-03-09: A-ATH-02, A-ATH-03, A-ATH-10; 2027-03-10: A-ATH-05, A-ATH-08; 2027-03-11: A-ATH-07. Total cost: 17000 ILS.",
+    "summary": "[Alternative 2: ATH, gives up passport] 2027-03-07: A-ATH-04, A-ATH-06, A-ATH-08; 2027-03-08: A-ATH-09, A-ATH-01; 2027-03-09: A-ATH-02, A-ATH-10; 2027-03-10: A-ATH-09, A-ATH-07, A-ATH-08; 2027-03-11: A-ATH-03, A-ATH-07. Total cost: 16350 ILS.",
     "round": 3
   },
   {
@@ -335,7 +335,7 @@
     "agent": "travel_agent",
     "to": "noa",
     "action": "approve",
-    "summary": "[Alternative 2: ATH, gives up passport] The plan is ready. Total cost: 17000 ILS.",
+    "summary": "[Alternative 2: ATH, gives up passport] The plan is ready. Total cost: 16350 ILS.",
     "round": 3
   },
   {
@@ -424,7 +424,7 @@
     "agent": "itinerary",
     "to": "travel_agent",
     "action": "propose",
-    "summary": "[Alternative 3: LON, gives up budget] 2027-03-07: A-LON-05; 2027-03-08: A-LON-02, A-LON-08; 2027-03-09: A-LON-01, A-LON-07; 2027-03-10: A-LON-10, A-LON-09; 2027-03-11: A-LON-04. Total cost: 24200 ILS.",
+    "summary": "[Alternative 3: LON, gives up budget] 2027-03-07: A-LON-05, A-LON-08; 2027-03-08: A-LON-02, A-LON-01, A-LON-10; 2027-03-09: A-LON-01, A-LON-04, A-LON-08; 2027-03-10: A-LON-09; 2027-03-11: A-LON-10. Total cost: 24180 ILS.",
     "round": 2
   },
   {
@@ -448,7 +448,7 @@
     "agent": "travel_agent",
     "to": "noa",
     "action": "approve",
-    "summary": "[Alternative 3: LON, gives up budget] The plan is ready. Total cost: 24200 ILS.",
+    "summary": "[Alternative 3: LON, gives up budget] The plan is ready. Total cost: 24180 ILS.",
     "round": 2
   },
   {
@@ -456,7 +456,7 @@
     "agent": "travel_agent",
     "to": "noa",
     "action": "escalate",
-    "summary": "No plan meets all the limits: management wants a trip abroad, for all 5 travelers, within 17,000 ILS. Which option do you prefer? (1) Eilat, total cost 16,615 ILS: it is within the budget and everyone can go, but it is in Israel, so management's rule to travel abroad is not met. (2) Athens, total cost 17,000 ILS: it is within the budget and everyone can go, but Yael must renew her passport before the trip, because it expires on 2027-05-20 and must be valid until at least 2027-06-11. (3) London, total cost 24,200 ILS: it is abroad and everyone can go with a valid passport, but it is 7,200 ILS over the group budget, and you would have to find that extra money. Also possible, but without a full plan here: Athens without Yael (gives up everyone coming), from 9140 ILS before activities. Reason: It leaves Yael at home, but management requires everyone to come, and the other Athens option already keeps the whole group if she renews her passport. There is also London without one of the travelers, whoever it is (gives up everyone coming), from 16660 ILS before activities. That leaves at most 340 ILS of the group budget for all the activities and meals. We did not plan it, because everyone has to come, and we do not suggest who would stay home.",
+    "summary": "No plan meets all the limits: management wants a trip abroad, for the whole group, within 17,000 ILS. Which option do you prefer? (1) Eilat, total 14,690 ILS: within budget and everyone can come, but it is in Israel, so it does not meet management's abroad-only rule. (2) Athens, total 16,350 ILS: within budget and everyone can come, but Yael must renew her passport before the trip, because it now expires on 2027-05-20 and must be valid until at least 2027-06-11. (3) London, total 24,180 ILS: abroad, with a valid passport for everyone, but it is 7,180 ILS above the group budget, so you would need to find that extra money. Also possible, but without a full plan here: Athens without Yael (gives up everyone coming), from 9140 ILS before activities. Reason: It leaves Yael at home although everyone has to come, and option 1 keeps the whole group in Athens if she renews her passport. There is also London without one of the travelers, whoever it is (gives up everyone coming), from 16660 ILS before activities. That leaves at most 340 ILS of the group budget for all the activities and meals. We did not plan it, because everyone has to come, and we do not suggest who would stay home.",
     "round": 1
   }
 ]

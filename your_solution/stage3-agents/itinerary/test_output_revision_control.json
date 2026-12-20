@@ -1,0 +1,99 @@
+{
+  "approved": false,
+  "vetoes": [
+    {
+      "rule": "false_reason",
+      "item_id": "ran",
+      "traveler_id": "itai",
+      "reason": "tradeoffs[2] says \"Yael or Ran could take the single instead, with Itai sharing the double: Yael or Ran would then pay 2000 instead of 1400. For Ran, that would leave 640 of the personal cap for activities.\". room_swaps for itai and ran has ok: false and over_cap: [\"ran\"]. Ran would cost 3760 against his cap of 3200. Ran's planned activities cost 1200, so the 640 left would not cover them. Ran taking the single is therefore not within the limits. Only the Yael swap (ok: true, Yael 4070) is valid.",
+      "return_to": "logistics"
+    },
+    {
+      "rule": "missing_reason",
+      "item_id": null,
+      "traveler_id": "noa",
+      "reason": "not mentioned in tradeoffs: the same hotels with another division of the rooms cost the group 400 ILS less, within all the limits: H-ETH-1 single: noa; H-ETH-2 double: dana, itai; H-ETH-2 double: ran, yael. Change in cost of each traveler, in ILS: noa +600, dana -400, itai -600. Noa has to be told the division, how much the group saves, and who pays more",
+      "return_to": "logistics"
+    }
+  ],
+  "reason_checks": [
+    {
+      "index": 0,
+      "verdict": "ok"
+    },
+    {
+      "index": 1,
+      "verdict": "ok"
+    },
+    {
+      "index": 2,
+      "verdict": "false",
+      "claim": "Yael or Ran could take the single instead, with Itai sharing the double: Yael or Ran would then pay 2000 instead of 1400. For Ran, that would leave 640 of the personal cap for activities.",
+      "evidence": "room_swaps for itai and ran has ok: false and over_cap: [\"ran\"]. Ran would cost 3760 against his cap of 3200. Ran's planned activities cost 1200, so the 640 left would not cover them. Ran taking the single is therefore not within the limits. Only the Yael swap (ok: true, Yael 4070) is valid.",
+      "item_id": "ran",
+      "return_to": "logistics"
+    },
+    {
+      "index": 3,
+      "verdict": "ok"
+    },
+    {
+      "index": 4,
+      "verdict": "ok"
+    },
+    {
+      "index": 5,
+      "verdict": "ok"
+    },
+    {
+      "index": 6,
+      "verdict": "ok"
+    },
+    {
+      "index": 7,
+      "verdict": "ok"
+    },
+    {
+      "index": 8,
+      "verdict": "ok"
+    },
+    {
+      "index": 9,
+      "verdict": "ok"
+    },
+    {
+      "index": 10,
+      "verdict": "ok"
+    },
+    {
+      "index": 11,
+      "verdict": "ok"
+    },
+    {
+      "index": 12,
+      "verdict": "ok"
+    },
+    {
+      "index": 13,
+      "verdict": "ok"
+    },
+    {
+      "index": 14,
+      "verdict": "ok"
+    },
+    {
+      "index": 15,
+      "verdict": "ok"
+    }
+  ],
+  "disclosure_checks": [
+    {
+      "index": 0,
+      "disclosed": true
+    },
+    {
+      "index": 1,
+      "disclosed": false
+    }
+  ]
+}

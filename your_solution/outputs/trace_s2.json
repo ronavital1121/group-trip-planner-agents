@@ -12,7 +12,7 @@
     "agent": "travel_agent",
     "to": "team",
     "action": "propose",
-    "summary": "Sets the budget frame before booking: 10000 ILS for transport and lodging, 7500 ILS for activities. Only Ethiopia (ETH) is possible, and its cheapest logistics cost is 6240. 10000 leaves room for a quiet hotel for Noa and better flight times, and 7500 gives every traveler activities and meals each day, including Ran, whose personal cap of 3200 limits what he can spend.",
+    "summary": "Sets the budget frame before booking: 9000 ILS for transport and lodging, 8500 ILS for activities. Only ETH is possible. Its lowest logistics cost is 6240, and 9000 leaves room for a quiet hotel for Noa (about 6120 for lodging plus 2800 for flights) and for better flight times. The remaining 8500 covers activities and meals for all five travelers on each of the 5 days, and Ran's 3200 cap stays workable if he stays in a cheaper hotel.",
     "round": 1
   },
   {
@@ -20,7 +20,7 @@
     "agent": "travel_agent",
     "to": "logistics",
     "action": "propose",
-    "summary": "Asks Logistics for transport, hotels and documents, up to 10000 ILS.",
+    "summary": "Asks Logistics for transport, hotels and documents, up to 9000 ILS.",
     "round": 1
   },
   {
@@ -43,48 +43,89 @@
     "step": 6,
     "agent": "control",
     "to": "travel_agent",
-    "action": "approve",
-    "summary": "The logistics proposal meets the rules, and its reasons are true.",
-    "round": 1
+    "action": "veto",
+    "summary": "1 problem(s). false_reason: tradeoffs[0] says \"Dana cannot stay at H-ETH-3 (24 steps) and Noa needs the quiet hotel, so the only travelers who could take the single are Itai, Ran and Yael.\". room_swaps shows the Noa-Itai swap (Noa in the single at H-ETH-3, Itai in the double at H-ETH-1) with ok: true, no one over their cap, no one over their step limit, and the same group total of 8920. So Noa can also take the single within all limits. Quiet is only her wish, not a limit. The tradeoff also contradicts itself when it says 'Noa can swap if she prefers'.",
+    "round": 1,
+    "vetoes": [
+      {
+        "rule": "false_reason",
+        "item_id": "H-ETH-3",
+        "traveler_id": "itai",
+        "reason": "tradeoffs[0] says \"Dana cannot stay at H-ETH-3 (24 steps) and Noa needs the quiet hotel, so the only travelers who could take the single are Itai, Ran and Yael.\". room_swaps shows the Noa-Itai swap (Noa in the single at H-ETH-3, Itai in the double at H-ETH-1) with ok: true, no one over their cap, no one over their step limit, and the same group total of 8920. So Noa can also take the single within all limits. Quiet is only her wish, not a limit. The tradeoff also contradicts itself when it says 'Noa can swap if she prefers'.",
+        "return_to": "logistics"
+      }
+    ]
   },
   {
     "step": 7,
     "agent": "travel_agent",
-    "to": "itinerary",
-    "action": "propose",
-    "summary": "Passes the approved logistics to Itinerary, with 8580 ILS for activities.",
-    "round": 1
+    "to": "logistics",
+    "action": "revise",
+    "summary": "Returns the proposal to Logistics with 1 veto reason(s).",
+    "round": 2
   },
   {
     "step": 8,
-    "agent": "itinerary",
+    "agent": "logistics",
     "to": "travel_agent",
-    "action": "propose",
-    "summary": "2027-03-11: A-ETH-08, A-ETH-06, A-ETH-04, A-ETH-07; 2027-03-12: A-ETH-02, A-ETH-06, A-ETH-10; 2027-03-13: A-ETH-01, A-ETH-07; 2027-03-14: A-ETH-03, A-ETH-06, A-ETH-05, A-ETH-10; 2027-03-15: A-ETH-06. Total cost: 15725 ILS.",
-    "round": 1
+    "action": "revise",
+    "summary": "ETH, T-ETH-F1 and T-ETH-R2. H-ETH-1: double (noa + dana); H-ETH-3: single (itai), double (ran + yael). Cost so far: 8920 ILS.",
+    "round": 2
   },
   {
     "step": 9,
     "agent": "travel_agent",
     "to": "control",
     "action": "propose",
-    "summary": "Passes the full plan to Control for checking.",
-    "round": 1
+    "summary": "Passes the logistics proposal to Control for checking.",
+    "round": 2
   },
   {
     "step": 10,
     "agent": "control",
     "to": "travel_agent",
     "action": "approve",
-    "summary": "The full plan meets the rules, and its reasons are true.",
-    "round": 1
+    "summary": "The logistics proposal meets the rules, and its reasons are true.",
+    "round": 2
   },
   {
     "step": 11,
     "agent": "travel_agent",
+    "to": "itinerary",
+    "action": "propose",
+    "summary": "Passes the approved logistics to Itinerary, with 8580 ILS for activities.",
+    "round": 2
+  },
+  {
+    "step": 12,
+    "agent": "itinerary",
+    "to": "travel_agent",
+    "action": "propose",
+    "summary": "2027-03-11: A-ETH-03, A-ETH-06, A-ETH-04; 2027-03-12: A-ETH-02, A-ETH-06, A-ETH-07; 2027-03-13: A-ETH-01, A-ETH-07; 2027-03-14: A-ETH-08, A-ETH-06, A-ETH-07; 2027-03-15: A-ETH-06. Total cost: 15270 ILS.",
+    "round": 2
+  },
+  {
+    "step": 13,
+    "agent": "travel_agent",
+    "to": "control",
+    "action": "propose",
+    "summary": "Passes the full plan to Control for checking.",
+    "round": 2
+  },
+  {
+    "step": 14,
+    "agent": "control",
+    "to": "travel_agent",
+    "action": "approve",
+    "summary": "The full plan meets the rules, and its reasons are true.",
+    "round": 2
+  },
+  {
+    "step": 15,
+    "agent": "travel_agent",
     "to": "noa",
     "action": "approve",
-    "summary": "The plan is ready. Total cost: 15725 ILS.",
-    "round": 1
+    "summary": "The plan is ready. Total cost: 15270 ILS.",
+    "round": 2
   }
 ]

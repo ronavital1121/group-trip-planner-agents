@@ -1,8 +1,8 @@
 {
   "scenario_id": "s2",
   "budget_frame": {
-    "logistics_max": 11200,
-    "activities_max": 6300
+    "logistics_max": 8920,
+    "activities_max": 8580
   },
   "logistics": {
     "destination": "ETH",
@@ -53,21 +53,21 @@
         ]
       },
       {
-        "hotel_id": "H-ETH-2",
+        "hotel_id": "H-ETH-3",
         "check_in": "2027-03-11",
         "check_out": "2027-03-15",
         "rooms": [
+          {
+            "room_type": "single",
+            "traveler_ids": [
+              "itai"
+            ]
+          },
           {
             "room_type": "double",
             "traveler_ids": [
               "ran",
               "yael"
-            ]
-          },
-          {
-            "room_type": "single",
-            "traveler_ids": [
-              "itai"
             ]
           }
         ]
@@ -76,53 +76,39 @@
     "documents": [],
     "tradeoffs": [
       {
-        "traveler_id": "noa",
-        "issue": "Noa wants quiet and Itai wants nightlife, and the two call for different hotels.",
-        "decision": "The group is split: Noa and Dana share a double in the quiet beach resort H-ETH-1, while Itai, Ran and Yael stay in H-ETH-2 in the entertainment center.",
-        "reason": "Noa gives up having the whole group under one roof. Her share at H-ETH-1 is 1800 ILS, 400 ILS more than a shared double at H-ETH-2. Another choice is a single for Noa at H-ETH-1 for 2400 ILS, with Dana and Yael sharing a double at H-ETH-2, Itai and Ran sharing another, and nobody else in a single.",
-        "author": "logistics"
-      },
-      {
-        "traveler_id": "dana",
-        "issue": "Dana cannot climb more than 10 steps, and she is placed in the quieter, more expensive hotel with Noa.",
-        "decision": "Dana shares a double at H-ETH-1, which has no steps. The hostel H-ETH-3, with 24 steps and no elevator, is ruled out for her.",
-        "reason": "Dana pays 1800 ILS for the room, 400 ILS more than a shared double at H-ETH-2, which has 4 steps and is also suitable for her, but is noisy in the evenings.",
-        "author": "logistics"
-      },
-      {
         "traveler_id": "itai",
-        "issue": "Itai wants nightlife, and with five travelers in these rooms one person sleeps alone.",
-        "decision": "Itai has the single room at H-ETH-2, opposite the bars.",
-        "reason": "It costs Itai 2000 ILS, 600 ILS more than sharing a double there, and lets him come back late without waking a roommate. Yael could take the single instead, with Itai sharing with Ran. Ran could also take it, leaving him 640 ILS of his cap for activities. Noa or Dana could take it too by moving to H-ETH-2, with Itai or Yael moving to H-ETH-1 to share with the one who stays there; for Noa that means giving up the quiet hotel.",
+        "issue": "Itai sleeps in a single room at H-ETH-3. It costs 1000, against 760 per person in a shared double there, so 240 more. H-ETH-3 is stairs-only (24 steps), and it is not the hotel in the nightlife area.",
+        "decision": "Itai takes the single room. Noa and Dana share a double at the quiet H-ETH-1, and Ran and Yael share a double at H-ETH-3.",
+        "reason": "With five travelers one person has to be in a single room. Dana cannot use H-ETH-3 because of its steps, and Noa needs the quiet hotel. Ran or Yael could take the single instead, but Ran would have 1640 left of his cap instead of 1880. The cheapest split that keeps Noa in a quiet hotel and nobody alone costs 6120, and this plan costs the same.",
         "author": "logistics"
       },
       {
-        "traveler_id": "ran",
-        "issue": "Ran has a personal cap of 3200 ILS.",
-        "decision": "Ran shares a double at H-ETH-2 with Yael. His flights and room cost 1960 ILS, leaving 1240 ILS for activities.",
-        "reason": "A shared double at H-ETH-3 would save Ran 640 ILS, but it is a 2-star hostel with 24 steps, no elevator and no quiet. Dana could not stay there, so the group would be split further or Ran would share with someone other than Dana.",
-        "author": "logistics"
-      },
-      {
-        "traveler_id": "ran",
-        "issue": "The flights cost more than the bus, which matters most for Ran's cap.",
-        "decision": "Everyone flies out on T-ETH-F1 and back on T-ETH-R2 instead of taking the bus both ways (T-ETH-B1 and T-ETH-B2).",
-        "reason": "Flying costs 560 ILS per person against 240 ILS by bus: 320 ILS more each, or 1600 ILS more for the group. In return, activities can start at 08:55 instead of 13:30 on the first day and run until 16:00 instead of 08:00 on the last day, about 12 and a half more usable hours.",
+        "traveler_id": "noa",
+        "issue": "Transport: T-ETH-F1 out and T-ETH-R2 back cost 560 per person, 2800 for everyone. The cheaper option is bus out and bus back (T-ETH-B1 + T-ETH-B2) at 240 per person, 1200 for everyone.",
+        "decision": "The group flies out on T-ETH-F1 and back on T-ETH-R2.",
+        "reason": "The flights give activities from 08:55 on the first day and until 16:00 on the last day. The buses give activities from 13:30 and only until 08:00, so the group would lose most of the first and last days. The buses would save 1600 in total. The budget covers both, so this is a preference, and Noa can choose the buses if saving money matters more than time.",
         "author": "logistics"
       },
       {
         "traveler_id": "yael",
-        "issue": "Yael's passport expires on 2027-05-20, and Athens was ruled out because of it.",
-        "decision": "The trip is to ETH, which needs no passport.",
-        "reason": "Athens requires a passport valid until 2027-06-15. London was also impossible: its lowest cost is 21305 ILS against a group budget of 17500 ILS, and at least 4165 ILS for Ran against his cap of 3200 ILS. ETH was the only one of the three destinations that is possible.",
+        "issue": "ATH (Athens) is not a possible destination.",
+        "decision": "ATH is not part of this plan.",
+        "reason": "Yael's passport expires on 2027-05-20, and ATH requires it to be valid until 2027-06-15.",
+        "author": "logistics"
+      },
+      {
+        "traveler_id": "ran",
+        "issue": "LON (London) is not a possible destination.",
+        "decision": "LON is not part of this plan.",
+        "reason": "The lowest possible cost is 21305, above the group budget of 17500. Ran's lowest cost there is 4165, above his personal cap of 3200.",
         "author": "logistics"
       }
     ],
     "cost": {
-      "total": 11200,
+      "total": 8920,
       "by_category": {
         "transport": 2800,
-        "lodging": 8400,
+        "lodging": 6120,
         "activities": 0,
         "documents": 0,
         "local_transport": 0
@@ -130,9 +116,9 @@
       "per_traveler": {
         "noa": 2360,
         "dana": 2360,
-        "itai": 2560,
-        "ran": 1960,
-        "yael": 1960
+        "itai": 1560,
+        "ran": 1320,
+        "yael": 1320
       }
     }
   }

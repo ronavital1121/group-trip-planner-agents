@@ -17,18 +17,6 @@
     {
       "index": 3,
       "verdict": "ok"
-    },
-    {
-      "index": 4,
-      "verdict": "ok"
-    },
-    {
-      "index": 5,
-      "verdict": "ok"
-    },
-    {
-      "index": 6,
-      "verdict": "ok"
     }
   ],
   "disclosure_checks": [
