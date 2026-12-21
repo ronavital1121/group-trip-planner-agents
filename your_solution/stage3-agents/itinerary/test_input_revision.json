@@ -77,51 +77,37 @@
     "tradeoffs": [
       {
         "traveler_id": "itai",
-        "issue": "Itai sleeps in a single room in the 2-star hostel (H-ETH-3).",
-        "decision": "Itai has the single room, and Ran and Yael share a double. Lodging for everyone costs 6120.",
-        "reason": "The single costs Itai 1000 instead of 760 when sharing, so 240 more. Yael could take it at the same group price. Ran could too, but he would pay 1000 instead of 760 and have only 380 left for activities after meals. Dana cannot, because the hostel has too many steps for her. Itai is not alone in the hotel, since Ran and Yael are there too. Both choices cost the same, so it is a preference, and Noa can choose the other way.",
-        "author": "logistics"
-      },
-      {
-        "traveler_id": "noa",
-        "issue": "A cheaper division exists, but it is worse for Noa.",
-        "decision": "Noa is in the quiet 4-star hotel (H-ETH-1) with Dana, for 6120 in total.",
-        "reason": "The cheapest division of the same two hotels costs 5440, which is 680 less. It puts Noa in the hostel with Itai and Dana alone in the quiet hotel, so Noa loses the quiet and Dana is the only one of the group in her hotel. The cheapest option at all costs 5040 and also gives up Noa's quiet. I preferred quiet for Noa and company for Dana.",
-        "author": "logistics"
-      },
-      {
-        "traveler_id": "dana",
-        "issue": "Dana can only stay in the two hotels with few steps, and the 4-star hotel for all five costs too much.",
-        "decision": "Dana shares a double with Noa in the quiet 4-star hotel. Itai, Ran and Yael are in the 2-star hostel.",
-        "reason": "The hostel has 24 steps and is too many for Dana, who can manage 10. Putting all five in the 4-star hotel would cost 9600 for lodging, which is 3480 more than this plan, and with transport it does not fit the trip's limit. The simpler hostel is for Itai, Ran and Yael, and they pay 760 each when sharing.",
-        "author": "logistics"
-      },
-      {
-        "traveler_id": "itai",
-        "issue": "Itai wants nightlife, and the hotel in the nightlife area is noisy and not quiet for Noa.",
-        "decision": "I did not use the 3-star hotel (H-ETH-2) in the entertainment area. Nightlife is left to the activities.",
-        "reason": "Using it with Noa in the quiet hotel makes lodging 6720 if Noa is alone, or 8400 if nobody is alone. The first leaves Noa the only one of the group in her hotel. The second costs 2280 more and exceeds the limit with transport. The hostel is 4 steps away from nothing special for Itai, so he gives up a short walk home at night.",
+        "issue": "Itai has a single room in H-ETH-3, which costs him 1000 ILS instead of 760 ILS for a shared bed there.",
+        "decision": "Itai takes the single room for 240 ILS more.",
+        "reason": "This keeps Noa in the quiet hotel with nobody alone in a hotel. Ran or Yael could take the single instead, and so could Noa, although H-ETH-3 goes against her wish for quiet; Dana cannot because of the steps.",
         "author": "logistics"
       },
       {
         "traveler_id": "ran",
-        "issue": "Choosing the flight return (T-ETH-R2) over cheaper bus options.",
-        "decision": "Outbound flight T-ETH-F1 and return flight T-ETH-R2, 560 per person, 2800 for all five.",
-        "reason": "The bus both ways (T-ETH-B1 + T-ETH-B2) costs 1200, which is 1600 less, but the first day starts at 13:30 instead of 08:55 and the last day ends at 08:00 instead of 16:00. The flight out with the bus back costs 2000, which is 800 less, and also ends the last day at 08:00. The return flight T-ETH-R1 costs the same as R2 but ends the last day at 09:00. For Ran the flights cost 560 against 240 by bus, and he still has 620 for activities after meals and lodging. It is a preference for usable hours, and Noa can choose the cheaper bus.",
-        "author": "logistics"
-      },
-      {
-        "traveler_id": "yael",
-        "issue": "Athens is not possible.",
-        "decision": "I did not plan Athens.",
-        "reason": "Yael's passport expires on 2027-05-20, and Athens needs it valid until 2027-06-15.",
+        "issue": "Itai, Ran and Yael sleep in H-ETH-3, a 2-star hostel with stairs only, while Noa and Dana are in the 4-star H-ETH-1.",
+        "decision": "The group is split between H-ETH-1 and H-ETH-3.",
+        "reason": "Moving the three to the 3-star H-ETH-2, which is by the bars, adds 2280 ILS for rooms: 1000 ILS more for Itai and 640 ILS more each for Ran and Yael. With these flights Ran could not cover the room and his meals within his limit; with the bus out (T-ETH-B1) it fits, but he would have only 1400 ILS left before meals and activities.",
         "author": "logistics"
       },
       {
         "traveler_id": "noa",
-        "issue": "London is not possible.",
-        "decision": "I did not plan London.",
-        "reason": "The lowest cost there is 21305, above the group budget of 17500. Ran's lowest cost is 4165, above his cap of 3200.",
+        "issue": "Flights both ways or a bus on the way out.",
+        "decision": "Fly out on T-ETH-F1 and back on T-ETH-R2, 560 ILS per person.",
+        "reason": "Taking the bus out (T-ETH-B1) saves 160 ILS per person, 800 ILS for the group, but the first day would start at 13:30 instead of 08:55. The budget covers the flights, so this is a preference and Noa can choose the bus.",
+        "author": "logistics"
+      },
+      {
+        "traveler_id": "yael",
+        "issue": "ATH is not possible.",
+        "decision": "The trip is to ETH.",
+        "reason": "Yael's passport expires on 2027-05-20, and for ATH it must be valid until 2027-06-15.",
+        "author": "logistics"
+      },
+      {
+        "traveler_id": "ran",
+        "issue": "LON is not possible.",
+        "decision": "The trip is to ETH.",
+        "reason": "LON costs at least 21305 ILS before activities, above the group budget of 17500 ILS. Ran's lowest cost there is 4165 ILS, above his limit of 3200 ILS.",
         "author": "logistics"
       }
     ],
@@ -149,21 +135,19 @@
         "date": "2027-03-11",
         "items": [
           {
-            "activity_id": "A-ETH-06",
-            "start": "12:00",
-            "end": "13:30",
+            "activity_id": "A-ETH-03",
+            "start": "10:00",
+            "end": "12:00",
             "traveler_ids": [
-              "noa",
-              "dana",
               "itai",
               "ran",
               "yael"
             ]
           },
           {
-            "activity_id": "A-ETH-04",
-            "start": "17:00",
-            "end": "19:00",
+            "activity_id": "A-ETH-06",
+            "start": "19:00",
+            "end": "20:30",
             "traveler_ids": [
               "noa",
               "dana",
@@ -178,14 +162,12 @@
         "date": "2027-03-12",
         "items": [
           {
-            "activity_id": "A-ETH-08",
-            "start": "10:00",
-            "end": "12:00",
+            "activity_id": "A-ETH-05",
+            "start": "12:30",
+            "end": "14:00",
             "traveler_ids": [
               "noa",
               "dana",
-              "itai",
-              "ran",
               "yael"
             ]
           },
@@ -194,20 +176,20 @@
             "start": "12:30",
             "end": "14:00",
             "traveler_ids": [
+              "itai",
+              "ran"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-04",
+            "start": "17:00",
+            "end": "19:00",
+            "traveler_ids": [
               "noa",
               "dana",
               "itai",
               "ran",
               "yael"
-            ]
-          },
-          {
-            "activity_id": "A-ETH-07",
-            "start": "20:30",
-            "end": "23:30",
-            "traveler_ids": [
-              "itai",
-              "dana"
             ]
           }
         ]
@@ -254,19 +236,9 @@
         "date": "2027-03-14",
         "items": [
           {
-            "activity_id": "A-ETH-03",
-            "start": "09:30",
-            "end": "11:30",
-            "traveler_ids": [
-              "itai",
-              "ran",
-              "yael"
-            ]
-          },
-          {
             "activity_id": "A-ETH-06",
-            "start": "12:30",
-            "end": "14:00",
+            "start": "18:30",
+            "end": "20:00",
             "traveler_ids": [
               "noa",
               "dana",
@@ -276,15 +248,12 @@
             ]
           },
           {
-            "activity_id": "A-ETH-06",
-            "start": "19:00",
-            "end": "20:30",
+            "activity_id": "A-ETH-07",
+            "start": "20:30",
+            "end": "23:30",
             "traveler_ids": [
-              "noa",
-              "dana",
               "itai",
-              "ran",
-              "yael"
+              "dana"
             ]
           }
         ]
@@ -297,51 +266,86 @@
     "tradeoffs": [
       {
         "traveler_id": "noa",
-        "issue": "Noa's wish for quiet conflicts with Itai's wish for nightlife, and the jeep tour (nature but loud) is left out.",
-        "decision": "Noa skips both bar evenings (Friday and Saturday) and the observatory. Itai goes out on those evenings without her. Nobody does the jeep tour.",
-        "reason": "The bars and the observatory are not quiet. The jeep tour would cost 220 per person, and only 10 is left of the 2280 for non-meal costs, so adding it for anyone would exceed the limit.",
+        "issue": "On Thursday 11 March Noa has no activity besides meals.",
+        "decision": "Noa skips the underwater observatory, which Itai, Ran and Yael visit.",
+        "reason": "It is not a quiet activity, and Noa asked for quiet. A second snorkeling visit costs 45 ILS, but only 10 ILS of the 2280 ILS for activities besides meals is left.",
         "author": "itinerary"
       },
       {
         "traveler_id": "dana",
-        "issue": "Dana is in the bar evening on Friday, and she did not ask for nightlife.",
-        "decision": "Dana goes with Itai so that he is not alone.",
-        "reason": "Dana did not ask for nightlife. Noa should check with her. The cost is 90 for Dana.",
+        "issue": "On Thursday 11 March Dana has no activity besides meals.",
+        "decision": "Dana skips the underwater observatory.",
+        "reason": "It has 40 steps and Dana's limit is 10. A second snorkeling visit costs 45 ILS, and only 10 ILS is left for activities besides meals.",
         "author": "itinerary"
       },
       {
-        "traveler_id": "yael",
-        "issue": "Yael is in the bar evening on Saturday, and she did not ask for nightlife.",
-        "decision": "Yael goes with Itai so that he is not alone. A different companion goes each evening.",
-        "reason": "Yael did not ask for nightlife. Noa should check with her. The cost is 90 for Yael.",
-        "author": "itinerary"
-      },
-      {
-        "traveler_id": "itai",
-        "issue": "Itai has nightlife on only two evenings.",
-        "decision": "Itai goes to the bar and club on Friday and Saturday. He skips the other evenings.",
-        "reason": "Non-meal costs are 2270 of the 2280 limit, so a third evening at 180 for two people does not fit.",
+        "traveler_id": "noa",
+        "issue": "On Sunday 14 March Noa has no activity besides meals.",
+        "decision": "Sunday has a shared dinner and no daytime activity.",
+        "reason": "Moving the cruise, snorkeling or spa to Sunday would only empty another day. A second snorkeling visit costs 45 ILS, and only 10 ILS is left.",
         "author": "itinerary"
       },
       {
         "traveler_id": "ran",
-        "issue": "Ran cannot do the jeep tour, and he does not go out at night.",
-        "decision": "Ran does the cruise, spa, snorkeling and observatory. His non-meal cost is 420 of 620.",
-        "reason": "The jeep tour at 220 would bring him to 640, above his 620 limit. A bar evening would also be possible for him, but Dana and Yael are the companions so that the evenings are shared.",
+        "issue": "On Sunday 14 March Ran has no activity besides meals.",
+        "decision": "Sunday has a shared dinner and no daytime activity for Ran.",
+        "reason": "Moving one of Ran's activities to Sunday would only empty another day. A second snorkeling visit costs 45 ILS, and only 10 ILS is left for the group.",
+        "author": "itinerary"
+      },
+      {
+        "traveler_id": "yael",
+        "issue": "On Sunday 14 March Yael has no activity besides meals.",
+        "decision": "Sunday has a shared dinner and no daytime activity for Yael.",
+        "reason": "Moving one of Yael's activities to Sunday would only empty another day. A second snorkeling visit costs 45 ILS, and only 10 ILS is left for the group.",
         "author": "itinerary"
       },
       {
         "traveler_id": "noa",
-        "issue": "On Saturday no restaurant is open.",
-        "decision": "Lunch and dinner on Saturday are not planned, and Noa has to arrange them.",
-        "reason": "All the restaurants are closed that day. Only the snorkeling and the bars are open.",
+        "issue": "No restaurant is open on Saturday 13 March.",
+        "decision": "Saturday's lunch and dinner need to be arranged for everyone.",
+        "reason": "The fish, vegetarian and meat restaurants are all closed that day.",
+        "author": "itinerary"
+      },
+      {
+        "traveler_id": "itai",
+        "issue": "The group splits for Friday lunch on 12 March.",
+        "decision": "Itai and Ran eat at the vegetarian restaurant; Noa, Dana and Yael eat at the fish restaurant.",
+        "reason": "The fish restaurant has no vegetarian option for Itai, and this gives the others some variety. It costs 40 ILS more for each of the three who eat fish.",
         "author": "itinerary"
       },
       {
         "traveler_id": "noa",
-        "issue": "On Friday there is no shared dinner.",
-        "decision": "Friday has only a shared lunch.",
-        "reason": "The vegetarian restaurant, the only one Itai can eat in, closes at 15:00 that day.",
+        "issue": "Itai's wish for nightlife conflicts with Noa's wish for quiet.",
+        "decision": "Noa skips the club on Saturday and Sunday evenings.",
+        "reason": "The club is not quiet.",
+        "author": "itinerary"
+      },
+      {
+        "traveler_id": "itai",
+        "issue": "Itai gets nightlife on two evenings only.",
+        "decision": "Itai goes to the club on Saturday with Yael and on Sunday with Dana.",
+        "reason": "Another evening with a companion costs 180 ILS, and only 10 ILS is left for activities besides meals.",
+        "author": "itinerary"
+      },
+      {
+        "traveler_id": "yael",
+        "issue": "Yael is at the club on Saturday evening, although Yael did not ask for nightlife.",
+        "decision": "Yael joins as Itai's company, for 90 ILS. Noa can check this with Yael.",
+        "reason": "This way Itai does not go out alone.",
+        "author": "itinerary"
+      },
+      {
+        "traveler_id": "dana",
+        "issue": "Dana is at the club on Sunday evening, although Dana did not ask for nightlife.",
+        "decision": "Dana joins as Itai's company, for 90 ILS. Noa can check this with Dana.",
+        "reason": "This way Itai does not go out alone, and the club has no steps.",
+        "author": "itinerary"
+      },
+      {
+        "traveler_id": "noa",
+        "issue": "Noa gets one nature activity, and the jeep tour in the mountains is left out.",
+        "decision": "Noa goes snorkeling once, on Saturday 13 March.",
+        "reason": "The jeep tour is not quiet, and at 220 ILS per person it does not fit in the money together with the other activities. A second snorkeling visit costs 45 ILS, and 10 ILS is left.",
         "author": "itinerary"
       }
     ]
@@ -355,11 +359,67 @@
       "return_to": "itinerary"
     },
     {
+      "rule": "false_reason",
+      "item_id": "A-ETH-01",
+      "traveler_id": "noa",
+      "reason": "tradeoffs[5] says \"only 10 ILS of the 2280 ILS for activities besides meals is left\". The activities besides meals in the plan cost 1470 ILS (A-ETH-03 285, A-ETH-04 600, A-ETH-01 225, A-ETH-07 360), so 810 ILS of 2280 is left. The group has 4890 ILS left, and 1390 ILS after the estimate for the unplanned meals. A second snorkeling visit at 45 ILS fits.",
+      "return_to": "itinerary"
+    },
+    {
+      "rule": "false_reason",
+      "item_id": "A-ETH-01",
+      "traveler_id": "dana",
+      "reason": "tradeoffs[6] says \"only 10 ILS is left for activities besides meals\". The activities besides meals cost 1470 of 2280 ILS, leaving 810 ILS. After the estimate for the unplanned meals, 1390 ILS of the group budget is left. A second snorkeling visit at 45 ILS fits.",
+      "return_to": "itinerary"
+    },
+    {
+      "rule": "false_reason",
+      "item_id": "A-ETH-08",
+      "traveler_id": "noa",
+      "reason": "tradeoffs[7] says \"Moving the cruise, snorkeling or spa to Sunday would only empty another day. A second snorkeling visit costs 45 ILS, and only 10 ILS is left.\". The spa (A-ETH-08) is not in the plan, so putting it on Sunday would empty no other day. It is quiet, open 10:00-18:00 on 2027-03-14 and costs 160 ILS. The money claim is also false: 810 ILS of the 2280 ILS for activities besides meals is left, and 1390 ILS of the group budget after the estimate for the unplanned meals.",
+      "return_to": "itinerary"
+    },
+    {
+      "rule": "false_reason",
+      "item_id": "A-ETH-01",
+      "traveler_id": "ran",
+      "reason": "tradeoffs[8] says \"only 10 ILS is left for the group\". After the estimate for the unplanned meals, the group has 1390 ILS left and Ran has 1200 ILS left within his cap. 810 ILS of the 2280 ILS for activities besides meals is left. A second snorkeling visit at 45 ILS fits.",
+      "return_to": "itinerary"
+    },
+    {
+      "rule": "false_reason",
+      "item_id": "A-ETH-01",
+      "traveler_id": "yael",
+      "reason": "tradeoffs[9] says \"only 10 ILS is left for the group\". After the estimate for the unplanned meals, the group has 1390 ILS left. 810 ILS of the 2280 ILS for activities besides meals is left. A second snorkeling visit at 45 ILS fits.",
+      "return_to": "itinerary"
+    },
+    {
+      "rule": "false_reason",
+      "item_id": "A-ETH-07",
+      "traveler_id": "itai",
+      "reason": "tradeoffs[13] says \"only 10 ILS is left for activities besides meals\". The activities besides meals cost 1470 of 2280 ILS, leaving 810 ILS, and 1390 ILS of the group budget is left after the estimate for the unplanned meals. Another club evening for two at 180 ILS fits.",
+      "return_to": "itinerary"
+    },
+    {
+      "rule": "false_reason",
+      "item_id": "A-ETH-02",
+      "traveler_id": "noa",
+      "reason": "tradeoffs[16] says \"at 220 ILS per person it does not fit in the money together with the other activities. A second snorkeling visit costs 45 ILS, and 10 ILS is left.\". 810 ILS of the 2280 ILS for activities besides meals is left, and 1390 ILS of the group budget after the estimate for the unplanned meals. A jeep tour for Noa at 220 ILS fits, and so does a second snorkeling visit at 45 ILS.",
+      "return_to": "itinerary"
+    },
+    {
       "rule": "missing_reason",
       "item_id": null,
       "traveler_id": null,
       "reason": "not mentioned in tradeoffs: no activity on 2027-03-15 for everyone",
       "return_to": "itinerary"
+    },
+    {
+      "rule": "meal_money",
+      "item_id": null,
+      "traveler_id": null,
+      "return_to": "itinerary",
+      "reason": "3390 ILS of the group budget is left, but the lunches and dinners that are not planned cost about 3500 ILS for the group. Spend at least 110 ILS less"
     }
   ]
 }

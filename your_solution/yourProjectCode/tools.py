@@ -362,6 +362,7 @@ def meal_money(scn, plan, relaxes=()):
     lowest = destination_check(scn, ids, relaxes)[dest]["lowest_cost_without_activities"]
     caps = {t["id"]: t["personal_budget_ils"] for t in scn["travelers"] if t["id"] in ids and t["personal_budget_ils"] is not None}
     return {"planned": {i: planned[i] for i in ids}, "missing": missing, "estimate": estimate, "estimate_for_everyone": sum(estimate.values()),
+            "every_lunch_and_dinner_of_the_trip": sum(everything.values()),
             "left_of_group_budget": scn["group_budget_ils"] - cost["total"],
             "left_of_personal_cap": {i: cap - cost["per_traveler"][i] for i, cap in caps.items()},
             "keep": "budget" not in relaxes and lowest + sum(everything.values()) + MIN_ACTIVITIES_PP * len(ids) <= scn["group_budget_ils"]
@@ -1026,6 +1027,16 @@ def must_disclose(scn, plan, stage="full", relaxes=()):
         if nights and i not in [t["id"] for t in scn["travelers"] if "חיי לילה" in t["wishes"]]:
             out.append({"traveler_id": i, "return_to": ITINERARY,
                         "what": f"{i} did not ask for nightlife and is in it on {', '.join(nights)}. Noa has to be told that {i} did not ask for it, so that she can check with {i}"})
+    visits = {}
+    for day in plan.get("days", []):
+        for it in day.get("items", []):
+            if WORLD.acts.get(it.get("activity_id"), {}).get("category") not in ("food", "nightlife"):
+                for i in it.get("traveler_ids", []):
+                    visits.setdefault((i, it.get("activity_id")), []).append(day.get("date"))
+    for (i, activity), when in visits.items():
+        if len(when) > 1:
+            out.append({"traveler_id": i, "return_to": ITINERARY,
+                        "what": f"{i} does {activity} more than once, on {', '.join(when)}. Noa has to be told that it is a second visit"})
     for date in map(str, trip_dates(scn)):
         idle = [i for i in ids if date not in [d for d, _ in joined.get(i, [])]]
         if idle:
@@ -1055,6 +1066,14 @@ def activity_table(scn, dest):
     return table
 
 
+def cost_before_days(scn, plan):
+    """What Logistics spends. Its reasons are checked again after the days are added, and must be compared with this."""
+    cost = cost_calculator(scn, dict(plan, days=[]))
+    return {"total": cost["total"], "per_traveler": cost["per_traveler"], "left_of_group_budget": scn["group_budget_ils"] - cost["total"],
+            "left_of_personal_cap": {t["id"]: t["personal_budget_ils"] - cost["per_traveler"][t["id"]] for t in scn["travelers"]
+                                     if t["id"] in cost["per_traveler"] and t["personal_budget_ils"] is not None}}
+
+
 def reason_facts(scn, plan, stage="full", relaxes=()):
     """Calculated facts, so that the model compares claims with numbers instead of doing the math."""
     dest = plan["destination"]
@@ -1063,6 +1082,7 @@ def reason_facts(scn, plan, stage="full", relaxes=()):
         "comparison": destination_comparison(scn, plan.get("traveler_ids"), relaxes),
         "cost": cost_calculator(scn, plan),
         "budget": budget_status(scn, plan),
+        "cost_before_meals_and_activities": cost_before_days(scn, plan),
         "transport_options": transport_options(scn, plan),
         "room_swaps": room_swaps(scn, plan, relaxes),
         "cheaper_rooms": cheaper_rooms(scn, plan, relaxes),
@@ -1072,6 +1092,9 @@ def reason_facts(scn, plan, stage="full", relaxes=()):
         "upgrades": upgrades(scn, plan, relaxes) if stage == "full" else None,
         "meals": meal_money(scn, dict(plan, days=[]) if stage == "logistics" else plan, relaxes),
         "must_disclose": must_disclose(scn, plan, stage, relaxes),
+        "who_does_what": {i: [f"{day['date']} {it['start']} {it['activity_id']} {WORLD.acts[it['activity_id']]['name']}"
+                              for day in plan.get("days", []) for it in day["items"] if i in it["traveler_ids"]]
+                          for i in plan.get("traveler_ids") or [t["id"] for t in scn["travelers"]]},
         "transport": [t for t in WORLD.transport.values() if t["city"] == dest],
         "hotels": [h for h in WORLD.hotels.values() if h["city"] == dest],
         "activities": activity_table(scn, dest),

@@ -1,14 +1,6 @@
 {
-  "approved": false,
-  "vetoes": [
-    {
-      "rule": "false_reason",
-      "item_id": "H-ETH-3",
-      "traveler_id": "dana",
-      "reason": "tradeoffs[2] says \"The simpler hostel is for Itai, Ran and Yael, and they pay 760 each when sharing.\". Only Ran and Yael share a double in H-ETH-3 and pay 760 each. In this plan Itai has the single room there, which costs 250 x 4 = 1000 (lodging 1000, total cost 1560). So Itai does not pay 760.",
-      "return_to": "logistics"
-    }
-  ],
+  "approved": true,
+  "vetoes": [],
   "reason_checks": [
     {
       "index": 0,
@@ -20,11 +12,7 @@
     },
     {
       "index": 2,
-      "verdict": "false",
-      "claim": "The simpler hostel is for Itai, Ran and Yael, and they pay 760 each when sharing.",
-      "evidence": "Only Ran and Yael share a double in H-ETH-3 and pay 760 each. In this plan Itai has the single room there, which costs 250 x 4 = 1000 (lodging 1000, total cost 1560). So Itai does not pay 760.",
-      "item_id": "H-ETH-3",
-      "return_to": "logistics"
+      "verdict": "ok"
     },
     {
       "index": 3,
@@ -32,14 +20,6 @@
     },
     {
       "index": 4,
-      "verdict": "ok"
-    },
-    {
-      "index": 5,
-      "verdict": "ok"
-    },
-    {
-      "index": 6,
       "verdict": "ok"
     }
   ],

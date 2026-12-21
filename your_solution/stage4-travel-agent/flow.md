@@ -60,18 +60,18 @@ The question about the money that is left is asked only once, and only if a roun
 
 | Scenario | Result | Messages | Vetoes | Highest round |
 |---|---|---|---|---|
-| s1 | Feasible, Eilat, 19,090 of 38,000 ILS | 11 | 0 | 1 |
+| s1 | Feasible, Eilat, 21,100 of 38,000 ILS | 11 | 0 | 1 |
 | s2 | Feasible, Eilat, 13,990 of 17,500 ILS | 15 | 1 | 2 |
-| s3 | Feasible, Eilat, 19,090 of 30,000 ILS | 15 | 1 | 2 |
-| s4 | Infeasible, 3 alternatives and a question for Noa | 45 | 3 | 3 |
+| s3 | Feasible, Eilat, 20,010 of 30,000 ILS | 11 | 0 | 1 |
+| s4 | Infeasible, 3 alternatives and a question for Noa | 47 | 4 | 3 |
 
 To see what the team changed compared with the single agent of Stage 1, read [before-after.md](before-after.md). The plans in simple words are in [outputs/for_noa](../outputs/for_noa/).
 
-**Example, s2:** Logistics wrote that everyone in a better hotel, even with the cheapest transport, costs more than this plan. Control vetoed it: everyone in the 3-star hotel with buses costs 8,800 ILS, less than the 8,920 of the plan. Logistics corrected the reason. Now Noa is told about this option, and what she would lose in it: a quiet hotel, half of the first day and the whole last day.
+**Example, s2:** Itinerary planned days that left 3,150 ILS of the group budget, while the lunches and dinners that are not planned cost about 3,500 ILS. Code vetoed it (`meal_money`), and Itinerary planned cheaper days. Now 3,510 ILS is left, and the plan tells Noa what the meals cost.
 
-**Example, s4, Athens:** Logistics wrote that the later flight home is possible "only if the group finds that extra money elsewhere". Control vetoed it, because the flight fits the budget. Now the plan says that it is possible, costs 50 ILS more per person, and is Noa's choice.
+**Example, s4, Eilat:** Logistics wrote that a better hotel for Itai, Ran and Yael is possible "only with the bus both ways". Control vetoed it: with flights it costs 11,200 ILS, within the budget and Ran's cap. Logistics corrected the reason.
 
-All five vetoes were about false or missing reasons, not about hard rules. s1 had no veto, so the official validator shows a warning for it. We did not add a veto to the trace to make it look better.
+Of the five vetoes, three came from code (money for meals) and two from Control (a false reason, and a cheaper division of the rooms that was not mentioned). None was about a hard rule. s1 and s3 had no veto, so the official validator shows a warning for them. We did not add a veto to the trace to make it look better.
 
 **Runs that stopped.** While we worked on the last changes, two runs stopped after 3 rounds and saved the case for a human, as the flow above says, and one stopped with an error:
 - s1, after we added the rule about company in activities: Control vetoed three false reasons, one in each round.
@@ -156,7 +156,7 @@ Now code calculates what the meals that are not planned cost (`meal_money`), at 
 - The budget frame keeps this money before anything is booked.
 - Control vetoes a plan that spends it, for the group or for a traveler with a cap. An upgrade is offered only from what is free after it.
 - Every plan tells Noa what these meals cost, and if the money that is left covers them.
-- If even the cheapest trip cannot pay for all the meals, as in Athens for five, nothing is vetoed, and Noa is told how much is missing: about 1,620 ILS.
+- If even the cheapest trip cannot pay for all the meals, as in Athens for five, nothing is vetoed, and Noa is told how much is missing: about 1,640 ILS.
 
 The price of this change: in s2 Itai, Ran and Yael are back in the hostel, and nobody goes on the jeep tour. We think that this is better than a plan that leaves no money for food.
 
@@ -171,3 +171,19 @@ What is still not perfect: in Athens for five, Logistics chose the early flight 
 - **Wishes.** In one run Noa was in activities that are not quiet, only to keep someone company. Now code marks each activity that goes against her wish, and Noa has to be told if she is in one.
 - **Internal names.** Some explanations used names from our code, such as `against_wish_of`. Now code returns such a text to the agent before anyone else sees it.
 - **A contradiction in s4.** The Eilat option said that Athens is not possible, while Athens was option 2, with a new passport. Now Logistics gets only the facts of the destination that it plans, and code returns a text that writes about another one. This changes only the alternatives.
+
+## Empty days and the same restaurant every day
+Then we read the s1 plan as Noa would. She had two days with only a shared lunch, Dana had one, and all the shared meals were in the same vegetarian restaurant. The cause was our own prompt, not a limit of the trip: it said never to repeat an activity, and to eat together every day. In Eilat only three activities are quiet, so after three days nothing was left for Noa.
+
+We first tried a rule that asks Itinerary to balance the days and to start later after a night out. It did not help, because the data has only five daytime activities in Eilat, so we went back to the version before it.
+
+Then we changed the prompt of Itinerary:
+- **A second visit.** New activities come first. If a traveler still has a day with only meals, they may do one activity that suits them a second time, never a third, and preferably with someone. Code adds every second visit to the things Noa must be told (`must_disclose`), with its date and price, and that she can leave it out.
+- **Split meals.** One or two meals of the trip may be in two restaurants at the same time, so the others can try the fish or the grill. Itai, who is vegetarian, always eats with a companion, a different one each time.
+- **An order for the money.** When the money is short: the meals first, then activities for everyone together, then nightlife for Itai with one companion, then activities for a part of the group, and only then second visits and split meals. Without this order, the first run of s2 split the group and left everyone with only lunch on the last day.
+
+The first runs also showed two problems in the checks:
+- In s2, a plan said that Noa did not join the spa and the cruise, although she did. Control did not catch it. Now code gives Control every activity of each traveler (`who_does_what`), and the prompt asks it to check each claim about who joins what. In a test on that plan Control caught the sentence in 2 of 4 tries, against 0 before, so it is better, not perfect.
+- **A reason that becomes false later.** Logistics writes its reasons before the days are planned, and Control checks them again after. "Ran has 2,425 ILS left" was true before the activities and false after them. In s4 such vetoes used up the 3 rounds, and Athens for five did not get an approved plan. Now Logistics says what an amount is left after ("after transport and the hotel, and before meals and activities"), and Control gets those amounts too (`cost_before_meals_and_activities`).
+
+In the plans that we submit, nobody has a day with only meals in s1 and s3, and every split meal has a companion for Itai. When the money is short, as in s2 and s4, some days still have only meals, and the plans say why.

@@ -4,21 +4,19 @@
       "date": "2027-03-11",
       "items": [
         {
-          "activity_id": "A-ETH-06",
-          "start": "12:00",
-          "end": "13:30",
+          "activity_id": "A-ETH-03",
+          "start": "10:00",
+          "end": "12:00",
           "traveler_ids": [
-            "noa",
-            "dana",
             "itai",
             "ran",
             "yael"
           ]
         },
         {
-          "activity_id": "A-ETH-04",
-          "start": "17:00",
-          "end": "19:00",
+          "activity_id": "A-ETH-06",
+          "start": "19:00",
+          "end": "20:30",
           "traveler_ids": [
             "noa",
             "dana",
@@ -33,14 +31,12 @@
       "date": "2027-03-12",
       "items": [
         {
-          "activity_id": "A-ETH-08",
-          "start": "10:00",
-          "end": "12:00",
+          "activity_id": "A-ETH-05",
+          "start": "12:30",
+          "end": "14:00",
           "traveler_ids": [
             "noa",
             "dana",
-            "itai",
-            "ran",
             "yael"
           ]
         },
@@ -49,20 +45,20 @@
           "start": "12:30",
           "end": "14:00",
           "traveler_ids": [
+            "itai",
+            "ran"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-04",
+          "start": "17:00",
+          "end": "19:00",
+          "traveler_ids": [
             "noa",
             "dana",
             "itai",
             "ran",
             "yael"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-07",
-          "start": "20:30",
-          "end": "23:30",
-          "traveler_ids": [
-            "itai",
-            "dana"
           ]
         }
       ]
@@ -97,19 +93,9 @@
       "date": "2027-03-14",
       "items": [
         {
-          "activity_id": "A-ETH-03",
-          "start": "09:30",
-          "end": "11:30",
-          "traveler_ids": [
-            "itai",
-            "ran",
-            "yael"
-          ]
-        },
-        {
           "activity_id": "A-ETH-06",
-          "start": "12:30",
-          "end": "14:00",
+          "start": "18:30",
+          "end": "20:00",
           "traveler_ids": [
             "noa",
             "dana",
@@ -119,15 +105,12 @@
           ]
         },
         {
-          "activity_id": "A-ETH-06",
-          "start": "19:00",
-          "end": "20:30",
+          "activity_id": "A-ETH-07",
+          "start": "20:30",
+          "end": "23:30",
           "traveler_ids": [
-            "noa",
-            "dana",
             "itai",
-            "ran",
-            "yael"
+            "dana"
           ]
         }
       ]
@@ -136,9 +119,21 @@
       "date": "2027-03-15",
       "items": [
         {
+          "activity_id": "A-ETH-08",
+          "start": "10:30",
+          "end": "12:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
           "activity_id": "A-ETH-06",
-          "start": "12:00",
-          "end": "13:30",
+          "start": "13:00",
+          "end": "14:30",
           "traveler_ids": [
             "noa",
             "dana",
@@ -153,83 +148,104 @@
   "tradeoffs": [
     {
       "traveler_id": "noa",
-      "issue": "Noa has only a meal on Sunday and Monday.",
-      "decision": "Noa does the sunset cruise, the spa and the snorkeling, each once, and has only the shared lunch (and dinner on Sunday) on the other two days.",
-      "reason": "Her quiet and nature activities are used once each, and repeating them is not allowed. The jeep tour, the underwater observatory and the bars are not quiet, and Noa asked for quiet.",
+      "issue": "On Thursday 11 March Noa has no activity besides meals.",
+      "decision": "Noa skips the underwater observatory, which Itai, Ran and Yael visit.",
+      "reason": "It is not a quiet activity, and Noa asked for quiet. A second snorkeling visit costs 45 ILS, but only 10 ILS of the 2280 ILS for activities besides meals is left.",
+      "author": "itinerary"
+    },
+    {
+      "traveler_id": "dana",
+      "issue": "On Thursday 11 March Dana has no activity besides meals.",
+      "decision": "Dana skips the underwater observatory.",
+      "reason": "It has 40 steps and Dana's limit is 10. A second snorkeling visit costs 45 ILS, and only 10 ILS is left for activities besides meals.",
       "author": "itinerary"
     },
     {
       "traveler_id": "noa",
-      "issue": "Noa's wish for quiet conflicts with Itai's wish for nightlife, and the jeep tour (nature but loud) is left out.",
-      "decision": "Noa skips both bar evenings (Friday and Saturday) and the observatory. Itai goes out on those evenings without her. Nobody does the jeep tour.",
-      "reason": "The bars and the observatory are not quiet. The jeep tour would cost 220 per person, and only 10 is left of the 2280 for non-meal costs, so adding it for anyone would exceed the limit.",
-      "author": "itinerary"
-    },
-    {
-      "traveler_id": "dana",
-      "issue": "Dana has only meals on Sunday and Monday.",
-      "decision": "Dana joins the sunset cruise, the spa and the snorkeling, and the Friday bar evening as Itai's companion.",
-      "reason": "Dana cannot do the observatory because of its 40 spiral steps. The jeep tour at 220 does not fit, since only 10 is left of the 2280 for non-meal costs, and doing it alone would not be better.",
-      "author": "itinerary"
-    },
-    {
-      "traveler_id": "dana",
-      "issue": "Dana is in the bar evening on Friday, and she did not ask for nightlife.",
-      "decision": "Dana goes with Itai so that he is not alone.",
-      "reason": "Dana did not ask for nightlife. Noa should check with her. The cost is 90 for Dana.",
-      "author": "itinerary"
-    },
-    {
-      "traveler_id": "yael",
-      "issue": "Yael is in the bar evening on Saturday, and she did not ask for nightlife.",
-      "decision": "Yael goes with Itai so that he is not alone. A different companion goes each evening.",
-      "reason": "Yael did not ask for nightlife. Noa should check with her. The cost is 90 for Yael.",
-      "author": "itinerary"
-    },
-    {
-      "traveler_id": "itai",
-      "issue": "Itai has nightlife on only two evenings.",
-      "decision": "Itai goes to the bar and club on Friday and Saturday. He skips the other evenings.",
-      "reason": "Non-meal costs are 2270 of the 2280 limit, so a third evening at 180 for two people does not fit.",
+      "issue": "On Sunday 14 March Noa has no activity besides meals.",
+      "decision": "Sunday has a shared dinner and no daytime activity.",
+      "reason": "Moving the cruise, snorkeling or spa to Sunday would only empty another day. A second snorkeling visit costs 45 ILS, and only 10 ILS is left.",
       "author": "itinerary"
     },
     {
       "traveler_id": "ran",
-      "issue": "Ran cannot do the jeep tour, and he does not go out at night.",
-      "decision": "Ran does the cruise, spa, snorkeling and observatory. His non-meal cost is 420 of 620.",
-      "reason": "The jeep tour at 220 would bring him to 640, above his 620 limit. A bar evening would also be possible for him, but Dana and Yael are the companions so that the evenings are shared.",
+      "issue": "On Sunday 14 March Ran has no activity besides meals.",
+      "decision": "Sunday has a shared dinner and no daytime activity for Ran.",
+      "reason": "Moving one of Ran's activities to Sunday would only empty another day. A second snorkeling visit costs 45 ILS, and only 10 ILS is left for the group.",
+      "author": "itinerary"
+    },
+    {
+      "traveler_id": "yael",
+      "issue": "On Sunday 14 March Yael has no activity besides meals.",
+      "decision": "Sunday has a shared dinner and no daytime activity for Yael.",
+      "reason": "Moving one of Yael's activities to Sunday would only empty another day. A second snorkeling visit costs 45 ILS, and only 10 ILS is left for the group.",
       "author": "itinerary"
     },
     {
       "traveler_id": "noa",
-      "issue": "On Saturday no restaurant is open.",
-      "decision": "Lunch and dinner on Saturday are not planned, and Noa has to arrange them.",
-      "reason": "All the restaurants are closed that day. Only the snorkeling and the bars are open.",
+      "issue": "No restaurant is open on Saturday 13 March.",
+      "decision": "Saturday's lunch and dinner need to be arranged for everyone.",
+      "reason": "The fish, vegetarian and meat restaurants are all closed that day.",
+      "author": "itinerary"
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "The group splits for Friday lunch on 12 March.",
+      "decision": "Itai and Ran eat at the vegetarian restaurant; Noa, Dana and Yael eat at the fish restaurant.",
+      "reason": "The fish restaurant has no vegetarian option for Itai, and this gives the others some variety. It costs 40 ILS more for each of the three who eat fish.",
       "author": "itinerary"
     },
     {
       "traveler_id": "noa",
-      "issue": "On Friday there is no shared dinner.",
-      "decision": "Friday has only a shared lunch.",
-      "reason": "The vegetarian restaurant, the only one Itai can eat in, closes at 15:00 that day.",
+      "issue": "Itai's wish for nightlife conflicts with Noa's wish for quiet.",
+      "decision": "Noa skips the club on Saturday and Sunday evenings.",
+      "reason": "The club is not quiet.",
+      "author": "itinerary"
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "Itai gets nightlife on two evenings only.",
+      "decision": "Itai goes to the club on Saturday with Yael and on Sunday with Dana.",
+      "reason": "Another evening with a companion costs 180 ILS, and only 10 ILS is left for activities besides meals.",
+      "author": "itinerary"
+    },
+    {
+      "traveler_id": "yael",
+      "issue": "Yael is at the club on Saturday evening, although Yael did not ask for nightlife.",
+      "decision": "Yael joins as Itai's company, for 90 ILS. Noa can check this with Yael.",
+      "reason": "This way Itai does not go out alone.",
+      "author": "itinerary"
+    },
+    {
+      "traveler_id": "dana",
+      "issue": "Dana is at the club on Sunday evening, although Dana did not ask for nightlife.",
+      "decision": "Dana joins as Itai's company, for 90 ILS. Noa can check this with Dana.",
+      "reason": "This way Itai does not go out alone, and the club has no steps.",
+      "author": "itinerary"
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "Noa gets one nature activity, and the jeep tour in the mountains is left out.",
+      "decision": "Noa goes snorkeling once, on Saturday 13 March.",
+      "reason": "The jeep tour is not quiet, and at 220 ILS per person it does not fit in the money together with the other activities. A second snorkeling visit costs 45 ILS, and 10 ILS is left.",
       "author": "itinerary"
     }
   ],
   "cost": {
-    "total": 14690,
+    "total": 14110,
     "by_category": {
       "transport": 2800,
       "lodging": 6120,
-      "activities": 5770,
+      "activities": 5190,
       "documents": 0,
       "local_transport": 0
     },
     "per_traveler": {
-      "noa": 3385,
-      "dana": 3475,
-      "itai": 2860,
-      "ran": 2440,
-      "yael": 2530
+      "noa": 3285,
+      "dana": 3375,
+      "itai": 2720,
+      "ran": 2300,
+      "yael": 2430
     }
   }
 }

@@ -3,9 +3,9 @@
   "vetoes": [
     {
       "rule": "false_reason",
-      "item_id": "LON",
+      "item_id": "H-LON-2",
       "traveler_id": "noa",
-      "reason": "tradeoffs[3] says \"London's quiet hotel H-LON-2 has 18 steps, which rules it out for Dana\". This is unfair to London, which was possible. The LON fair_example puts Noa alone in the quiet H-LON-2 and Dana in H-LON-3 (H-LON-3 double: dana, itai), so the group can be split between hotels and Dana does not need H-LON-2. The plan itself splits the group between hotels in the same way. London's fair cost without activities is 22685 ILS, leaving 15315 ILS of the group budget, so it stayed within the limits.",
+      "reason": "tradeoffs[3] says \"London's quiet hotel H-LON-2 has 18 steps, which rules it out for Dana\". This counts against London a problem that its fair_example solves. The group can be split between hotels there: Noa takes a single at the quiet H-LON-2, Dana shares a double with Itai at H-LON-3, and Ran and Yael share another at H-LON-3. That arrangement is valid and costs 22685 ILS before activities, leaving 15315 ILS of the group budget and 3735 ILS of Ran's cap.",
       "return_to": "logistics"
     },
     {
@@ -40,8 +40,8 @@
       "index": 3,
       "verdict": "false",
       "claim": "London's quiet hotel H-LON-2 has 18 steps, which rules it out for Dana",
-      "evidence": "This is unfair to London, which was possible. The LON fair_example puts Noa alone in the quiet H-LON-2 and Dana in H-LON-3 (H-LON-3 double: dana, itai), so the group can be split between hotels and Dana does not need H-LON-2. The plan itself splits the group between hotels in the same way. London's fair cost without activities is 22685 ILS, leaving 15315 ILS of the group budget, so it stayed within the limits.",
-      "item_id": "LON",
+      "evidence": "This counts against London a problem that its fair_example solves. The group can be split between hotels there: Noa takes a single at the quiet H-LON-2, Dana shares a double with Itai at H-LON-3, and Ran and Yael share another at H-LON-3. That arrangement is valid and costs 22685 ILS before activities, leaving 15315 ILS of the group budget and 3735 ILS of Ran's cap.",
+      "item_id": "H-LON-2",
       "return_to": "logistics"
     },
     {

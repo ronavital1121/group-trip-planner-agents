@@ -65,6 +65,14 @@
     {
       "index": 15,
       "verdict": "ok"
+    },
+    {
+      "index": 16,
+      "verdict": "ok"
+    },
+    {
+      "index": 17,
+      "verdict": "ok"
     }
   ],
   "disclosure_checks": [

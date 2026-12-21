@@ -6,7 +6,7 @@
     "אתונה (ATH): הדרכון של יעל תקף עד 2027-05-20, ונדרש תוקף עד 2027-06-11 לפחות",
     "לונדון (LON): העלות הנמוכה ביותר, בלי פעילויות, היא 21305 ש\"ח, והתקציב הקבוצתי הוא 17000 ש\"ח"
   ],
-  "question_for_human": "No plan meets all the limits, so which option do you prefer? (1) Eilat for 14,085 ILS, for the whole group, within budget, but Eilat is in Israel and management wanted a trip abroad. (2) Athens for 15,620 ILS, for the whole group, within budget, but Yael must renew her passport before the trip, because it now expires on 2027-05-20 and must be valid until at least 2027-06-11. (3) Athens for 15,040 ILS, within budget, but Yael does not travel, so only Noa, Dana, Itai and Ran go. Also possible, but without a full plan here: London (gives up the group budget), from 21305 ILS before activities. Reason: London keeps the whole group abroad, but it costs far more than the group budget, so Noa would have to find a lot of extra money. There is also London without one of the travelers, whoever it is (gives up everyone coming), from 16660 ILS before activities. That leaves at most 340 ILS of the group budget for all the activities and meals. We did not plan it, because everyone has to come, and we do not suggest who would stay home.",
+  "question_for_human": "No plan meets all the limits, so which option do you prefer: (1) Eilat for all five travelers, total 14,135 ILS, giving up the management's requirement to travel abroad; (2) Athens for all five travelers, total 16,240 ILS, where Yael has to renew her passport before the trip so that it is valid until at least 2027-06-11; or (3) Athens for four travelers (Noa, Dana, Itai and Ran), total 14,920 ILS, giving up Yael joining, although everyone was required to come? Also possible, but without a full plan here: London (gives up the group budget), from 21305 ILS before activities. Reason: London with the whole group was left out because it costs at least 21,305 ILS even before meals and activities, which is at least 4,305 ILS above the group budget of 17,000 ILS. There is also London without one of the travelers, whoever it is (gives up everyone coming), from 16660 ILS before activities. That leaves at most 340 ILS of the group budget for all the activities and meals. We did not plan it, because everyone has to come, and we do not suggest who would stay home.",
   "alternatives": [
     {
       "relaxes": [
@@ -85,61 +85,6 @@
           "date": "2027-03-07",
           "items": [
             {
-              "activity_id": "A-ETH-01",
-              "start": "09:00",
-              "end": "12:00",
-              "traveler_ids": [
-                "noa",
-                "dana",
-                "itai",
-                "ran",
-                "yael"
-              ]
-            },
-            {
-              "activity_id": "A-ETH-06",
-              "start": "12:30",
-              "end": "14:00",
-              "traveler_ids": [
-                "noa",
-                "dana",
-                "itai",
-                "ran",
-                "yael"
-              ]
-            }
-          ]
-        },
-        {
-          "date": "2027-03-08",
-          "items": [
-            {
-              "activity_id": "A-ETH-06",
-              "start": "12:30",
-              "end": "14:00",
-              "traveler_ids": [
-                "noa",
-                "dana",
-                "itai",
-                "ran",
-                "yael"
-              ]
-            },
-            {
-              "activity_id": "A-ETH-07",
-              "start": "20:30",
-              "end": "23:30",
-              "traveler_ids": [
-                "itai",
-                "ran"
-              ]
-            }
-          ]
-        },
-        {
-          "date": "2027-03-09",
-          "items": [
-            {
               "activity_id": "A-ETH-04",
               "start": "17:00",
               "end": "19:00",
@@ -166,12 +111,12 @@
           ]
         },
         {
-          "date": "2027-03-10",
+          "date": "2027-03-08",
           "items": [
             {
               "activity_id": "A-ETH-06",
-              "start": "12:30",
-              "end": "14:00",
+              "start": "13:00",
+              "end": "14:30",
               "traveler_ids": [
                 "noa",
                 "dana",
@@ -185,7 +130,52 @@
               "start": "20:30",
               "end": "23:30",
               "traveler_ids": [
+                "itai"
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2027-03-09",
+          "items": [
+            {
+              "activity_id": "A-ETH-08",
+              "start": "11:00",
+              "end": "13:00",
+              "traveler_ids": [
+                "noa",
+                "dana",
                 "itai",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "activity_id": "A-ETH-06",
+              "start": "13:30",
+              "end": "15:00",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2027-03-10",
+          "items": [
+            {
+              "activity_id": "A-ETH-06",
+              "start": "13:00",
+              "end": "14:30",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
                 "yael"
               ]
             }
@@ -195,12 +185,14 @@
           "date": "2027-03-11",
           "items": [
             {
-              "activity_id": "A-ETH-08",
-              "start": "10:00",
+              "activity_id": "A-ETH-01",
+              "start": "09:00",
               "end": "12:00",
               "traveler_ids": [
                 "noa",
                 "dana",
+                "itai",
+                "ran",
                 "yael"
               ]
             },
@@ -223,93 +215,87 @@
       "tradeoffs": [
         {
           "traveler_id": "noa",
-          "issue": "This plan only works if the trip does not have to be abroad. Eilat (ETH) is a domestic destination.",
-          "decision": "I planned Eilat on the assumption that management gives up the abroad rule. All the other limits still apply.",
-          "reason": "Noa gives up the abroad requirement. For the plan to work, management must approve a domestic trip. Transport, lodging and documents cost 8920 in total, which leaves 8080 of the group budget for meals and activities."
-        },
-        {
-          "traveler_id": "noa",
-          "issue": "Not everyone can stay in the better hotel. Noa and Dana are in the quiet 4-star hotel, while Itai, Ran and Yael are in the 2-star hostel.",
-          "decision": "Noa and Dana share a double room in H-ETH-1 (quiet, no steps). Itai, Ran and Yael stay in H-ETH-3. Lodging costs 6120 in total.",
-          "reason": "Putting all five in H-ETH-1 costs 9600 for lodging alone, which is over the limit even with the cheapest transport at 1200. H-ETH-3 has too many steps for Dana, so she stays with Noa. Noa's quiet wish is met and nobody is alone in a hotel, since three travelers are in H-ETH-3."
+          "issue": "This trip is not abroad, which was management's condition for approving it.",
+          "decision": "Plan the trip in ETH, which works only if Noa asks management to drop the abroad rule and they agree.",
+          "reason": "Transport and hotels cost 8,920 ILS, leaving 8,080 ILS of the 17,000 before meals (about 6,300 ILS) and activities."
         },
         {
           "traveler_id": "itai",
-          "issue": "With five travelers, one person has a single room. Itai sleeps alone in a single room in H-ETH-3.",
-          "decision": "Itai takes the single room (1000), in a hotel where Ran and Yael are also staying.",
-          "reason": "A single costs Itai 240 more than the 760 he would pay in a double. Ran or Yael could take the single instead at the same total price, with the other sharing with Itai. Ran would still be well under his personal cap. I chose Itai as a preference, and Noa can choose the other way."
+          "issue": "The group is split: Itai, Ran and Yael stay in the 2-star hostel (24 steps, no lift), while Noa and Dana stay in the quiet 4-star resort.",
+          "decision": "Use the resort for Noa's quiet and for Dana, who cannot manage the hostel's steps, and the hostel for the other three, with flights both ways.",
+          "reason": "Moving the three to the 3-star promenade hotel (Itai in a single) costs 11,200 ILS with flights, leaving 5,800 before meals and activities, less than the 6,300 for lunches and dinners. With the bus both ways it costs 9,600 and leaves 7,400, only about 1,100 beyond those meals for activities, with less time; Itai would pay 680 more, Ran and Yael 320 more each, and Noa and Dana 320 less each, and Noa can choose it."
         },
         {
-          "traveler_id": "ran",
-          "issue": "Ran has a personal cap of 4500, and he is in the cheapest hotel.",
-          "decision": "Ran shares a double in H-ETH-3 for 760 and pays 560 for transport, 1320 in total.",
-          "reason": "This leaves Ran 3180 of his cap. That is enough for his meals (1260) and leaves 1920 for activities."
-        },
-        {
-          "traveler_id": "noa",
-          "issue": "Transport choice: outbound flight T-ETH-F1 and return flight T-ETH-R2.",
-          "decision": "I took the two flights at 560 per person (2800 for everyone). Activities are possible from 08:55 on the first day until 16:00 on the last day.",
-          "reason": "The main alternative is flight out and bus back (T-ETH-F1 + T-ETH-B2) at 2000, which saves 800 for the group (160 each). Activities then end at 08:00 on the last day instead of 16:00, so the whole last day is lost. A bus both ways (1200) saves 1600 but starts the first day only at 13:30. The group budget covers the flights, so choosing them is a preference for time, and Noa can choose the cheaper option."
+          "traveler_id": "itai",
+          "issue": "Itai has a single room in the hostel, costing 1,000 ILS instead of 760 for a shared place, 240 more.",
+          "decision": "Give Itai the single so that Ran and Yael share.",
+          "reason": "Ran or Yael could take the single instead. Noa could too, with Itai moving to the resort to share with Dana, but that goes against Noa's wish for quiet."
         },
         {
           "traveler_id": "noa",
-          "issue": "Noa has no activity besides lunch on Monday 8 March and Wednesday 10 March.",
-          "decision": "Noa's activities are the snorkeling on Sunday, the sunset cruise on Tuesday and the spa on Thursday.",
-          "reason": "Activities other than meals may cost 1780 for the group, and the plan uses 1665, so 115 is left. That is not enough for another quiet activity, since the spa costs 160 per person. The jeep trip, the underwater observatory and the bars are not quiet, and Noa asked for quiet."
+          "issue": "The flights cost more than the bus.",
+          "decision": "Fly out early and fly back on the later return, at 560 ILS per person.",
+          "reason": "The bus both ways costs 240 per person (1,600 less for the group), but activities would start at 13:30 instead of 08:55 and end at 08:00 instead of 16:00. Taking the bus only on the way out saves 800 and loses the morning of the first day; this is a preference for more time, and Noa can choose otherwise."
+        },
+        {
+          "traveler_id": "noa",
+          "issue": "On 2027-03-08 Noa, Dana, Ran and Yael have nothing besides a meal.",
+          "decision": "Leave their day free apart from the shared lunch.",
+          "reason": "The cruise, spa and snorkeling are on other days. A second snorkeling visit for two costs 90 ILS, and only 65 ILS is left of the 1,780 ILS for everything except meals."
+        },
+        {
+          "traveler_id": "noa",
+          "issue": "On 2027-03-10 nobody has an activity besides a meal.",
+          "decision": "Plan only a shared lunch that day.",
+          "reason": "The three quiet activities the group can do together are on other days. A second snorkeling visit for two costs 90 ILS, more than the 65 ILS left for everything except meals."
+        },
+        {
+          "traveler_id": "itai",
+          "issue": "Itai gets only one night out, on 2027-03-08 at the bar and club.",
+          "decision": "Plan one evening at 90 ILS.",
+          "reason": "The cruise, spa and snorkeling for everyone cost 1,625 of the 1,780 ILS. After this evening 65 ILS is left, less than the 90 ILS a second one costs."
+        },
+        {
+          "traveler_id": "itai",
+          "issue": "Itai goes to the bar and club alone.",
+          "decision": "No companion on 2027-03-08.",
+          "reason": "Dana, Ran or Yael could join for 90 ILS, but only 65 ILS is left for everything except meals. Noa asked for quiet."
         },
         {
           "traveler_id": "dana",
-          "issue": "Dana has no activity besides lunch on Monday 8 March and Wednesday 10 March.",
-          "decision": "Dana joins the snorkeling, the sunset cruise and the spa.",
-          "reason": "Only 115 is left of the 1780 for non-meal activities, which does not cover another activity at 160 or more per person. The underwater observatory has 40 spiral steps, and Dana cannot climb more than 10."
+          "issue": "There is no split meal, so every planned meal is at the vegetarian restaurant and the fish and meat restaurants are left out.",
+          "decision": "Everyone eats together at the vegetarian restaurant, including lunch on 2027-03-10.",
+          "reason": "A fish lunch for two costs 80 ILS more than the vegetarian one, and a meat lunch 160 ILS more. Only 65 ILS is left beyond the money kept for meals."
         },
         {
           "traveler_id": "noa",
-          "issue": "Itai asked for nightlife and Noa asked for quiet.",
-          "decision": "Itai goes to the Almog bar and club on Monday and Wednesday evenings. Noa does not join, and no bar is planned for her.",
-          "reason": "The bars are not quiet, so Noa skips them. Itai skips the jeep trip and the underwater observatory. The jeep leaves at 08:00 and clashes with Noa's quiet wish, and it costs 220 per person. The observatory (95 per person) is not quiet either, and Dana cannot climb its steps."
+          "issue": "Noa's wish for nature gets one outing, snorkeling on 2027-03-11.",
+          "decision": "No second nature outing, and no jeep tour.",
+          "reason": "The jeep tour is not quiet and costs 220 ILS per person. A second snorkeling visit for Noa with a companion costs 90 ILS, and 65 ILS is left."
         },
         {
           "traveler_id": "ran",
-          "issue": "Ran did not ask for nightlife, but he is Itai's companion at the bar on Monday 8 March.",
-          "decision": "Ran joins Itai so that Itai is not alone at the bar.",
-          "reason": "Ran did not ask for this, so Noa may want to check with him. It costs him 90, and he is far below his personal cap. A different companion is used on Wednesday."
-        },
-        {
-          "traveler_id": "yael",
-          "issue": "Yael did not ask for nightlife, but she is Itai's companion at the bar on Wednesday 10 March.",
-          "decision": "Yael joins Itai so that Itai is not alone at the bar.",
-          "reason": "Yael did not ask for this, so Noa may want to check with her. It costs her 90. She joins the spa on Thursday morning, which leaves her a late night before an early start."
-        },
-        {
-          "traveler_id": "ran",
-          "issue": "Ran has no activity besides meals on Wednesday 10 March and Thursday 11 March.",
-          "decision": "Ran joins the snorkeling, the sunset cruise and one bar night.",
-          "reason": "Only 115 of the 1780 for non-meal activities is left, so another activity does not fit for him. The spa costs 160, and the underwater observatory costs 95 and would leave him alone with Itai or Yael without room for more."
-        },
-        {
-          "traveler_id": "itai",
-          "issue": "Itai has no activity besides lunch on Thursday 11 March. Dinners in the restaurants are limited to the vegetarian restaurant.",
-          "decision": "Itai joins the snorkeling, the sunset cruise and two bar nights. All planned shared meals are at the vegetarian restaurant Hapardes.",
-          "reason": "The fish and meat restaurants do not serve vegetarian food, so Hapardes is the only restaurant everyone can eat in. The spa on Thursday costs 160 per person and only 115 is left. The group's last day also ends at 16:00."
+          "issue": "The mountain jeep tour and the underwater observatory are left out.",
+          "decision": "Skip both.",
+          "reason": "Neither is quiet, as Noa asked. For the others, the jeep costs 880 ILS for four and the observatory 285 ILS for Itai, Ran and Yael (Dana cannot manage its 40 steps), and only 65 ILS is left."
         },
         {
           "traveler_id": "noa",
-          "issue": "2915 ILS of the group budget is not used.",
-          "decision": "The plan costs 14085 ILS out of 17000 ILS.",
+          "issue": "2865 ILS of the group budget is not used.",
+          "decision": "The plan costs 14135 ILS out of 17000 ILS.",
           "reason": "The team does not add spending only to use up the budget. About 2800 ILS of it is needed for the meals that are not planned. Noa can keep the rest or add to the plan."
         },
         {
           "traveler_id": "noa",
           "issue": "The plan does not cost the same for every traveler.",
-          "decision": "Cost of each traveler: noa 3385 ILS, dana 3385 ILS, itai 2605 ILS, yael 2435 ILS, ran 2275 ILS.",
+          "decision": "Cost of each traveler: noa 3385 ILS, dana 3385 ILS, itai 2675 ILS, ran 2345 ILS, yael 2345 ILS.",
           "reason": "This is transport, an equal share of the room, documents, local transport and the activities each one joins. How to share the cost is Noa's decision."
         },
         {
           "traveler_id": "noa",
           "issue": "The total does not include every meal.",
           "decision": "Planned restaurant meals in the whole trip: noa 5, dana 5, itai 5, ran 5, yael 5.",
-          "reason": "Breakfast is included in the hotel. The other lunches and dinners are an extra cost of about 2800 ILS for the group, at the price of the cheapest restaurant that suits each traveler: noa 4 meals, about 560 ILS, dana 4 meals, about 560 ILS, itai 4 meals, about 560 ILS, ran 4 meals, about 560 ILS, yael 4 meals, about 560 ILS. The group budget that is left covers this. ran has 2225 ILS left under the personal limit, which covers these meals."
+          "reason": "Breakfast is included in the hotel. The other lunches and dinners are an extra cost of about 2800 ILS for the group, at the price of the cheapest restaurant that suits each traveler: noa 4 meals, about 560 ILS, dana 4 meals, about 560 ILS, itai 4 meals, about 560 ILS, ran 4 meals, about 560 ILS, yael 4 meals, about 560 ILS. The group budget that is left covers this. ran has 2155 ILS left under the personal limit, which covers these meals."
         },
         {
           "traveler_id": "noa",
@@ -319,11 +305,11 @@
         }
       ],
       "budget": {
-        "total": 14085,
+        "total": 14135,
         "by_category": {
           "transport": 2800,
           "lodging": 6120,
-          "activities": 5165,
+          "activities": 5215,
           "documents": 0,
           "local_transport": 0
         }
@@ -354,7 +340,7 @@
           ]
         },
         {
-          "transport_id": "T-ATH-R1",
+          "transport_id": "T-ATH-R2",
           "date": "2027-03-11",
           "traveler_ids": [
             "noa",
@@ -386,15 +372,15 @@
           "check_out": "2027-03-11",
           "rooms": [
             {
-              "room_type": "double",
+              "room_type": "single",
               "traveler_ids": [
-                "itai",
-                "ran"
+                "itai"
               ]
             },
             {
-              "room_type": "single",
+              "room_type": "double",
               "traveler_ids": [
+                "ran",
                 "yael"
               ]
             }
@@ -407,8 +393,8 @@
           "items": [
             {
               "activity_id": "A-ATH-04",
-              "start": "10:30",
-              "end": "12:30",
+              "start": "16:00",
+              "end": "18:00",
               "traveler_ids": [
                 "noa",
                 "dana",
@@ -419,8 +405,8 @@
             },
             {
               "activity_id": "A-ATH-06",
-              "start": "13:00",
-              "end": "14:30",
+              "start": "19:00",
+              "end": "20:30",
               "traveler_ids": [
                 "noa",
                 "dana",
@@ -435,43 +421,22 @@
           "date": "2027-03-08",
           "items": [
             {
-              "activity_id": "A-ATH-01",
-              "start": "09:00",
-              "end": "12:00",
-              "traveler_ids": [
-                "itai",
-                "ran",
-                "yael"
-              ]
-            },
-            {
-              "activity_id": "A-ATH-09",
-              "start": "10:00",
-              "end": "12:00",
-              "traveler_ids": [
-                "noa",
-                "dana"
-              ]
-            },
-            {
               "activity_id": "A-ATH-06",
-              "start": "18:00",
-              "end": "19:30",
+              "start": "19:00",
+              "end": "20:30",
               "traveler_ids": [
-                "noa",
-                "dana",
                 "itai",
-                "ran",
-                "yael"
+                "noa"
               ]
             },
             {
-              "activity_id": "A-ATH-08",
-              "start": "20:30",
-              "end": "23:30",
+              "activity_id": "A-ATH-07",
+              "start": "19:00",
+              "end": "20:00",
               "traveler_ids": [
-                "itai",
-                "ran"
+                "dana",
+                "ran",
+                "yael"
               ]
             }
           ]
@@ -480,9 +445,19 @@
           "date": "2027-03-09",
           "items": [
             {
-              "activity_id": "A-ATH-02",
-              "start": "11:00",
-              "end": "13:00",
+              "activity_id": "A-ATH-03",
+              "start": "10:00",
+              "end": "12:30",
+              "traveler_ids": [
+                "itai",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "activity_id": "A-ATH-06",
+              "start": "19:00",
+              "end": "20:30",
               "traveler_ids": [
                 "noa",
                 "dana",
@@ -497,23 +472,20 @@
           "date": "2027-03-10",
           "items": [
             {
-              "activity_id": "A-ATH-03",
-              "start": "11:00",
-              "end": "13:30",
+              "activity_id": "A-ATH-06",
+              "start": "18:30",
+              "end": "20:00",
               "traveler_ids": [
                 "itai",
-                "ran",
-                "yael"
+                "dana"
               ]
             },
             {
-              "activity_id": "A-ATH-06",
-              "start": "18:00",
+              "activity_id": "A-ATH-07",
+              "start": "18:30",
               "end": "19:30",
               "traveler_ids": [
                 "noa",
-                "dana",
-                "itai",
                 "ran",
                 "yael"
               ]
@@ -531,150 +503,175 @@
         },
         {
           "date": "2027-03-11",
-          "items": []
+          "items": [
+            {
+              "activity_id": "A-ATH-02",
+              "start": "10:00",
+              "end": "12:00",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "activity_id": "A-ATH-06",
+              "start": "12:30",
+              "end": "14:00",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ]
         }
       ],
       "documents": [],
       "tradeoffs": [
         {
           "traveler_id": "yael",
-          "issue": "Yael's passport expires on 2027-05-20, before the 2027-06-11 date that the passport rule requires for this trip.",
-          "decision": "The plan works only if Yael renews her passport before the trip, and the new one must be valid until at least 2027-06-11.",
-          "reason": "Without the renewal Yael cannot travel under the passport rule, and nobody travels against that rule."
+          "issue": "Yael's passport expires on 2027-05-20, but it has to be valid until 2027-06-11.",
+          "decision": "This plan works only if Yael renews her passport before the trip on 2027-03-07.",
+          "reason": "Without a new passport valid until at least 2027-06-11, Yael cannot travel, and nobody travels against the passport rule."
         },
         {
           "traveler_id": "noa",
-          "issue": "No hotel in Athens is quiet, so Noa's wish for quiet is not met.",
-          "decision": "Noa shares a double room with Dana in the 4-star Metropolis hotel, which has an elevator and is not described as noisy. The Monastiraki hostel by the bars is noisy, so she is not placed there.",
-          "reason": "This is the cheapest division that keeps Noa out of a noisy hotel, at 4240 for lodging. It also keeps Dana, who cannot manage the hostel's steps, with company."
-        },
-        {
-          "traveler_id": "noa",
-          "issue": "A cheaper division of the same two hotels exists, but it puts Noa in the noisy hostel.",
-          "decision": "I did not take it. In it Noa and Yael share a double in the hostel, Dana takes a single in the Metropolis, and Itai and Ran share a double in the hostel.",
-          "reason": "Lodging would be 4080, so the group saves 160. Noa would pay 520 less and Yael 200 less, and Dana would pay 560 more. Noa would sleep in the noisy hostel, and Dana would be the only one of the group in her hotel. I preferred quiet for Noa and company for Dana. This is a preference, and Noa can choose the cheaper division."
-        },
-        {
-          "traveler_id": "yael",
-          "issue": "Yael sleeps in a single room in the Monastiraki hostel, at 800 instead of 600 for a shared double.",
-          "decision": "Yael gets the single room, and Itai and Ran share a double in the same hostel. Nobody is alone in a hotel.",
-          "reason": "One of the three travelers in the hostel has to take the single room, and the total stays at 4240 whoever takes it. Itai or Ran could take it instead, and would pay 200 more while Yael pays 200 less. Ran would stay within his personal cap. I picked Yael because Itai has the higher food costs and Ran has a personal cap. Noa can choose a different person."
-        },
-        {
-          "traveler_id": "itai",
-          "issue": "Itai, Ran and Yael stay in the 2-star hostel and not in the better 4-star hotel.",
-          "decision": "Not everyone is in the 4-star Metropolis. The hostel is by the bars, which also suits Itai's wish for nightlife.",
-          "reason": "Putting all five in the Metropolis is the cheapest way to give everyone the better hotel, at 6160 for lodging. That is 1920 more than this plan. With the flights it would bring transport and lodging above what they may cost together, and it would leave the group 3715 of its budget for food and activities. The cheaper division with two hotels is the one chosen here, with Itai, Ran and Yael in the simpler hostel."
-        },
-        {
-          "traveler_id": "noa",
-          "issue": "The return flight T-ATH-R1 leaves early, so activities on the last day end at 06:30. The other return flight, T-ATH-R2, allows activities until 15:30.",
-          "decision": "Take T-ATH-F1 out on the first day, with activities from 10:15, and T-ATH-R1 back. The price is 1300 per person, 6500 for the group.",
-          "reason": "T-ATH-R2 costs 250 more for the group, 50 per person, and gives most of the last day. With it the total comes to 11615 and leaves the group 5385, against 5635 with R1. R2 is possible, but it leaves 250 less for meals and activities. Choosing R1 is a preference for price, and Noa can choose R2. The later outbound flight T-ATH-F2 costs 50 more per person and loses the morning of the first day."
-        },
-        {
-          "traveler_id": "ran",
-          "issue": "Ran has a personal cap of 4500.",
-          "decision": "Ran shares a double room in the hostel at 600 and does not take the single room.",
-          "reason": "Flights, documents and local transport, and the shared room cost Ran 2025. That leaves 2475 for his meals and activities."
-        },
-        {
-          "traveler_id": "yael",
-          "issue": "The plan works only if Yael renews her passport before the trip.",
-          "decision": "Accepted as given up. The plan assumes a new passport valid until at least 2027-06-11.",
-          "reason": "Her current passport expires on 2027-05-20, before 2027-06-11."
-        },
-        {
-          "traveler_id": "noa",
-          "issue": "Thursday 2027-03-11 has no activities for anyone, and no meal is planned.",
-          "decision": "The last day is left empty, and its meals have to be arranged by the travelers.",
-          "reason": "The return flight leaves early, so everyone must be done by 06:30. Nothing is open that early, including restaurants."
-        },
-        {
-          "traveler_id": "noa",
-          "issue": "Tuesday 2027-03-09 has no shared lunch or dinner planned, so that day's meals have to be arranged.",
-          "decision": "Only the Acropolis Museum is planned that day, and shared meals are on three days only.",
-          "reason": "The budget cannot pay for every meal, so only three shared meals were planned (each 160 per person, 800 for the group). The plan costs 4255 of the 5635 allowed, and the rest is kept for the unplanned meals."
-        },
-        {
-          "traveler_id": "noa",
-          "issue": "Noa has only a shared dinner on Wednesday 2027-03-10, and Dana has the same.",
-          "decision": "Noa and Dana have no daytime activity that day.",
-          "reason": "The three activities that suit them (the cable car, the spa and the museum) are used on the other days. The Acropolis, the walking tour and Sounion are not quiet and Noa asked for quiet. Dana cannot do their steps. They are not repeated."
-        },
-        {
-          "traveler_id": "noa",
-          "issue": "Noa skips the Acropolis, the Plaka and Monastiraki walking tour, Sounion and the Gazi bars.",
-          "decision": "Noa does only the quiet and nature activities.",
-          "reason": "They are not quiet activities, and Noa asked for quiet and nature. Itai, Ran and Yael do the Acropolis and the walking tour."
+          "issue": "None of the Athens hotels is quiet, so Noa's wish for quiet is not fully met.",
+          "decision": "Noa shares a double with Dana in H-ATH-2, which is not described as noisy, unlike the hostel H-ATH-3.",
+          "reason": "This keeps Noa out of the noisy hostel."
         },
         {
           "traveler_id": "dana",
-          "issue": "Dana skips the Acropolis, the walking tour and Sounion.",
-          "decision": "Dana does the cable car, the spa, the museum and the shared meals.",
-          "reason": "These three have too many steps for her limit of 10."
-        },
-        {
-          "traveler_id": "itai",
-          "issue": "Sounion was left out, although it is a popular activity.",
-          "decision": "Nobody goes to Sounion.",
-          "reason": "It costs 170 per person and takes 5 hours. The budget cannot pay for every meal, so paid extras were limited. Noa and Dana could not join it anyway, for quiet and for steps."
-        },
-        {
-          "traveler_id": "ran",
-          "issue": "Ran joined the Gazi bars on Monday 2027-03-08 as Itai's companion. Ran did not ask for nightlife.",
-          "decision": "Ran goes with Itai so that Itai is not alone.",
-          "reason": "Ran did not ask for it, so Noa can check with him. It costs him 100, and he stays within his cap of 2475."
-        },
-        {
-          "traveler_id": "yael",
-          "issue": "Yael joined the Gazi bars on Wednesday 2027-03-10 as Itai's companion. Yael did not ask for nightlife.",
-          "decision": "Yael goes with Itai so that Itai is not alone, and it is a different companion than on Monday.",
-          "reason": "Yael did not ask for it, so Noa can check with her. It costs her 100."
-        },
-        {
-          "traveler_id": "itai",
-          "issue": "Itai has nightlife on only two evenings, Monday and Wednesday.",
-          "decision": "No bar night on the other evenings.",
-          "reason": "The budget cannot pay for every meal, so nightlife was limited to two evenings at 100 per person."
+          "issue": "The same two hotels can be divided more cheaply: Noa and Itai share a double in H-ATH-3, Dana has a single in H-ATH-2, and Ran and Yael share a double in H-ATH-3.",
+          "decision": "Noa and Dana share in H-ATH-2, and Itai has a single in H-ATH-3. Noa can choose the cheaper division instead.",
+          "reason": "The cheaper division saves the group 160 ILS: Noa pays 520 ILS less, Itai 200 ILS less and Dana 560 ILS more, and it would leave 5,545 ILS after transport, hotels and local transport, before meals and activities. It was not preferred because it puts Noa in the noisy hostel and leaves Dana alone in her hotel."
         },
         {
           "traveler_id": "noa",
-          "issue": "1380 ILS of the group budget is not used.",
-          "decision": "The plan costs 15620 ILS out of 17000 ILS.",
-          "reason": "The team does not add spending only to use up the budget. The meals that are not planned cost about 3000 ILS, which is more than this."
+          "issue": "The group is split between a 4-star hotel (H-ATH-2) and a 2-star hostel (H-ATH-3).",
+          "decision": "Noa and Dana sleep in H-ATH-2; Itai, Ran and Yael sleep in the hostel. After transport, hotels and local transport, 5,385 ILS of the group budget is left before meals and activities, while lunches and dinners are estimated at about 5,400 ILS.",
+          "reason": "Putting everyone in H-ATH-2 costs 1,920 ILS more for lodging and would leave 3,465 ILS, well below the meal estimate."
+        },
+        {
+          "traveler_id": "itai",
+          "issue": "Itai has a single room in the noisy hostel and pays 800 ILS, which is 200 ILS more than a 600 ILS share of a double there.",
+          "decision": "Itai takes the single; Noa, Ran or Yael could take it instead, though for Noa it goes against her wish for quiet. The hostel has too many steps for Dana.",
+          "reason": "The hostel is near the bars, which suits Itai's wish for nightlife, and Ran and Yael pay the lower shared price."
+        },
+        {
+          "traveler_id": "noa",
+          "issue": "Choice of return flight.",
+          "decision": "Fly out on T-ATH-F1 and back on T-ATH-R2, so the last day can be used until 15:30.",
+          "reason": "Returning on T-ATH-R1 saves 250 ILS for the group (50 ILS each) but leaves the last day usable only until 06:30. Noa can choose it if the saving matters more."
+        },
+        {
+          "traveler_id": "noa",
+          "issue": "The money does not comfortably cover every lunch and dinner.",
+          "decision": "The planned meals and activities cost 4,625 ILS of 5,385 ILS. This leaves 760 ILS for the 4 other lunches and dinners of each of the 5 travelers, about 38 ILS per meal.",
+          "reason": "Noa can free more money for food by dropping the Acropolis Museum (A-ATH-02, 425 ILS), Lycabettus (A-ATH-04, 300 ILS) or the bar evening (A-ATH-08, 200 ILS)."
+        },
+        {
+          "traveler_id": "noa",
+          "issue": "On 2027-03-08 the whole group has nothing planned besides dinner.",
+          "decision": "No activity and no second visit on this day.",
+          "reason": "The Acropolis Museum is closed on Mondays. The hammam (A-ATH-09) would cost 700 ILS out of the 760 ILS left for other meals, and a second visit would also take food money."
+        },
+        {
+          "traveler_id": "dana",
+          "issue": "On 2027-03-09 Dana and Noa have nothing planned besides dinner.",
+          "decision": "Itai, Ran and Yael take the free walk in Plaka and Monastiraki (A-ATH-03) without them.",
+          "reason": "The walk has 14 steps and Dana's limit is 10, and it is not quiet, which Noa asked for. A second visit to Lycabettus would cost them 120 ILS of food money."
+        },
+        {
+          "traveler_id": "ran",
+          "issue": "On 2027-03-10 Ran, Noa and Dana have nothing planned besides dinner.",
+          "decision": "Only Itai and Yael go out after dinner.",
+          "reason": "One companion is enough for Itai's evening. Another daytime activity would take money needed for meals."
+        },
+        {
+          "traveler_id": "itai",
+          "issue": "On 2027-03-08 dinner is split between two restaurants.",
+          "decision": "Itai and Noa eat at the Plaka taverna (A-ATH-06). Dana, Ran and Yael eat at the souvlaki grill (A-ATH-07).",
+          "reason": "The grill has no suitable food for Itai, who is vegetarian. It adds variety and saves 150 ILS compared with all five at the taverna."
+        },
+        {
+          "traveler_id": "itai",
+          "issue": "On 2027-03-10 dinner is split between two restaurants.",
+          "decision": "Itai and Dana eat at the Plaka taverna. Noa, Ran and Yael eat at the souvlaki grill.",
+          "reason": "The grill has no suitable food for Itai, who is vegetarian. It adds variety and saves another 150 ILS."
+        },
+        {
+          "traveler_id": "itai",
+          "issue": "Itai gets only one evening of nightlife.",
+          "decision": "The bars in Gazi (A-ATH-08) are planned on 2027-03-10 only.",
+          "reason": "Another evening with a companion would cost 200 ILS of the 760 ILS left for other meals."
+        },
+        {
+          "traveler_id": "yael",
+          "issue": "Yael did not ask for nightlife.",
+          "decision": "Yael joins Itai at the bars on 2027-03-10, for 100 ILS. Noa can check with Yael.",
+          "reason": "Yael was added to keep Itai company."
+        },
+        {
+          "traveler_id": "noa",
+          "issue": "Noa's wishes for nature and quiet are only partly met.",
+          "decision": "Lycabettus on 2027-03-07 is the one nature activity, the planned restaurants are not quiet, and Noa skips the bars and the Plaka walk.",
+          "reason": "The temple at Sounion (A-ATH-05) is nature but not quiet. A second visit to Lycabettus would take food money."
+        },
+        {
+          "traveler_id": "ran",
+          "issue": "The Acropolis (A-ATH-01) and Sounion (A-ATH-05) are left out.",
+          "decision": "Neither is planned, also not for part of the group.",
+          "reason": "Dana cannot manage their steps and neither is quiet for Noa. For Itai, Ran and Yael they would cost 450 ILS and 510 ILS of the 760 ILS left for other meals."
+        },
+        {
+          "traveler_id": "dana",
+          "issue": "The hammam and spa (A-ATH-09) and the rooftop dinner (A-ATH-10) are left out.",
+          "decision": "Neither is planned.",
+          "reason": "For all five the hammam costs 700 ILS and the rooftop dinner 1,000 ILS, while only 760 ILS is left for the other meals."
+        },
+        {
+          "traveler_id": "noa",
+          "issue": "760 ILS of the group budget is not used.",
+          "decision": "The plan costs 16240 ILS out of 17000 ILS.",
+          "reason": "The team does not add spending only to use up the budget. The meals that are not planned cost about 2400 ILS, which is more than this."
         },
         {
           "traveler_id": "noa",
           "issue": "The plan does not cost the same for every traveler.",
-          "decision": "Cost of each traveler: noa 3310 ILS, dana 3310 ILS, yael 3100 ILS, itai 3000 ILS, ran 2900 ILS.",
+          "decision": "Cost of each traveler: noa 3490 ILS, dana 3490 ILS, itai 3320 ILS, yael 3020 ILS, ran 2920 ILS.",
           "reason": "This is transport, an equal share of the room, documents, local transport and the activities each one joins. How to share the cost is Noa's decision."
         },
         {
           "traveler_id": "noa",
           "issue": "The total does not include every meal.",
-          "decision": "Planned restaurant meals in the whole trip: noa 3, dana 3, itai 3, ran 3, yael 3.",
-          "reason": "Breakfast is included in the hotel. The other lunches and dinners are an extra cost of about 3000 ILS for the group, at the price of the cheapest restaurant that suits each traveler: noa 5 meals, about 550 ILS, dana 5 meals, about 550 ILS, itai 5 meals, about 800 ILS, ran 5 meals, about 550 ILS, yael 5 meals, about 550 ILS. The group budget that is left is 1380 ILS, so about 1620 ILS is missing. ran has 1600 ILS left under the personal limit, which covers these meals."
+          "decision": "Planned restaurant meals in the whole trip: noa 5, dana 5, itai 5, ran 5, yael 5.",
+          "reason": "Breakfast is included in the hotel. The other lunches and dinners are an extra cost of about 2400 ILS for the group, at the price of the cheapest restaurant that suits each traveler: noa 4 meals, about 440 ILS, dana 4 meals, about 440 ILS, itai 4 meals, about 640 ILS, ran 4 meals, about 440 ILS, yael 4 meals, about 440 ILS. The group budget that is left is 760 ILS, so about 1640 ILS is missing. ran has 1580 ILS left under the personal limit, which covers these meals."
         },
         {
           "traveler_id": "noa",
           "issue": "Nobody was asked who they want to share a room with.",
-          "decision": "In this plan these travelers share: dana with noa, itai with ran.",
-          "reason": "The data does not say who is comfortable sharing with whom, so please ask the travelers before booking. Other ways to share for the same group price, in the same hotels and with Noa's place unchanged: dana with noa, itai with yael (ran pays 200 ILS more, yael pays 200 ILS less); dana with noa, ran with yael (itai pays 200 ILS more, yael pays 200 ILS less)."
+          "decision": "In this plan these travelers share: dana with noa, ran with yael.",
+          "reason": "The data does not say who is comfortable sharing with whom, so please ask the travelers before booking. Other ways to share for the same group price, in the same hotels and with Noa's place unchanged: dana with noa, itai with ran (itai pays 200 ILS less, yael pays 200 ILS more); dana with noa, itai with yael (itai pays 200 ILS less, ran pays 200 ILS more)."
         },
         {
           "traveler_id": "noa",
           "issue": "The price of a new passport is not included.",
           "decision": "The total does not include the passport renewal of yael.",
-          "reason": "The data has no price for it. Only 1380 ILS of the group budget is left, so check the price and decide who pays."
+          "reason": "The data has no price for it. Only 760 ILS of the group budget is left, so check the price and decide who pays."
         }
       ],
       "budget": {
-        "total": 15620,
+        "total": 16240,
         "by_category": {
-          "transport": 6500,
+          "transport": 6750,
           "lodging": 4240,
-          "activities": 4255,
+          "activities": 4625,
           "documents": 0,
           "local_transport": 625
         }
@@ -748,12 +745,66 @@
           "date": "2027-03-07",
           "items": [
             {
+              "activity_id": "A-ATH-04",
+              "start": "11:00",
+              "end": "13:00",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran"
+              ]
+            },
+            {
+              "activity_id": "A-ATH-06",
+              "start": "19:00",
+              "end": "20:30",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran"
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2027-03-08",
+          "items": [
+            {
+              "activity_id": "A-ATH-09",
+              "start": "10:30",
+              "end": "12:30",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran"
+              ]
+            },
+            {
               "activity_id": "A-ATH-06",
               "start": "13:00",
               "end": "14:30",
               "traveler_ids": [
+                "itai",
+                "dana"
+              ]
+            },
+            {
+              "activity_id": "A-ATH-07",
+              "start": "13:00",
+              "end": "14:00",
+              "traveler_ids": [
                 "noa",
-                "dana",
+                "ran"
+              ]
+            },
+            {
+              "activity_id": "A-ATH-03",
+              "start": "15:00",
+              "end": "17:30",
+              "traveler_ids": [
                 "itai",
                 "ran"
               ]
@@ -770,48 +821,12 @@
           ]
         },
         {
-          "date": "2027-03-08",
-          "items": [
-            {
-              "activity_id": "A-ATH-05",
-              "start": "09:00",
-              "end": "14:00",
-              "traveler_ids": [
-                "itai",
-                "ran"
-              ]
-            },
-            {
-              "activity_id": "A-ATH-09",
-              "start": "15:00",
-              "end": "17:00",
-              "traveler_ids": [
-                "noa",
-                "dana",
-                "itai",
-                "ran"
-              ]
-            },
-            {
-              "activity_id": "A-ATH-10",
-              "start": "18:30",
-              "end": "20:00",
-              "traveler_ids": [
-                "noa",
-                "dana",
-                "itai",
-                "ran"
-              ]
-            }
-          ]
-        },
-        {
           "date": "2027-03-09",
           "items": [
             {
-              "activity_id": "A-ATH-01",
-              "start": "11:00",
-              "end": "14:00",
+              "activity_id": "A-ATH-05",
+              "start": "10:30",
+              "end": "15:30",
               "traveler_ids": [
                 "itai",
                 "ran"
@@ -819,19 +834,17 @@
             },
             {
               "activity_id": "A-ATH-04",
-              "start": "15:00",
-              "end": "17:00",
+              "start": "11:00",
+              "end": "13:00",
               "traveler_ids": [
                 "noa",
-                "dana",
-                "itai",
-                "ran"
+                "dana"
               ]
             },
             {
               "activity_id": "A-ATH-06",
-              "start": "18:30",
-              "end": "20:00",
+              "start": "19:00",
+              "end": "20:30",
               "traveler_ids": [
                 "noa",
                 "dana",
@@ -845,24 +858,38 @@
           "date": "2027-03-10",
           "items": [
             {
-              "activity_id": "A-ATH-02",
-              "start": "15:00",
-              "end": "17:00",
+              "activity_id": "A-ATH-01",
+              "start": "10:00",
+              "end": "13:00",
               "traveler_ids": [
-                "noa",
-                "dana",
                 "itai",
                 "ran"
               ]
             },
             {
-              "activity_id": "A-ATH-10",
+              "activity_id": "A-ATH-09",
+              "start": "11:00",
+              "end": "13:00",
+              "traveler_ids": [
+                "noa",
+                "dana"
+              ]
+            },
+            {
+              "activity_id": "A-ATH-06",
               "start": "18:00",
               "end": "19:30",
               "traveler_ids": [
-                "noa",
-                "dana",
                 "itai",
+                "noa"
+              ]
+            },
+            {
+              "activity_id": "A-ATH-07",
+              "start": "18:00",
+              "end": "19:00",
+              "traveler_ids": [
+                "dana",
                 "ran"
               ]
             },
@@ -881,10 +908,12 @@
           "date": "2027-03-11",
           "items": [
             {
-              "activity_id": "A-ATH-03",
-              "start": "10:30",
+              "activity_id": "A-ATH-02",
+              "start": "11:00",
               "end": "13:00",
               "traveler_ids": [
+                "noa",
+                "dana",
                 "itai",
                 "ran"
               ]
@@ -907,87 +936,105 @@
       "tradeoffs": [
         {
           "traveler_id": "yael",
-          "issue": "Yael does not travel in this plan. Her passport expires on 2027-05-20, and the Athens trip needs one valid until 2027-06-11.",
-          "decision": "The plan is for four travelers: Noa, Dana, Itai and Ran. Yael is left out.",
-          "reason": "For Yael to join, she would need a passport valid until at least 2027-06-11. The plan would then have to be recalculated for five people, with more transport and room costs."
+          "issue": "Yael is not part of this trip, although management requires everyone to come.",
+          "decision": "The plan is for Noa, Dana, Itai and Ran, so it needs management's approval to travel without Yael.",
+          "reason": "Yael's passport expires on 2027-05-20, and this trip needs one valid until at least 2027-06-11. Bringing Yael would take a renewed passport and a new plan for five."
         },
         {
           "traveler_id": "noa",
-          "issue": "No hotel in Athens is quiet, so Noa does not get the quiet hotel she wishes for.",
-          "decision": "Noa shares a double room with Dana in H-ATH-2, a 4-star hotel with a lift and a street-level entrance. It is not listed as noisy.",
-          "reason": "This goes against Noa's wish for quiet, but H-ATH-2 is not noisy, and it is the closest the city offers. H-ATH-1 is also not noisy, but it has 28 steps and no lift, which is too many for Dana."
+          "issue": "Noa wishes for quiet, and none of the hotels in Athens is quiet.",
+          "decision": "Noa shares a double room with Dana in H-ATH-2.",
+          "reason": "H-ATH-2 is central, has an elevator and is not described as noisy, unlike H-ATH-3."
         },
         {
           "traveler_id": "itai",
-          "issue": "Itai and Ran sleep in the 2-star hostel H-ATH-3, which is next to bars and is noisy. Everyone in the better hotel H-ATH-2 would cost 4,480 for lodging.",
-          "decision": "Itai and Ran share a double room in H-ATH-3. Noa and Dana are in H-ATH-2.",
-          "reason": "Putting all four in H-ATH-2 costs 1,040 more than the 3,440 in this plan. That brings transport, lodging and local transport to 10,380, which is over the limit for this trip. Pairing H-ATH-1 with H-ATH-2 costs 4,160 for lodging, and it is also over the limit, even with the cheapest return flight (9,860). The hostel is near the bars, which suits Itai's wish for nightlife. Dana cannot use it because it has 12 steps, and she can manage at most 10."
+          "issue": "The group is split between two hotels, and Itai and Ran are in a noisy 2-star hostel near the bars.",
+          "decision": "Itai and Ran share a double room in H-ATH-3, while Noa and Dana stay in the 4-star H-ATH-2.",
+          "reason": "Putting everyone in H-ATH-2 costs 1,040 ILS more, 520 each for Itai and Ran, and the group budget covers it. I preferred the saving, and the hostel's location suits Itai's wish for nightlife, but Noa can choose one hotel for all."
         },
         {
           "traveler_id": "ran",
-          "issue": "Ran has a personal budget of 4,500, and the plan has to leave him money for meals and activities.",
-          "decision": "Ran pays 600 for his half of the hostel room, 1,350 for flights and 125 for documents and local transport, 2,075 in total.",
-          "reason": "That leaves Ran 2,425 of his 4,500 for lunches, dinners and activities. Activities are not planned yet, so how that sum divides between meals and activities is not decided here, and nothing is promised."
+          "issue": "H-ATH-1 is another choice for Itai and Ran: 3 stars and not described as noisy, but with 28 steps and no elevator.",
+          "decision": "Ran stays with Itai in H-ATH-3.",
+          "reason": "H-ATH-1 costs 360 ILS more for each of them, and the group budget covers it, so this is a preference Noa can change. After transport and the hostel, and before meals and activities, Ran has 2,425 ILS left."
         },
         {
           "traveler_id": "noa",
-          "issue": "Transport choice: the flights T-ATH-F1 out and T-ATH-R2 back cost 1,350 per person, 5,400 for the group.",
-          "decision": "I chose the morning outbound flight and the afternoon return flight. Activities can start at 10:15 on the first day and run until 15:30 on the last day.",
-          "reason": "The cheapest pair, T-ATH-F1 with T-ATH-R1, costs 5,200, which is 200 less for the group (50 per person). But the return flight leaves so early that activities end at 06:30 on the last day, about nine hours less. The evening outbound flight T-ATH-F2 with T-ATH-R2 costs 5,600, which is 200 more, and starts activities only at 17:45. Choosing the cheaper return is a price preference, and Noa can choose it instead."
+          "issue": "A cheaper return flight is available.",
+          "decision": "The group flies out on T-ATH-F1 and back on T-ATH-R2.",
+          "reason": "Returning on T-ATH-R1 would save 50 ILS per person, 200 for the group, but the last day would end at 06:30 instead of 15:30."
         },
         {
           "traveler_id": "noa",
-          "issue": "On March 7 and March 11, Noa has only the shared lunch and no other activity.",
-          "decision": "Noa joins the spa on March 8, the cable car on March 9 and the Acropolis Museum on March 10, with the shared meals on the other days.",
-          "reason": "Only three activities besides meals suit her: the cable car, the spa and the museum. Each is used once, so two of the five days stay with meals only. Moving one to March 7 or 11 would just empty the day it left, so the first and last days were chosen. They are the shortest, from 10:15 and until 15:30."
+          "issue": "Noa goes to Mount Lycabettus a second time, on 2027-03-09.",
+          "decision": "This is a second visit with Dana; the first is on 2027-03-07. It costs 60 ILS each, and Noa can leave it out.",
+          "reason": "Without it, Noa would have only meals that day. The museum is kept for its first visit on 2027-03-11."
         },
         {
           "traveler_id": "noa",
-          "issue": "Noa asked for quiet and nature, but several activities are not quiet.",
-          "decision": "Noa skips the Acropolis, the Plaka walking tour, Sounion and the Gazi bars. Itai and Ran do the first three, and Itai goes to the bars.",
-          "reason": "These four are not quiet activities, and Noa asked for quiet. The other travelers still wanted to do them, so the group splits for them."
+          "issue": "Noa goes to the hammam and spa a second time, on 2027-03-10.",
+          "decision": "This is a second visit with Dana; the first is on 2027-03-08. It costs 140 ILS each, and Noa can leave it out.",
+          "reason": "Without it, Noa would have only meals that day. The museum is kept for its first visit on 2027-03-11."
+        },
+        {
+          "traveler_id": "noa",
+          "issue": "Noa's wish for quiet rules out some activities, and none of the restaurants is quiet.",
+          "decision": "Noa skips the Acropolis, Sounion, the Plaka walking tour and the bars in Gazi, but joins the meals.",
+          "reason": "Those four are not quiet. Sounion is a nature site, but it is not a quiet one."
         },
         {
           "traveler_id": "dana",
-          "issue": "Dana skips the Acropolis, the Plaka walking tour and Sounion. On March 7 and March 11 she has only the shared lunch.",
-          "decision": "Dana joins the spa, the cable car, the museum and the shared meals.",
-          "reason": "These three activities have 220, 14 and 34 steps, and Dana can manage at most 10. The three she can join fill March 8, 9 and 10, one per day, so only the first and last days stay with meals."
-        },
-        {
-          "traveler_id": "dana",
-          "issue": "Dana joined the bars on March 10 only to keep Itai company.",
-          "decision": "Dana goes with Itai to the Gazi bars on March 10 (100).",
-          "reason": "Dana did not ask for nightlife, so Noa may want to check with her. Ran is the companion on March 7, so the companion is different each evening."
-        },
-        {
-          "traveler_id": "ran",
-          "issue": "Ran joined the bars on March 7 only to keep Itai company.",
-          "decision": "Ran goes with Itai to the Gazi bars on March 7 (100).",
-          "reason": "Ran did not ask for nightlife, so Noa may want to check with him. His planned activities and shared meals cost 1,585 of the 2,425 he has for activities and meals, which leaves 840 for the 4 lunches and dinners that are not planned."
+          "issue": "Dana misses the Acropolis, Sounion and the Plaka walking tour.",
+          "decision": "On 2027-03-09 and 2027-03-10, Dana does quieter activities with Noa while Itai and Ran go to Sounion and the Acropolis. On 2027-03-08, Itai and Ran take the walking tour.",
+          "reason": "Dana can climb no more than 10 steps; the Acropolis has 220, Sounion 34 and the walking tour 14."
         },
         {
           "traveler_id": "itai",
-          "issue": "Itai wants nightlife, which Noa does not want. The Souvlaki grill is also not in the plan.",
-          "decision": "Itai goes to the Gazi bars on two evenings, March 7 with Ran and March 10 with Dana. All shared meals are at the Plaka tavern and the rooftop restaurant, which both have vegetarian food.",
-          "reason": "Noa asked for quiet, so she does not join the bars. The grill is not suitable for Itai, who is vegetarian, so it cannot be a meal for the whole group."
+          "issue": "The souvlaki grill has no vegetarian food, so two meals are split.",
+          "decision": "At lunch on 2027-03-08, Itai eats at the Plaka taverna with Dana, while Noa and Ran eat at the grill. At dinner on 2027-03-10, Itai eats at the taverna with Noa, while Dana and Ran eat at the grill.",
+          "reason": "This gives the others some variety in food, and Itai has a different companion each time."
         },
         {
           "traveler_id": "noa",
-          "issue": "1960 ILS of the group budget is not used.",
-          "decision": "The plan costs 15040 ILS out of 17000 ILS.",
+          "issue": "The rooftop dinner with a view of the Acropolis is left out.",
+          "decision": "Everyone has dinner at the Plaka taverna on 2027-03-09 instead.",
+          "reason": "The rooftop costs 200 ILS per person against 160 at the taverna. With it, 1,920 ILS would be left for the other lunches and dinners, which cost about 1,960."
+        },
+        {
+          "traveler_id": "itai",
+          "issue": "Itai has nightlife on two evenings, not every evening.",
+          "decision": "Itai goes to the bars in Gazi on 2027-03-08 with Ran and on 2027-03-10 with Dana.",
+          "reason": "A third evening with a companion costs 200 ILS. After setting aside about 1,960 ILS for the other meals, only about 120 ILS of the group budget is free."
+        },
+        {
+          "traveler_id": "ran",
+          "issue": "Ran did not ask for nightlife and is in it on 2027-03-08.",
+          "decision": "Ran joins Itai at the bars for 100 ILS. Noa can check with Ran.",
+          "reason": "Ran was added to keep Itai company."
+        },
+        {
+          "traveler_id": "dana",
+          "issue": "Dana did not ask for nightlife and is in it on 2027-03-10.",
+          "decision": "Dana joins Itai at the bars for 100 ILS. Noa can check with Dana.",
+          "reason": "Dana was added to keep Itai company."
+        },
+        {
+          "traveler_id": "noa",
+          "issue": "2080 ILS of the group budget is not used.",
+          "decision": "The plan costs 14920 ILS out of 17000 ILS.",
           "reason": "The team does not add spending only to use up the budget. About 1960 ILS of it is needed for the meals that are not planned. Noa can keep the rest or add to the plan."
         },
         {
           "traveler_id": "noa",
           "issue": "The plan does not cost the same for every traveler.",
-          "decision": "Cost of each traveler: dana 3860 ILS, noa 3760 ILS, itai 3760 ILS, ran 3660 ILS.",
+          "decision": "Cost of each traveler: dana 3930 ILS, noa 3830 ILS, itai 3680 ILS, ran 3480 ILS.",
           "reason": "This is transport, an equal share of the room, documents, local transport and the activities each one joins. How to share the cost is Noa's decision."
         },
         {
           "traveler_id": "noa",
           "issue": "The total does not include every meal.",
           "decision": "Planned restaurant meals in the whole trip: noa 5, dana 5, itai 5, ran 5.",
-          "reason": "Breakfast is included in the hotel. The other lunches and dinners are an extra cost of about 1960 ILS for the group, at the price of the cheapest restaurant that suits each traveler: noa 4 meals, about 440 ILS, dana 4 meals, about 440 ILS, itai 4 meals, about 640 ILS, ran 4 meals, about 440 ILS. The group budget that is left covers this. ran has 840 ILS left under the personal limit, which covers these meals."
+          "reason": "Breakfast is included in the hotel. The other lunches and dinners are an extra cost of about 1960 ILS for the group, at the price of the cheapest restaurant that suits each traveler: noa 4 meals, about 440 ILS, dana 4 meals, about 440 ILS, itai 4 meals, about 640 ILS, ran 4 meals, about 440 ILS. The group budget that is left covers this. ran has 1020 ILS left under the personal limit, which covers these meals."
         },
         {
           "traveler_id": "noa",
@@ -997,11 +1044,11 @@
         }
       ],
       "budget": {
-        "total": 15040,
+        "total": 14920,
         "by_category": {
           "transport": 5400,
           "lodging": 3440,
-          "activities": 5700,
+          "activities": 5580,
           "documents": 0,
           "local_transport": 500
         }

@@ -1,6 +1,14 @@
 {
-  "approved": true,
-  "vetoes": [],
+  "approved": false,
+  "vetoes": [
+    {
+      "rule": "meal_money",
+      "item_id": null,
+      "traveler_id": null,
+      "return_to": "itinerary",
+      "reason": "3390 ILS of the group budget is left, but the lunches and dinners that are not planned cost about 3500 ILS for the group. Spend at least 110 ILS less"
+    }
+  ],
   "reason_checks": [
     {
       "index": 0,
@@ -64,6 +72,10 @@
     },
     {
       "index": 15,
+      "verdict": "ok"
+    },
+    {
+      "index": 16,
       "verdict": "ok"
     }
   ],

@@ -12,7 +12,7 @@
     "agent": "travel_agent",
     "to": "team",
     "action": "propose",
-    "summary": "Sets the budget frame before booking: 26000 ILS for transport and lodging, 12000 ILS for activities. Activities_max keeps 6,750 ILS for lunches and dinners in London (6,300 in Eilat) and leaves about 1,000 ILS per person for activities. Logistics_max is well above the cheapest London trip (21,305 ILS), so it covers better flight times and a quiet hotel for Noa, and Eilat fits easily. Ran's personal cap of 8,000 ILS also fits in both cities.",
+    "summary": "Sets the budget frame before booking: 27000 ILS for transport and lodging, 11000 ILS for activities. The activities share covers every lunch and dinner even in London (6,750) and leaves about 850 per person for activities, while the logistics share gives room for London flights that keep most of the first and last day and for a choice of hotels, or a very comfortable trip to Eilat.",
     "round": 1
   },
   {
@@ -20,7 +20,7 @@
     "agent": "travel_agent",
     "to": "logistics",
     "action": "propose",
-    "summary": "Asks Logistics for transport, hotels and documents, up to 26000 ILS.",
+    "summary": "Asks Logistics for transport, hotels and documents, up to 27000 ILS.",
     "round": 1
   },
   {
@@ -60,7 +60,7 @@
     "agent": "itinerary",
     "to": "travel_agent",
     "action": "propose",
-    "summary": "2027-03-07: A-ETH-01, A-ETH-06; 2027-03-08: A-ETH-02, A-ETH-06, A-ETH-07; 2027-03-09: A-ETH-08, A-ETH-06, A-ETH-10; 2027-03-10: A-ETH-04, A-ETH-06; 2027-03-11: A-ETH-03, A-ETH-06. Total cost: 19090 ILS.",
+    "summary": "2027-03-07: A-ETH-01, A-ETH-06, A-ETH-07; 2027-03-08: A-ETH-08, A-ETH-06, A-ETH-05, A-ETH-06; 2027-03-09: A-ETH-01, A-ETH-03, A-ETH-06, A-ETH-10; 2027-03-10: A-ETH-09, A-ETH-06, A-ETH-04, A-ETH-06; 2027-03-11: A-ETH-02, A-ETH-08, A-ETH-06. Total cost: 21100 ILS.",
     "round": 1
   },
   {
@@ -84,7 +84,7 @@
     "agent": "travel_agent",
     "to": "noa",
     "action": "approve",
-    "summary": "The plan is ready. Total cost: 19090 ILS.",
+    "summary": "The plan is ready. Total cost: 21100 ILS.",
     "round": 1
   }
 ]

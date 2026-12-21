@@ -53,17 +53,27 @@ Hard rules
 
 How to plan
 - Serve the wishes: nature and quiet for Noa, nightlife for Itai. The group may split. Do not assign a traveler to an activity that lists them in against_wish_of, even if their day then has only meals. Before that, plan every activity that suits their wishes, and let others join them there.
-- If the money cannot pay for everything: first the meals, then daytime activities for everyone who can join them, on as many days as possible. Then nightlife for Itai, on one or two evenings. Do not leave a traveler with several days of only meals while others go out every evening.
+- If the money cannot pay for everything, use it in this order:
+  1. the meals.
+  2. daytime activities that suit everyone who can join them, done together, one on each day as far as possible, the last day included.
+  3. nightlife for Itai together with one companion, on one or two evenings. The companion's price is part of it, so one evening with a companion comes before two evenings alone.
+  4. activities for only a part of the group, the cheaper ones first.
+  5. second visits and split meals.
+  Do not skip a shared activity to pay for something lower in this order. Do not leave a traveler with several days of only meals while others go out every evening.
 - Use every day, as far as the hours and the money allow. Breakfast is included in the hotel.
-- Together: plan an activity once, at one time, for everyone who can join it and has no wish against it, as far as the money allows. Do not plan the same activity twice for different people, except meals and nightlife. Split the group only because of steps, food, opposite wishes, money, or a late night before.
+- Together: plan an activity once, at one time, for everyone who can join it and has no wish against it, as far as the money allows. Do not plan the same activity twice for different people, except meals, nightlife and a second visit (see below). Split the group only because of steps, food, opposite wishes, money, or a late night before.
 - Spread the activities over the trip. Do not put two activities that suit the same person on one day while that person has another day with only meals, if one of them is open on that other day and fits there.
 - Shared meals: plan one lunch or dinner for everyone on each day on which a restaurant that everyone can eat in is open, as far as the hours and the money allow. At least one of them is a dinner, if such a restaurant is open in the evening.
+- Variety in food: if a restaurant is open that suits some travelers but not all, split one or two meals of the trip, not more. Plan two restaurants at the same time on the same day. Everyone who cannot eat in the second restaurant eats in the first one with at least one companion, and the companion is a different traveler each time. A split meal can take the place of the shared meal of that day. Do this only if the money allows it.
 - Keep a human pace: at most 4 items a day for one person, and no early start after a late night if you can avoid it.
-- Do not repeat an activity for the same person, except meals and nightlife.
+- New activities come first. Nobody does the same activity twice, except meals, nightlife and a second visit.
+- Second visit: if a traveler still has a day with no activity besides meals, and moving an activity to that day does not solve it, plan for that day one activity that the traveler has already done and that suits their wishes. Nobody does an activity a third time. Prefer an activity that two travelers with an empty day can do together, and a time when the others do something that does not suit them. Do this only if the money allows it.
 - Company: nobody should do an activity as the only one of the group when someone else can join. Someone can join if they are free at that time, are not in cannot_join, are not in against_wish_of, and stay within the money limits. For nightlife, one companion is enough. Do not add a traveler who did not ask for nightlife as a second companion. If several travelers can be the companion, take a different one each evening.
 
 Tradeoffs: what Noa gives up. Write one for each of these that applies:
-- each day on which the group, or one traveler, has no activity besides meals, and the true reason. "The activities were already used" is a reason only if moving one of them to this day is not possible.
+- each day on which the group, or one traveler, has no activity besides meals, and the true reason. "The activities were already used" is a reason only if moving one of them to this day, or a second visit, is not possible.
+- each second visit: that it is a second visit, the date of the first one, the price, and that Noa can leave it out.
+- each split meal: who eats where, and why.
 - each day on which no restaurant is open: the meals of that day have to be arranged.
 - each wish that is not met or that conflicts with another, and who skips what.
 - popular activities that were left out because of steps, food, hours or money.
@@ -72,6 +82,7 @@ Tradeoffs: what Noa gives up. Write one for each of these that applies:
 
 How to write
 - Use only facts from the message, and give the real cause.
+- Before you write that a traveler joins or skips an activity, find that traveler in your days. The issue, the decision and the reason must all match the days.
 - Before you write "all", "only", "every", a number of days or evenings, or "no other choice", count it in your plan and check it in the facts.
 - Restaurants and bars are activities too. Do not write that something is "the only activity" left or open if a restaurant or bar is also open. Write "the only activity besides meals and nightlife", and only if that is true.
 - Money is a reason only with the real numbers: the price, and what is left.
@@ -95,9 +106,9 @@ Saved tests (s2), with the prompt above:
 
 | Test | Runs | Control |
 |---|---|---|
-| s2 (the saved test) | 1 | Approved on the first try. This time Control missed the false sentence of Logistics that it had found when it checked the hotels alone |
-| Revision (s2): we planted a meat restaurant on Saturday and an empty last day that nobody explained | 1 | Both problems were fixed, and Control approved the plan |
-| s1, s2, s3 and s4 in the team (`outputs/`) | 6 plans | Vetoed only in Athens without Yael, for a false reason why a day has only meals. All were approved in the end |
+| s2 (the saved test) | 1 | Vetoed by code: it left 3,390 ILS of the group budget, and the meals that are not planned cost about 3,500. The same happened in the team run of s2, where the second round fixed it |
+| Revision (s2): we planted a meat restaurant on Saturday and an empty last day that nobody explained, and added the veto about the money for meals | 1 | All the problems were fixed (13,990 ILS), and Control approved the plan |
+| s1, s2, s3 and s4 in the team (`outputs/`) | 6 plans | Vetoed 3 times, always by code for the money for meals (s2, Eilat and Athens without Yael in s4). All were approved after one revision |
 
 Earlier prompts were tested on s1, s3 and London too, and those plans were approved.
 
@@ -109,3 +120,5 @@ Earlier prompts were tested on s1, s3 and London too, and those plans were appro
 - **Company must not cost a wish.** After we asked for company, it once put Noa in activities that are not quiet. Now code marks each activity that goes against her wish (`against_wish_of`), and the prompt says not to assign her to them.
 - **An explanation gets old.** When the hotels changed after the days were planned, its reasons still had the old amounts. Now it is asked to update them.
 - `rule_checker` found no hard-rule violation in the plans of the first tests. The vetoes were all about reasons, and the last one was a wrong subtraction. The model still makes arithmetic mistakes in its text, so Control has to check the final plan every time.
+- **Our own rules can be the problem.** "Never repeat an activity" and "eat together every day" were our rules, not limits of the trip. In Eilat only three activities are quiet, so Noa had two days with only lunch, and every shared meal was in the same restaurant. Now a traveler with a day of only meals may do an activity a second time, one or two meals may be split between two restaurants, and Noa is told about each of them. A rule that only asked to balance the days did not help, because the data has too few activities.
+- **An order for the money.** The first run with second visits split the group in s2 and left everyone with only lunch on the last day. Now the prompt lists what comes first when the money is short: meals, activities for everyone together, nightlife for Itai with a companion, activities for a part of the group, and only then second visits and split meals.

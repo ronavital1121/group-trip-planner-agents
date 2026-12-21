@@ -201,19 +201,19 @@
         "traveler_id": "noa",
         "issue": "The jeep tour in the Eilat mountains is not in the plan",
         "decision": "Nobody does the jeep tour.",
-        "reason": "It costs 220 ILS per person, 1100 ILS for everyone, and that money is kept for the lunches and dinners that are not planned. It is also not marked as quiet, and Noa asked for quiet. Noa's nature activities are the snorkeling and the sunset cruise."
+        "reason": "It costs 220 ILS per person, 1100 ILS for everyone, and that money is kept for the lunches and dinners that are not planned. It is also not marked as quiet, and Noa asked for quiet. Noa's quiet activities are the snorkeling, the spa and the sunset cruise."
       },
       {
         "traveler_id": "dana",
         "issue": "Dana cannot climb more than 10 steps",
-        "decision": "The Underwater Observatory (40 steps) and the \"Har\" hostel (24 steps) were not chosen. All of Dana's hotels and activities have up to 8 steps.",
-        "reason": "Hotel H-ETH-1 with no steps and H-ETH-2 with 4 steps suit her, and the other activities are within her range."
+        "decision": "Dana stays in H-ETH-1, with no steps, and none of her activities has more than 8 steps. She skips the Underwater Observatory (40 steps).",
+        "reason": "Dana can climb at most 10 steps."
       },
       {
         "traveler_id": "itai",
         "issue": "Itai is vegetarian, and the vegetarian restaurant A-ETH-06 is closed on Saturday",
-        "decision": "All planned meals are at the vegetarian restaurant. No meal is planned on Saturday, so there is no meal cost on Saturday.",
-        "reason": "All the restaurants in Eilat are closed on Saturday, for everyone. Noa needs to arrange Saturday's other meals; breakfast is included in the hotel."
+        "decision": "All planned meals are at the vegetarian restaurant. No meal is planned on Saturday.",
+        "reason": "All the restaurants in Eilat are closed on Saturday, for everyone. Noa needs to arrange Saturday's meals, and they cost money like the other meals that are not planned. Breakfast is included in the hotel."
       },
       {
         "traveler_id": "ran",

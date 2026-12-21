@@ -51,10 +51,13 @@ You receive one JSON message:
   - cheapest_rooms: for each set of hotels, the cheapest way to divide everyone into rooms, with and without a quiet hotel for Noa. cheapest_rooms_with_nobody_alone_in_a_hotel: the same, but only divisions where every hotel has at least two travelers, or everyone is in one hotel. These prices do not check personal caps or the group budget.
   - noa_out_of_a_noisy_hotel: if the notes of Noa's hotel say it is noisy, the cheapest division within all the limits that puts her in a hotel that is not noted as noisy, and what it would change in price. Otherwise null.
   - upgrades: better transport or hotels that the money left after the activities and the meals can pay for, within all the limits, or null. If an option is listed here, a claim that it does not fit the money, or that something has to be saved to pay for it, is false.
-  - meals: the lunches and dinners that are not planned, about what they cost (estimate), and the money that is left to pay for them. These are estimates, not limits.
+  - meals: the lunches and dinners that are not planned, about what they cost (estimate), and the money that is left to pay for them. every_lunch_and_dinner_of_the_trip is the estimate for all the meals of the group, planned or not, so a claim that uses it is also true. These are estimates, not limits.
+  - cost_before_meals_and_activities: transport, lodging, documents and local transport only, for the group and for each traveler, and what they leave of the group budget and of each personal cap. Use it for a claim about money before meals and activities. Use cost and budget for a claim about the whole plan.
+  - who_does_what: every activity of each traveler in this plan, by date. It is empty when the days are not planned yet.
   - activities: what each one is, its hours on each trip date, and whose wish for quiet it goes against (against_wish_of).
 
 Task 1, reason_checks. For every tradeoff, read issue, decision and reason, and compare each factual claim with the data: dates, prices, differences, names, steps, opening days, types of food, and causes.
+If a tradeoff says that a traveler joins, skips or repeats an activity, or has nothing on a day, look that traveler up in who_does_what. Check the issue too, not only the reason.
 The verdict is "false" if at least one claim
 - contradicts the data, or
 - gives the wrong cause: something is blamed, but the data shows a different cause, or
@@ -81,7 +84,7 @@ Answer with one JSON object and nothing else. Include every index exactly once. 
 ## Tests
 Run from the repo root: `python your_solution/yourProjectCode/control.py <input.json> <output.json>`
 
-The 16 runs in `runs/` (4 for each test) are from an earlier prompt. After we added facts (noisy hotels, upgrades, activities against a wish, money for meals, and travelers who did not ask for nightlife) we ran each test once more, and the `test_output*.json` files are from that run. Every plan got the same decision. The new facts added vetoes to the Stage 1 plan and to the s3 plan. We changed the corrected plan to fit the new rule: it has no jeep tour, and only Yael goes with Itai to the bars. In the first try we left an old sentence in it ("Ran could not, because of his cap"), which was no longer true. Control vetoed it, and after we fixed the sentence it approved the plan.
+The 16 runs in `runs/` (4 for each test) are from an earlier prompt. After we added facts (noisy hotels, upgrades, activities against a wish, money for meals, and travelers who did not ask for nightlife) we ran each test once more, and the `test_output*.json` files are from that run. Every plan got the same decision. The new facts added vetoes to the Stage 1 plan and to the s3 plan. We changed the corrected plan to fit the new rule: it has no jeep tour, and only Yael goes with Itai to the bars. In the first try we left an old sentence in it ("Ran could not, because of his cap"), which was no longer true. Control vetoed it, and after we fixed the sentence it approved the plan. After we added `who_does_what` and the costs before meals and activities, we ran all four tests again. Control then found three more sentences in the corrected plan that were not exact: it called the sunset cruise a nature activity, it blamed Dana's steps for leaving the hostel out for everyone, and it said that Saturday has no meal cost. We fixed them in the input, and Control approved it. The other three tests got the same decision as before, and the Stage 1 plan was vetoed this time also for the false sentence about the restaurants.
 
 | Test | Runs | Result |
 |---|---|---|

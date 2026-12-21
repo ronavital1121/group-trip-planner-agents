@@ -17,30 +17,44 @@
     },
     {
       "rule": "false_reason",
-      "item_id": "A-ETH-05, A-ETH-09",
+      "item_id": "A-ETH-06",
+      "traveler_id": "noa",
+      "reason": "tradeoffs[1] says \"All her other activities are quiet.\". Noa is also in A-ETH-06, the vegetarian restaurant, on 2027-03-11, 2027-03-12 and 2027-03-14, and A-ETH-06 has quiet: false.",
+      "return_to": "itinerary"
+    },
+    {
+      "rule": "false_reason",
+      "item_id": "H-ETH-3",
+      "traveler_id": "dana",
+      "reason": "tradeoffs[2] says \"The Underwater Observatory (40 steps) and the \"Har\" hostel (24 steps) were not chosen.\". Dana's step limit does not rule out the \"Har\" hostel (H-ETH-3) for the group, because the group can be split between hotels. With noa and dana in H-ETH-1 and itai, ran and yael in H-ETH-3, Dana never uses H-ETH-3. This arrangement is within the limits, and lodging costs 6120 ILS compared with 8400 ILS in this plan.",
+      "return_to": "logistics"
+    },
+    {
+      "rule": "false_reason",
+      "item_id": "A-ETH-05",
       "traveler_id": "itai",
-      "reason": "tradeoffs[3] says \"The other restaurants in Eilat have only meat dishes, so a shared meal that suits Itai cannot be planned for them on Saturday.\". The wrong cause is given. A-ETH-05 and A-ETH-09 are both 'closed' on 2027-03-13 (Saturday), like A-ETH-06. Saturday has no meal because every restaurant is closed, not because the others serve only meat.",
+      "reason": "tradeoffs[3] says \"The other restaurants in Eilat have only meat dishes, so a shared meal that suits Itai cannot be planned for them on Saturday.\". A-ETH-05 is a fish restaurant, not a meat restaurant. The cause is also wrong: A-ETH-05, A-ETH-06 and A-ETH-09 are all closed on Saturday 2027-03-13. The claim \"there is no meal cost on Saturday\" is false too: unplanned lunches and dinners still have to be paid for (estimated at 700 ILS per traveler for the 5 meals that are not planned).",
       "return_to": "itinerary"
     },
     {
       "rule": "false_reason",
       "item_id": "T-ETH-B1",
       "traveler_id": "ran",
-      "reason": "tradeoffs[4] says \"The flights would have cost him an additional 560 ILS, so his personal cap was kept.\". 560 is the flight price per person (round trip), not the extra cost. Compared with the bus (240 pp), flights add 320 for Ran: his total would be 3125 instead of 2805. 3125 is still within his 3200 cap (T-ETH-F1 + T-ETH-R1/R2 'within_cap': true). Flights would not have broken the cap, so the cap was not the reason for choosing the bus.",
+      "reason": "tradeoffs[4] says \"The flights would have cost him an additional 560 ILS, so his personal cap was kept.\". 560 ILS is the price of both flights, not the extra cost. The bus fares (240 ILS) are replaced, so flying would add 320 ILS. Ran's total would be 3125 ILS, which is within his 3200 ILS cap, so the cap did not rule out flights.",
       "return_to": "logistics"
     },
     {
       "rule": "false_reason",
       "item_id": "ATH",
       "traveler_id": "yael",
-      "reason": "tradeoffs[5] says \"Athens requires a passport valid until at least 11 June 2027\". The data says ATH passport_needed_until is 2027-06-15, not 11 June 2027. Yael's passport expires 2027-05-20, so Athens is still ruled out, but the date is wrong.",
+      "reason": "tradeoffs[5] says \"Athens requires a passport valid until at least 11 June 2027\". Athens requires a passport valid until at least 2027-06-15, not 11 June.",
       "return_to": "logistics"
     },
     {
       "rule": "false_reason",
       "item_id": "H-ETH-2",
       "traveler_id": "yael",
-      "reason": "tradeoffs[6] says \"Placing her in a shared double room would have raised Ran's cost above the cap, so a single room stays within the group budget.\". Only the Ran/Yael swap breaks Ran's cap (ran 3405 > 3200). A different arrangement within all limits exists: cheaper_rooms has 'H-ETH-2 double: dana, yael' and 'H-ETH-2 double: itai, ran', with 'H-ETH-1 single: noa'. The group saves 400 and Ran stays in the same double as in the plan. The swaps of Yael with noa, dana or itai are also ok: true. A shared room for Yael was possible within the limits.",
+      "reason": "tradeoffs[6] says \"Placing her in a shared double room would have raised Ran's cost above the cap\". Yael can share a double room within all the limits. Swapping with itai puts her in a double with ran (yael 2805 ILS, itai 3245 ILS, ran unchanged at 2805 ILS). Swapping with noa or dana is also within the limits. The cheaper division (noa single; dana and yael double; itai and ran double) saves the group 400 ILS. The cause \"Yael did not ask for a shared room\" is also unsupported, since the data shows no room requests that would leave her alone.",
       "return_to": "logistics"
     },
     {
@@ -86,25 +100,33 @@
     },
     {
       "index": 1,
-      "verdict": "ok"
+      "verdict": "false",
+      "claim": "All her other activities are quiet.",
+      "evidence": "Noa is also in A-ETH-06, the vegetarian restaurant, on 2027-03-11, 2027-03-12 and 2027-03-14, and A-ETH-06 has quiet: false.",
+      "item_id": "A-ETH-06",
+      "return_to": "itinerary"
     },
     {
       "index": 2,
-      "verdict": "ok"
+      "verdict": "false",
+      "claim": "The Underwater Observatory (40 steps) and the \"Har\" hostel (24 steps) were not chosen.",
+      "evidence": "Dana's step limit does not rule out the \"Har\" hostel (H-ETH-3) for the group, because the group can be split between hotels. With noa and dana in H-ETH-1 and itai, ran and yael in H-ETH-3, Dana never uses H-ETH-3. This arrangement is within the limits, and lodging costs 6120 ILS compared with 8400 ILS in this plan.",
+      "item_id": "H-ETH-3",
+      "return_to": "logistics"
     },
     {
       "index": 3,
       "verdict": "false",
       "claim": "The other restaurants in Eilat have only meat dishes, so a shared meal that suits Itai cannot be planned for them on Saturday.",
-      "evidence": "The wrong cause is given. A-ETH-05 and A-ETH-09 are both 'closed' on 2027-03-13 (Saturday), like A-ETH-06. Saturday has no meal because every restaurant is closed, not because the others serve only meat.",
-      "item_id": "A-ETH-05, A-ETH-09",
+      "evidence": "A-ETH-05 is a fish restaurant, not a meat restaurant. The cause is also wrong: A-ETH-05, A-ETH-06 and A-ETH-09 are all closed on Saturday 2027-03-13. The claim \"there is no meal cost on Saturday\" is false too: unplanned lunches and dinners still have to be paid for (estimated at 700 ILS per traveler for the 5 meals that are not planned).",
+      "item_id": "A-ETH-05",
       "return_to": "itinerary"
     },
     {
       "index": 4,
       "verdict": "false",
       "claim": "The flights would have cost him an additional 560 ILS, so his personal cap was kept.",
-      "evidence": "560 is the flight price per person (round trip), not the extra cost. Compared with the bus (240 pp), flights add 320 for Ran: his total would be 3125 instead of 2805. 3125 is still within his 3200 cap (T-ETH-F1 + T-ETH-R1/R2 'within_cap': true). Flights would not have broken the cap, so the cap was not the reason for choosing the bus.",
+      "evidence": "560 ILS is the price of both flights, not the extra cost. The bus fares (240 ILS) are replaced, so flying would add 320 ILS. Ran's total would be 3125 ILS, which is within his 3200 ILS cap, so the cap did not rule out flights.",
       "item_id": "T-ETH-B1",
       "return_to": "logistics"
     },
@@ -112,15 +134,15 @@
       "index": 5,
       "verdict": "false",
       "claim": "Athens requires a passport valid until at least 11 June 2027",
-      "evidence": "The data says ATH passport_needed_until is 2027-06-15, not 11 June 2027. Yael's passport expires 2027-05-20, so Athens is still ruled out, but the date is wrong.",
+      "evidence": "Athens requires a passport valid until at least 2027-06-15, not 11 June.",
       "item_id": "ATH",
       "return_to": "logistics"
     },
     {
       "index": 6,
       "verdict": "false",
-      "claim": "Placing her in a shared double room would have raised Ran's cost above the cap, so a single room stays within the group budget.",
-      "evidence": "Only the Ran/Yael swap breaks Ran's cap (ran 3405 > 3200). A different arrangement within all limits exists: cheaper_rooms has 'H-ETH-2 double: dana, yael' and 'H-ETH-2 double: itai, ran', with 'H-ETH-1 single: noa'. The group saves 400 and Ran stays in the same double as in the plan. The swaps of Yael with noa, dana or itai are also ok: true. A shared room for Yael was possible within the limits.",
+      "claim": "Placing her in a shared double room would have raised Ran's cost above the cap",
+      "evidence": "Yael can share a double room within all the limits. Swapping with itai puts her in a double with ran (yael 2805 ILS, itai 3245 ILS, ran unchanged at 2805 ILS). Swapping with noa or dana is also within the limits. The cheaper division (noa single; dana and yael double; itai and ran double) saves the group 400 ILS. The cause \"Yael did not ask for a shared room\" is also unsupported, since the data shows no room requests that would leave her alone.",
       "item_id": "H-ETH-2",
       "return_to": "logistics"
     }
