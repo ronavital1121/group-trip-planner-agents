@@ -73,6 +73,7 @@ def readable(text, scn, dest=None):
     text = re.sub(r"(?<=\. )the (?=\d\d:\d\d)", "The ", text)
     text = re.sub(r"\b([\w ]+), (?:the )?\1(?=[.,])", r"\1", text, flags=re.I)
     text = re.sub(r"\b(ETH|ATH|LON)\b", lambda m: CITIES[m.group()], text)
+    text = re.sub(r"\b(Eilat|Athens|London) \(\1\)", r"\1", text)  # "London (LON)" -> "London", not "London (London)"
     text = re.sub(r"(?<![\d,.-])\d{4,6}(?![\d-])", lambda m: m.group() if re.search(MONTH + " $", text[:m.start()]) else f"{int(m.group()):,}", text)
     text = re.sub(r"((?:Sun|Mon|Tues|Wednes|Thurs|Fri|Satur)day )?(\d{4}-\d\d-\d\d)",
                   lambda m: (m[1] + day(m[2]).split(" ", 1)[1] if m[1] else day(m[2])) if m[2] in trip else (m[1] or "") + day(m[2], False), text)
