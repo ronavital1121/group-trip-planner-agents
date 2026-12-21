@@ -122,7 +122,7 @@ Then we read the s1 plan again: Itai went out to bars on three evenings, every t
 
 Now the prompt says that nobody should do an activity as the only one of the group when someone else can join: someone who is free at that time, can join it, has no wish against it, and stays within the money limits. One companion is enough. The plan has to say that the companion did not ask for it, so Noa can check with them. Our first try without "one companion is enough" sent all four others to the bars with Itai on all three evenings in s1 and in the Eilat plan of s4, so we added it and ran s1 and s4 again.
 
-In the plans that we submit, nobody does an activity alone.
+In the plans that we submit, two activities still have one traveler, and Noa is told about both. In s1 Noa goes to the spa alone on 11 March, while the others are on an activity of their own. In the Eilat option of s4 Itai goes out alone on 8 March, because a companion costs 90 ILS and only 65 ILS is left.
 
 ## A noisy hotel for Noa
 No hotel in Athens is quiet. In one run Logistics put Noa in a single room in the hostel whose notes say "near the bars, noisy", although the same total price allowed her to share a room with Dana in the central hotel. The plan did not tell her, and Control did not see it.
@@ -145,7 +145,7 @@ We changed this in two places:
 - After a plan is approved, code calculates which better hotels or transport the money that is left can pay for (`upgrades`), and Logistics is asked once. It may refuse, but it has to say why. If Control does not approve the changed plan, the team goes back to the approved one.
 - The question above needs a free round, and in one run s1 and s3 had none left. So now Logistics also compares one good hotel for everyone with the cheaper split in its first proposal.
 
-In s1 and s3 everyone is now in the quiet 4-star hotel, and Noa is told that the split would save 3,480 ILS. In s2 and s4 three travelers are in the hostel, because the money is needed for food. The next section explains why.
+In s1 and s3 everyone is now in the quiet 4-star hotel, and Noa is told that the split would save 3,480 ILS. In s2, and in the two s4 options for five travelers, three travelers are in the hostel, because the money is needed for food. The next section explains why.
 
 Noa has the single room in s1 and s3, and pays 600 ILS more for it than for a shared room. The plans say that any of the five can take it.
 
@@ -164,7 +164,7 @@ We changed two more things in the same runs:
 - **Companions.** Dana, Ran and Yael went to bars in s3 and the plan did not say that they had not asked for it. Now Control vetoes a plan that does not say so, and the prompt asks for a different companion each evening.
 - **A frame that was too tight.** In the first run with this change, the frame of s2 was 20 ILS too low for flights both ways, so the group took a bus and lost half a day. Now code sets a lowest amount that pays for full days and company, if the budget allows it (`fair_logistics_cost`).
 
-What is still not perfect: in Athens for five, Logistics chose the early flight home to keep 250 ILS for food, so the last day is empty. The plan says so and gives the price of the later flight. In Athens without Yael, the plan says that the better hotel for everyone is "over the limit for this trip". This is the limit that our team set for hotels and transport, not the group budget, and Control did not catch it.
+What is still not perfect: in Athens without Yael, Itai and Ran are in the noisy hostel although the budget covers the better hotel for everyone. The plan says that this is a preference, and gives the price of the other choice: 1,040 ILS more.
 
 ## Explanations that fit the final plan
 - **Old numbers.** When Logistics changed the hotels after the days were planned, the reasons of Itinerary still had the old amounts, and Control vetoed the whole upgrade. Now Itinerary updates its explanations after every such change.
@@ -187,3 +187,9 @@ The first runs also showed two problems in the checks:
 - **A reason that becomes false later.** Logistics writes its reasons before the days are planned, and Control checks them again after. "Ran has 2,425 ILS left" was true before the activities and false after them. In s4 such vetoes used up the 3 rounds, and Athens for five did not get an approved plan. Now Logistics says what an amount is left after ("after transport and the hotel, and before meals and activities"), and Control gets those amounts too (`cost_before_meals_and_activities`).
 
 In the plans that we submit, nobody has a day with only meals in s1 and s3, and every split meal has a companion for Itai. When the money is short, as in s2 and s4, some days still have only meals, and the plans say why.
+
+## Known limits of the submitted plans
+We found these by reading the final plans. We did not fix them, because a fix needs a new run of the agents, and we do not edit the outputs by hand.
+- **The early flight to Eilat is not used well.** In s2, s3 and the Eilat option of s4, the group pays 800 ILS more than the bus to be free from 08:55 instead of 13:30, but the first activity is at 17:00. Noa is told that the bus is cheaper, but not that the first day would work with it too. Control did not catch it.
+- **The missing food money in Athens for five is easy to miss.** About 1,640 ILS is missing for the meals that are not planned. The notes of the option say so, but the question to Noa says only that 760 ILS is left.
+- **The London comparison is not complete.** The pages of s1 and s3 say that Noa has a quiet hotel in London, but not that she would be there alone, while the others stay in a cheaper hotel.
