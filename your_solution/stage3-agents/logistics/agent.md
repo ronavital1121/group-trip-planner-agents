@@ -106,7 +106,7 @@ Answer with one JSON object and nothing else. Write in English, and use IDs.
 ## Tests
 Run from the repo root: `python your_solution/yourProjectCode/planners.py logistics <input.json> <output.json>`
 
-Saved test: `test_input.json` (s2) and `test_output.json`. We sent every proposal to Control. These are the results with the final prompt. The last two rows are from the full team run (`outputs/`).
+Saved test: `test_input.json` (s2) and `test_output.json`. We sent every proposal to Control. These are the results with the final prompt. The last two rows are from the full team run (`outputs/`). The input file holds only the scenario ID and the budget frame: code loads the scenario and the data, and prepares the facts that the agent gets. The output is the agent's answer, and code adds `cost`.
 
 | Scenario | Runs | Destination | Control |
 |---|---|---|---|

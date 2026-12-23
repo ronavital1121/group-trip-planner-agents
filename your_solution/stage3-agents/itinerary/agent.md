@@ -104,6 +104,8 @@ Saved tests (s2), with the prompt above:
 - `test_input.json` and `test_output.json`: the days for the Logistics proposal of the saved Logistics test. Control's check of the full plan is in `test_output_control.json`.
 - `test_input_revision.json` and `test_output_revision.json`: a revision after a veto. Control's check is in `test_output_revision_control.json`.
 
+In the output files, code adds `cost`. All the other fields are the agent's answer.
+
 | Test | Runs | Control |
 |---|---|---|
 | s2 (the saved test) | 1 | Vetoed by code: it left 3,390 ILS of the group budget, and the meals that are not planned cost about 3,500. The same happened in the team run of s2, where the second round fixed it |
